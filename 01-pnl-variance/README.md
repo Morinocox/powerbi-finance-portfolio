@@ -92,7 +92,7 @@ positive variance is always favorable (for both revenue and cost lines).
 ## About me
 
 **Miguel Baldera** — Finance & Data Analyst. Financial planning and analysis, SAP FICO, Power BI and process
-automation (Python, RPA). [GitHub](https://github.com/Morinocox)
+automation (Python, RPA). [Portfolio](https://morinocox.github.io) · [LinkedIn](https://www.linkedin.com/in/miguel-baldera/)
 
 ## How to open it
 

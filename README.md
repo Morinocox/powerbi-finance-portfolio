@@ -1,6 +1,6 @@
 # Power BI Finance Portfolio
 
-**Miguel Baldera** · Finance & Data Analyst
+**Miguel Baldera** · Finance & Data Analyst · 🌐 [morinocox.github.io](https://morinocox.github.io)
 FP&A · Variance analysis · Forecasting · SAP FICO · Power BI · Python automation
 
 Finance dashboards built end to end in Power BI, from synthetic data generation (Python) to the data model
@@ -48,4 +48,4 @@ Each project folder is a Power BI project (`.pbip`). Open it with Power BI Deskt
 
 ## Contact
 
-[GitHub](https://github.com/Morinocox)
+[Portfolio](https://morinocox.github.io) · [LinkedIn](https://www.linkedin.com/in/miguel-baldera/) · [Email](mailto:balderamiguelar@gmail.com)
