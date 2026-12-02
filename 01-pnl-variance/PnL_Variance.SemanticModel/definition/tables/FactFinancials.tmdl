@@ -1,0 +1,60 @@
+table FactFinancials
+	lineageTag: e3afec1b-b772-45cb-9a84-facf887b5f6d
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: acc515f8-a5cf-4efd-a47d-47d0ab1fd4a8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		lineageTag: f527e983-2838-4898-bd84-e9676dde1075
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: 363fd5e3-a92c-4c00-8694-ec190dde4de1
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 60bd8d6b-9655-4ed2-9521-e7b172cb7a00
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column ScenarioKey
+		dataType: int64
+		isHidden
+		lineageTag: 6d134d41-27f2-44cf-9231-ebba75555795
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+	column Amount
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0060e53a-3a49-47ce-94f2-730b8f9c9531
+		summarizeBy: none
+		sourceColumn: Amount
+
+	partition FactFinancials = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactFinancials.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"AccountKey", Int64.Type}, {"BusinessUnitKey", Int64.Type}, {"RegionKey", Int64.Type}, {"ScenarioKey", Int64.Type}, {"Amount", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

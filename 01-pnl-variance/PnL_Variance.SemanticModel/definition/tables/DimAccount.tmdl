@@ -1,0 +1,64 @@
+table DimAccount
+	lineageTag: 6b984bac-4f18-46e3-91f2-1ee34b416167
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		lineageTag: 025318c0-c4dc-471b-96a6-e1e3f25d42df
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column AccountNumber
+		dataType: int64
+		lineageTag: 2a0e5d78-590b-4e0e-ad03-9035a001b165
+		summarizeBy: none
+		sourceColumn: AccountNumber
+
+	column AccountName
+		dataType: string
+		lineageTag: e9704c1a-2138-47ef-a02b-5a791aa67f18
+		sourceColumn: AccountName
+		sortByColumn: SortOrder
+
+	column PLSection
+		dataType: string
+		lineageTag: a07ebe5e-d932-49a4-90ed-d57c641177e5
+		sourceColumn: PLSection
+		sortByColumn: PLSectionSort
+
+	column AccountGroup
+		dataType: string
+		lineageTag: 79aa4b92-5eac-4e78-b7c2-c663a396e2d0
+		sourceColumn: AccountGroup
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: ba965599-4352-42fe-aacb-6c4bfbbb36c5
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	column PLSectionSort
+		dataType: int64
+		isHidden
+		lineageTag: b5d689aa-9741-40e5-93b3-4e14c53d4eca
+		summarizeBy: none
+		sourceColumn: PLSectionSort
+
+	column IsRevenue
+		dataType: int64
+		isHidden
+		lineageTag: 12c085f6-21b4-4685-b569-8c0aa29df760
+		summarizeBy: none
+		sourceColumn: IsRevenue
+
+	partition DimAccount = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAccount.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"AccountKey", Int64.Type}, {"AccountNumber", Int64.Type}, {"AccountName", type text}, {"PLSection", type text}, {"AccountGroup", type text}, {"SortOrder", Int64.Type}, {"PLSectionSort", Int64.Type}, {"IsRevenue", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

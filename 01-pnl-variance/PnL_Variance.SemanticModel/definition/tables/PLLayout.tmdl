@@ -1,0 +1,59 @@
+table PLLayout
+	lineageTag: bf2e6bad-c7f8-40f5-ad78-91ecf93f0c0d
+
+	column LineKey
+		dataType: int64
+		isHidden
+		lineageTag: f16ca9b4-65a9-4448-9b3a-5a8a19ae7349
+		summarizeBy: none
+		sourceColumn: LineKey
+
+	column LineName
+		dataType: string
+		lineageTag: 253897d0-b76c-442d-9e1a-fb441c0387d3
+		sourceColumn: LineName
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: 77e816ed-9407-4099-9558-afff8fe001a7
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	column SectionFrom
+		dataType: int64
+		isHidden
+		lineageTag: 6e7d9e3b-cbce-456b-a0a2-ec83dd094d57
+		summarizeBy: none
+		sourceColumn: SectionFrom
+
+	column SectionTo
+		dataType: int64
+		isHidden
+		lineageTag: 2cb18c95-0e6a-4d0c-9ed5-9f43738b5735
+		summarizeBy: none
+		sourceColumn: SectionTo
+
+	column LineType
+		dataType: string
+		lineageTag: ec90dc58-42cd-463e-8323-c0422ce15a16
+		sourceColumn: LineType
+
+	column IsPercent
+		dataType: int64
+		isHidden
+		lineageTag: e9f6ca00-fc67-4c44-9c75-5bf0fe4622af
+		summarizeBy: none
+		sourceColumn: IsPercent
+
+	partition PLLayout = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "PLLayout.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"LineKey", Int64.Type}, {"LineName", type text}, {"SortOrder", Int64.Type}, {"SectionFrom", Int64.Type}, {"SectionTo", Int64.Type}, {"LineType", type text}, {"IsPercent", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

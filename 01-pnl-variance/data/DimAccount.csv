@@ -1,0 +1,20 @@
+AccountKey,AccountNumber,AccountName,PLSection,AccountGroup,SortOrder,PLSectionSort,IsRevenue
+1,4000,Product Sales,Revenue,Gross Revenue,10,1,1
+2,4100,Service Revenue,Revenue,Gross Revenue,11,1,1
+3,4900,Discounts & Returns,Revenue,Revenue Deductions,12,1,1
+4,5000,Materials,Cost of Goods Sold,Direct Costs,20,2,0
+5,5100,Direct Labor,Cost of Goods Sold,Direct Costs,21,2,0
+6,5200,Freight In,Cost of Goods Sold,Direct Costs,22,2,0
+7,5300,Manufacturing Overhead,Cost of Goods Sold,Overhead,23,2,0
+8,6000,Salaries & Wages,Operating Expenses,Personnel,30,3,0
+9,6100,Benefits & Payroll Taxes,Operating Expenses,Personnel,31,3,0
+10,6200,Rent & Utilities,Operating Expenses,Facilities,32,3,0
+11,6300,Marketing,Operating Expenses,Commercial,33,3,0
+12,6400,Travel & Entertainment,Operating Expenses,Commercial,34,3,0
+13,6500,IT & Software,Operating Expenses,G&A,35,3,0
+14,6600,Professional Fees,Operating Expenses,G&A,36,3,0
+15,6700,Freight Out,Operating Expenses,Commercial,37,3,0
+16,6800,Other Operating Expenses,Operating Expenses,G&A,38,3,0
+17,7000,Depreciation & Amortization,Depreciation & Amortization,D&A,40,4,0
+18,7100,Interest Expense,Interest,Financial,50,5,0
+19,7900,Income Tax,Income Tax,Tax,60,6,0

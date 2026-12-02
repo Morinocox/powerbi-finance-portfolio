@@ -1,0 +1,233 @@
+table _Measures
+	lineageTag: 8e7ac446-3ebc-412a-908a-cf0d64ef49c8
+
+	measure Amount = SUM ( FactFinancials[Amount] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 005f6ffd-3211-4a14-8a6f-496df6f5f11f
+
+	measure 'Last Closed Month' =
+			CALCULATE (
+			    MAX ( FactFinancials[Date] ),
+			    DimScenario[Scenario] = "Actual",
+			    REMOVEFILTERS ()
+			)
+		formatString: mmm yyyy
+		displayFolder: Base
+		lineageTag: ccfaf08e-bd71-4f41-b7cb-a044be0ad52c
+
+	/// Renders any P&L line (section, subtotal or margin %) based on the disconnected PLLayout table.
+	measure 'PL Base' =
+			VAR _from  = SELECTEDVALUE ( PLLayout[SectionFrom], 1 )
+			VAR _to    = SELECTEDVALUE ( PLLayout[SectionTo], 6 )
+			VAR _isPct = SELECTEDVALUE ( PLLayout[IsPercent], 0 )
+			VAR _amt =
+			    CALCULATE (
+			        [Amount],
+			        DimAccount[PLSectionSort] >= _from,
+			        DimAccount[PLSectionSort] <= _to
+			    )
+			VAR _rev =
+			    CALCULATE ( [Amount], DimAccount[PLSection] = "Revenue" )
+			RETURN
+			    IF ( _isPct = 1, DIVIDE ( _amt, _rev ), _amt )
+		displayFolder: Base
+		lineageTag: 4abe0358-2d3f-42c0-a885-91090181f475
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure Actual = CALCULATE ( [PL Base], DimScenario[Scenario] = "Actual" )
+		displayFolder: Scenarios
+		lineageTag: 39940ba9-9261-4eed-88c0-1c15b566c786
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure Budget = CALCULATE ( [PL Base], DimScenario[Scenario] = "Budget" )
+		displayFolder: Scenarios
+		lineageTag: 05838fc8-1bc9-4b24-bb56-4d02656e6407
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	/// Budget cut at the last closed actual month (like-for-like).
+	measure 'Budget Comp' =
+			VAR _last = [Last Closed Month]
+			RETURN
+			    CALCULATE (
+			        [PL Base],
+			        DimScenario[Scenario] = "Budget",
+			        KEEPFILTERS ( DimDate[Date] <= _last )
+			    )
+		displayFolder: Scenarios
+		lineageTag: 93634503-21ed-4225-b0b8-3411a274f903
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure Forecast = CALCULATE ( [PL Base], DimScenario[Scenario] = "Forecast" )
+		displayFolder: Scenarios
+		lineageTag: 21283e68-ef4b-4c78-a52c-2ee3d14152bf
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure 'Actual PY' = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		displayFolder: Scenarios
+		lineageTag: 7613bdd8-7967-469a-a658-f8d02fa83305
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	/// Positive = favorable (sign convention: revenue +, costs -).
+	measure 'Var vs Budget' = [Actual] - [Budget Comp]
+		displayFolder: Variances
+		lineageTag: ff5d23ad-d346-484d-abcb-2fb3cb9fc936
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "+0.0%;-0.0%", "+#,0;-#,0" )
+
+	measure 'Var vs Budget %' =
+			IF (
+			    SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1,
+			    BLANK (),
+			    DIVIDE ( [Var vs Budget], ABS ( [Budget Comp] ) )
+			)
+		formatString: +0.0%;-0.0%
+		displayFolder: Variances
+		lineageTag: cf40977e-7aa6-4415-b756-213e78cc1dcd
+
+	measure 'Var vs PY' = [Actual] - [Actual PY]
+		displayFolder: Variances
+		lineageTag: 951b19e6-6539-4237-b784-fce3702bb27c
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "+0.0%;-0.0%", "+#,0;-#,0" )
+
+	measure 'Var vs PY %' =
+			IF (
+			    SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1,
+			    BLANK (),
+			    DIVIDE ( [Var vs PY], ABS ( [Actual PY] ) )
+			)
+		formatString: +0.0%;-0.0%
+		displayFolder: Variances
+		lineageTag: 2a0bd3b1-b31b-4544-aded-13c129882d7e
+
+	measure 'Var vs Forecast' =
+			VAR _last = [Last Closed Month]
+			VAR _fc =
+			    CALCULATE ( [Forecast], KEEPFILTERS ( DimDate[Date] <= _last ) )
+			RETURN
+			    [Actual] - _fc
+		displayFolder: Variances
+		lineageTag: 96d2a637-37a1-4052-816b-9884a337567d
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "+0.0%;-0.0%", "+#,0;-#,0" )
+
+	measure 'Budget FY' =
+			CALCULATE (
+			    [PL Base],
+			    DimScenario[Scenario] = "Budget",
+			    REMOVEFILTERS ( DimDate ),
+			    VALUES ( DimDate[Year] )
+			)
+		displayFolder: Outlook
+		lineageTag: 002f5f09-b9a8-4542-b620-b41c26d4cae6
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure 'Forecast FY' =
+			CALCULATE (
+			    [PL Base],
+			    DimScenario[Scenario] = "Forecast",
+			    REMOVEFILTERS ( DimDate ),
+			    VALUES ( DimDate[Year] )
+			)
+		displayFolder: Outlook
+		lineageTag: 0a999bd1-36a2-4cf4-b1b4-6e8bbb646737
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+	measure 'Forecast vs Budget FY' = [Forecast FY] - [Budget FY]
+		displayFolder: Outlook
+		lineageTag: a4c86cd7-b5a7-45d4-beea-bea7fa614ba1
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "+0.0%;-0.0%", "+#,0;-#,0" )
+
+	measure Revenue = CALCULATE ( [Actual], PLLayout[LineName] = "Revenue" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: ca23f6ee-af49-4803-aede-9686c3d2bd60
+
+	measure 'Revenue Budget' = CALCULATE ( [Budget Comp], PLLayout[LineName] = "Revenue" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: 125452b4-8917-4950-bf4c-44d169175c17
+
+	measure 'Revenue Var %' = CALCULATE ( [Var vs Budget %], PLLayout[LineName] = "Revenue" )
+		formatString: +0.0%;-0.0%
+		displayFolder: KPIs
+		lineageTag: 361e913a-ae10-4ecf-8734-1309257acc27
+
+	measure 'Gross Margin %' = CALCULATE ( [Actual], PLLayout[LineName] = "Gross Margin %" )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: cea7b1fd-63e7-4922-9a09-8459ae7288f6
+
+	measure 'Gross Margin % Budget' = CALCULATE ( [Budget Comp], PLLayout[LineName] = "Gross Margin %" )
+		formatString: 0.0%
+		displayFolder: KPIs
+		lineageTag: 9ab5115b-a380-4aac-9a79-6aa674e76302
+
+	measure EBITDA = CALCULATE ( [Actual], PLLayout[LineName] = "EBITDA" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: 579bf6e4-5faf-4191-81ad-7042f8da3cbd
+
+	measure 'EBITDA Budget' = CALCULATE ( [Budget Comp], PLLayout[LineName] = "EBITDA" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: 4097c474-96d1-43f6-a699-372e8ffe68ab
+
+	measure 'Net Income' = CALCULATE ( [Actual], PLLayout[LineName] = "Net Income" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: a945b6cf-9adc-4ce4-a430-8f6535f62a60
+
+	measure 'Net Income Budget' = CALCULATE ( [Budget Comp], PLLayout[LineName] = "Net Income" )
+		formatString: $#,0
+		displayFolder: KPIs
+		lineageTag: 18257f56-9d11-4f19-98ba-ef32e97d0758
+
+	measure 'Net Income Var %' = CALCULATE ( [Var vs Budget %], PLLayout[LineName] = "Net Income" )
+		formatString: +0.0%;-0.0%
+		displayFolder: KPIs
+		lineageTag: 719ec3c5-c0c0-417d-ab10-f2129cee9447
+
+	measure 'Var Color' =
+			VAR _v = [Var vs Budget]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ), BLANK (), _v >= 0, "#34D399", "#F87171" )
+		displayFolder: Formatting
+		lineageTag: d4d4ba65-7a62-44b9-b303-3574db340a8b
+
+	measure 'Var PY Color' =
+			VAR _v = [Var vs PY]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _v ), BLANK (), _v >= 0, "#34D399", "#F87171" )
+		displayFolder: Formatting
+		lineageTag: f5d1d3bd-33ea-493c-8ac9-48a3e0ab1d05
+
+	measure 'Line Is Bold' = IF ( SELECTEDVALUE ( PLLayout[LineType] ) = "Subtotal", 1, 0 )
+		formatString: 0
+		displayFolder: Formatting
+		lineageTag: c88facb7-a64e-4740-8c74-00cf3678d32c
+
+	measure 'Title Period' = "Actuals through " & FORMAT ( [Last Closed Month], "mmm yyyy" )
+		displayFolder: Formatting
+		lineageTag: d5e46123-f273-424c-b2b2-068826e35846
+
+	column Placeholder
+		isHidden
+		lineageTag: 05429450-f5c7-4b20-bd1a-829e3a46a94d
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

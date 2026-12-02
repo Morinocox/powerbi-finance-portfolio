@@ -1,0 +1,164 @@
+// =====================================================================
+// P&L Performance & Variance Analysis — DAX
+// Create the measures in a dedicated table: Home > Enter data > name it "_Measures"
+// =====================================================================
+
+// ---------- Calculated table: DimDate ----------
+DimDate =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "MonthNum", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "YearMonthNum", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+)
+// Then: Mark as date table (Date column) · Month > Sort by column > MonthNum
+//       YearMonth > Sort by column > YearMonthNum
+
+// ---------- Base ----------
+Amount =
+SUM ( FactFinancials[Amount] )
+
+Last Closed Month =
+CALCULATE (
+    MAX ( FactFinancials[Date] ),
+    DimScenario[Scenario] = "Actual",
+    REMOVEFILTERS ()
+)
+
+// One measure renders every P&L line (sections, subtotals and margin %)
+// thanks to the disconnected PLLayout table.
+PL Base =
+VAR _from  = SELECTEDVALUE ( PLLayout[SectionFrom], 1 )
+VAR _to    = SELECTEDVALUE ( PLLayout[SectionTo], 6 )
+VAR _isPct = SELECTEDVALUE ( PLLayout[IsPercent], 0 )
+VAR _amt =
+    CALCULATE (
+        [Amount],
+        DimAccount[PLSectionSort] >= _from,
+        DimAccount[PLSectionSort] <= _to
+    )
+VAR _rev =
+    CALCULATE ( [Amount], DimAccount[PLSection] = "Revenue" )
+RETURN
+    IF ( _isPct = 1, DIVIDE ( _amt, _rev ), _amt )
+// Format: Dynamic → IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "0.0%", "#,0" )
+
+// ---------- Scenarios ----------
+Actual =
+CALCULATE ( [PL Base], DimScenario[Scenario] = "Actual" )
+
+Budget =
+CALCULATE ( [PL Base], DimScenario[Scenario] = "Budget" )
+
+// Like-for-like: budget only up to the last closed actual month
+Budget Comp =
+VAR _last = [Last Closed Month]
+RETURN
+    CALCULATE (
+        [PL Base],
+        DimScenario[Scenario] = "Budget",
+        KEEPFILTERS ( DimDate[Date] <= _last )
+    )
+
+Forecast =
+CALCULATE ( [PL Base], DimScenario[Scenario] = "Forecast" )
+
+Actual PY =
+CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+// ---------- Variances (positive = favorable, thanks to the sign convention) ----------
+Var vs Budget =
+[Actual] - [Budget Comp]
+// Format: Dynamic → IF ( SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1, "+0.0%;-0.0%", "+#,0;-#,0" )
+
+Var vs Budget % =
+IF (
+    SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1,
+    BLANK (),
+    DIVIDE ( [Var vs Budget], ABS ( [Budget Comp] ) )
+)
+
+Var vs PY =
+[Actual] - [Actual PY]
+
+Var vs PY % =
+IF (
+    SELECTEDVALUE ( PLLayout[IsPercent], 0 ) = 1,
+    BLANK (),
+    DIVIDE ( [Var vs PY], ABS ( [Actual PY] ) )
+)
+
+// Actual vs forecast, for the months already closed after the forecast was made
+Var vs Forecast =
+VAR _last = [Last Closed Month]
+VAR _fc =
+    CALCULATE ( [Forecast], KEEPFILTERS ( DimDate[Date] <= _last ) )
+RETURN
+    [Actual] - _fc
+
+// ---------- Full year (outlook page) ----------
+Budget FY =
+CALCULATE (
+    [PL Base],
+    DimScenario[Scenario] = "Budget",
+    REMOVEFILTERS ( DimDate ),
+    VALUES ( DimDate[Year] )
+)
+
+Forecast FY =
+CALCULATE (
+    [PL Base],
+    DimScenario[Scenario] = "Forecast",
+    REMOVEFILTERS ( DimDate ),
+    VALUES ( DimDate[Year] )
+)
+
+Forecast vs Budget FY =
+[Forecast FY] - [Budget FY]
+
+// ---------- KPI cards ----------
+Revenue =
+CALCULATE ( [Actual], PLLayout[LineName] = "Revenue" )
+
+Revenue Budget =
+CALCULATE ( [Budget Comp], PLLayout[LineName] = "Revenue" )
+
+Revenue Var % =
+CALCULATE ( [Var vs Budget %], PLLayout[LineName] = "Revenue" )
+
+Gross Margin % =
+CALCULATE ( [Actual], PLLayout[LineName] = "Gross Margin %" )
+
+Gross Margin % Budget =
+CALCULATE ( [Budget Comp], PLLayout[LineName] = "Gross Margin %" )
+
+EBITDA =
+CALCULATE ( [Actual], PLLayout[LineName] = "EBITDA" )
+
+EBITDA Budget =
+CALCULATE ( [Budget Comp], PLLayout[LineName] = "EBITDA" )
+
+Net Income =
+CALCULATE ( [Actual], PLLayout[LineName] = "Net Income" )
+
+Net Income Budget =
+CALCULATE ( [Budget Comp], PLLayout[LineName] = "Net Income" )
+
+Net Income Var % =
+CALCULATE ( [Var vs Budget %], PLLayout[LineName] = "Net Income" )
+
+// ---------- Conditional formatting ----------
+Var Color =
+VAR _v = [Var vs Budget]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( _v ), BLANK (), _v >= 0, "#1B7F3B", "#C0392B" )
+
+Line Is Bold =
+IF ( SELECTEDVALUE ( PLLayout[LineType] ) = "Subtotal", 1, 0 )
+
+// ---------- Dynamic titles ----------
+Title Period =
+"Actuals through " & FORMAT ( [Last Closed Month], "mmm yyyy" )

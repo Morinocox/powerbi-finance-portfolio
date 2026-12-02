@@ -1,0 +1,31 @@
+table DimRegion
+	lineageTag: 096da01a-b34d-47a1-ab2a-7032484dcafa
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: bc573297-4648-45a5-abcf-8b582e6168fe
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column Country
+		dataType: string
+		lineageTag: 982e42ef-3cc9-4c2a-9970-cba593cd4872
+		dataCategory: Country
+		sourceColumn: Country
+
+	column Cluster
+		dataType: string
+		lineageTag: 84415ee0-49bd-4a29-a150-2d8342bfea10
+		sourceColumn: Cluster
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimRegion.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"RegionKey", Int64.Type}, {"Country", type text}, {"Cluster", type text}}, "en-US")
+				in
+				    #"Set data types"
+

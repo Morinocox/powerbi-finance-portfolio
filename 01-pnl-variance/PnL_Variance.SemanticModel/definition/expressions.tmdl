@@ -1,0 +1,6 @@
+/// Folder containing the CSV files
+expression DataFolder = "C:\Users\Lenovo\Documents\03. Miguel\04. Claude Dashboard Portfolio\powerbi-finance-portfolio\01-pnl-variance\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fe435156-c61b-422d-a072-30715798ff82
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,33 @@
+table DimScenario
+	lineageTag: fbb1b989-45f1-43c2-b802-2790a5fe4c87
+
+	column ScenarioKey
+		dataType: int64
+		isHidden
+		lineageTag: c0e91a23-a52c-46ce-a3f7-472bd05e4aee
+		summarizeBy: none
+		sourceColumn: ScenarioKey
+
+	column Scenario
+		dataType: string
+		lineageTag: 7f9def98-ba12-4fc5-b4fe-05ea74f20a07
+		sourceColumn: Scenario
+		sortByColumn: ScenarioSort
+
+	column ScenarioSort
+		dataType: int64
+		isHidden
+		lineageTag: 5debc8cf-66c7-467b-934d-e59f64c6cdd9
+		summarizeBy: none
+		sourceColumn: ScenarioSort
+
+	partition DimScenario = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimScenario.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"ScenarioKey", Int64.Type}, {"Scenario", type text}, {"ScenarioSort", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

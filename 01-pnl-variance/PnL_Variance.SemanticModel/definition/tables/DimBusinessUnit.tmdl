@@ -1,0 +1,25 @@
+table DimBusinessUnit
+	lineageTag: a8786ba2-3801-4969-8c04-7186da88cd0b
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: 4e5be1cc-8aad-4bb6-96ad-fcc8204a15d3
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column BusinessUnit
+		dataType: string
+		lineageTag: de29a7ec-cf64-4947-88d0-1994b258d4da
+		sourceColumn: BusinessUnit
+
+	partition DimBusinessUnit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimBusinessUnit.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"BusinessUnitKey", Int64.Type}, {"BusinessUnit", type text}}, "en-US")
+				in
+				    #"Set data types"
+

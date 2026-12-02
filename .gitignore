@@ -1,0 +1,16 @@
+# Power BI project - local files that must not be committed
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+**/DAXQueries/.pbi/
+*.pbix.bak
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.pyc

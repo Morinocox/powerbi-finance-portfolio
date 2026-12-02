@@ -1,0 +1,20 @@
+relationship FactFinancials_Date_DimDate_Date
+	fromColumn: FactFinancials.Date
+	toColumn: DimDate.Date
+
+relationship FactFinancials_AccountKey_DimAccount_AccountKey
+	fromColumn: FactFinancials.AccountKey
+	toColumn: DimAccount.AccountKey
+
+relationship FactFinancials_BusinessUnitKey_DimBusinessUnit_BusinessUnitKey
+	fromColumn: FactFinancials.BusinessUnitKey
+	toColumn: DimBusinessUnit.BusinessUnitKey
+
+relationship FactFinancials_RegionKey_DimRegion_RegionKey
+	fromColumn: FactFinancials.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship FactFinancials_ScenarioKey_DimScenario_ScenarioKey
+	fromColumn: FactFinancials.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
