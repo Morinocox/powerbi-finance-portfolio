@@ -1,0 +1,40 @@
+table DimTramoMora
+	lineageTag: 6c0c85f8-00c9-4a90-8211-e0e9a2c0108e
+
+	column TramoKey
+		dataType: int64
+		isHidden
+		lineageTag: 026e069b-dcc1-4942-98de-c89da8a4607f
+		summarizeBy: none
+		sourceColumn: TramoKey
+
+	column Tramo
+		dataType: string
+		lineageTag: a90d0b8e-5d00-4afa-aeb0-12e745cc14d2
+		sourceColumn: Tramo
+		sortByColumn: TramoKey
+
+	column MinDias
+		dataType: int64
+		isHidden
+		lineageTag: f03ac298-d238-475b-b37c-9b30b427bd60
+		summarizeBy: none
+		sourceColumn: MinDias
+
+	column MaxDias
+		dataType: int64
+		isHidden
+		lineageTag: 43ee7103-0d4c-4bc2-ae26-0fb5b85e210b
+		summarizeBy: none
+		sourceColumn: MaxDias
+
+	partition DimTramoMora = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimTramoMora.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"TramoKey", Int64.Type}, {"Tramo", type text}, {"MinDias", Int64.Type}, {"MaxDias", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

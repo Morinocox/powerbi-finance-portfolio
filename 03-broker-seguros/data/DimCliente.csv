@@ -1,0 +1,2101 @@
+ClienteKey,Cliente,TipoCliente,Zona,FormaPago
+1,"Ríos, Agustina",Persona,CABA,Débito automático
+2,Metalúrgica San José S.R.L.,Empresa,CABA,Débito automático
+3,"Moreno, Gonzalo",Persona,Interior,Tarjeta de crédito
+4,"Gutiérrez, Natalia Gonzalo",Persona,GBA Oeste,Débito automático
+5,Ferretería Rivadavia S.A.S.,Empresa,GBA Oeste,Cupón / efectivo
+6,"Pereyra, Florencia Gustavo",Persona,GBA Oeste,Débito automático
+7,"Rojas, María",Persona,CABA,Débito automático
+8,"Vázquez, Daniela",Persona,CABA,Tarjeta de crédito
+9,"Luna, Facundo Mariana",Persona,GBA Norte,Débito automático
+10,"Núñez, Florencia Matías",Persona,GBA Oeste,Cupón / efectivo
+11,"Ortiz, Alejandro Federico",Persona,GBA Norte,Débito automático
+12,"Gutiérrez, Analía",Persona,GBA Sur,Débito automático
+13,Panadería San José S.A.S.,Empresa,Interior,Cupón / efectivo
+14,Constructora Belgrano S.A.S.,Empresa,CABA,Tarjeta de crédito
+15,"Ledesma, Romina Federico",Persona,CABA,Débito automático
+16,"Silva, Hernán",Persona,GBA Sur,Débito automático
+17,"Moreno, Juan Ricardo",Persona,GBA Norte,Tarjeta de crédito
+18,"Sánchez, Alejandro",Persona,GBA Norte,Tarjeta de crédito
+19,"Medina, Ezequiel Agustina",Persona,CABA,Cupón / efectivo
+20,"Juárez, Pablo Daniela",Persona,GBA Oeste,Débito automático
+21,"Peralta, Carlos Nicolás",Persona,GBA Norte,Débito automático
+22,"Acosta, Analía",Persona,CABA,Débito automático
+23,"Torres, Gonzalo",Persona,Interior,Tarjeta de crédito
+24,"Vega, Camila",Persona,Interior,Débito automático
+25,"Díaz, Marcelo",Persona,GBA Sur,Débito automático
+26,"Romero, Leandro",Persona,GBA Norte,Débito automático
+27,Metalúrgica Belgrano S.R.L.,Empresa,CABA,Cupón / efectivo
+28,"Ledesma, Sofía",Persona,Interior,Débito automático
+29,"Núñez, Ricardo Mariana",Persona,GBA Norte,Débito automático
+30,"Ponce, Nicolás Agustina",Persona,GBA Sur,Cupón / efectivo
+31,"Ledesma, Fernando Juan",Persona,CABA,Débito automático
+32,"Sánchez, Federico Fernando",Persona,GBA Oeste,Débito automático
+33,"Núñez, Federico",Persona,GBA Oeste,Cupón / efectivo
+34,"Vázquez, Verónica Federico",Persona,Interior,Cupón / efectivo
+35,Constructora del Sur S.A.S.,Empresa,GBA Oeste,Débito automático
+36,"Acosta, Alejandro",Persona,GBA Sur,Débito automático
+37,"Carrizo, Romina",Persona,CABA,Tarjeta de crédito
+38,"Silva, Agustina",Persona,GBA Oeste,Débito automático
+39,"Peralta, Pablo Sofía",Persona,CABA,Tarjeta de crédito
+40,"Ponce, Florencia Facundo",Persona,CABA,Tarjeta de crédito
+41,Logística Belgrano S.A.,Empresa,GBA Norte,Cupón / efectivo
+42,"Benítez, Paula Andrés",Persona,CABA,Débito automático
+43,"Medina, Facundo Fernando",Persona,CABA,Tarjeta de crédito
+44,Farmacia San Martín S.A.S.,Empresa,CABA,Débito automático
+45,"Ponce, Daniela Andrés",Persona,GBA Norte,Cupón / efectivo
+46,Farmacia Mitre S.R.L.,Empresa,GBA Oeste,Cupón / efectivo
+47,Textil Belgrano S.A.,Empresa,CABA,Tarjeta de crédito
+48,"Torres, Verónica",Persona,CABA,Débito automático
+49,"Pérez, Nicolás",Persona,GBA Sur,Cupón / efectivo
+50,"Acosta, Mariana Facundo",Persona,GBA Oeste,Tarjeta de crédito
+51,"Morales, Natalia Ricardo",Persona,GBA Norte,Cupón / efectivo
+52,"González, Nicolás Juan",Persona,GBA Norte,Cupón / efectivo
+53,"Vega, Roberto Gonzalo",Persona,GBA Sur,Tarjeta de crédito
+54,Logística San Martín S.A.S.,Empresa,CABA,Débito automático
+55,"Méndez, Roberto Verónica",Persona,CABA,Cupón / efectivo
+56,Panadería El Puente S.R.L.,Empresa,CABA,Débito automático
+57,"Rodríguez, Nicolás",Persona,Interior,Cupón / efectivo
+58,"López, Verónica Paula",Persona,GBA Norte,Débito automático
+59,"Silva, Daniela Roberto",Persona,CABA,Tarjeta de crédito
+60,"Álvarez, Matías",Persona,GBA Norte,Tarjeta de crédito
+61,"Molina, Florencia Sofía",Persona,Interior,Débito automático
+62,"Ríos, Analía Nicolás",Persona,Interior,Débito automático
+63,"Molina, Natalia Romina",Persona,GBA Norte,Débito automático
+64,"Moreno, Matías",Persona,GBA Sur,Tarjeta de crédito
+65,"Medina, Fernando Carlos",Persona,Interior,Débito automático
+66,"Morales, Daniela Roberto",Persona,CABA,Débito automático
+67,"Gutiérrez, Lorena Romina",Persona,GBA Oeste,Tarjeta de crédito
+68,"Moreno, Paula",Persona,GBA Norte,Cupón / efectivo
+69,"Giménez, Juan",Persona,GBA Oeste,Débito automático
+70,"Ortiz, Ezequiel Hernán",Persona,GBA Norte,Tarjeta de crédito
+71,Agro Del Valle S.A.,Empresa,CABA,Cupón / efectivo
+72,"Ortiz, Laura Silvina",Persona,CABA,Tarjeta de crédito
+73,"Molina, Andrés Matías",Persona,GBA Norte,Tarjeta de crédito
+74,"Morales, Matías",Persona,GBA Oeste,Tarjeta de crédito
+75,"Luna, Fernando",Persona,GBA Norte,Débito automático
+76,"Aguirre, Laura",Persona,GBA Sur,Débito automático
+77,"Medina, Verónica Nicolás",Persona,GBA Sur,Débito automático
+78,"Vega, Alejandro",Persona,GBA Norte,Tarjeta de crédito
+79,"Juárez, Fernando Federico",Persona,GBA Norte,Débito automático
+80,"Méndez, Ezequiel",Persona,CABA,Débito automático
+81,"Vázquez, Roberto Cecilia",Persona,CABA,Cupón / efectivo
+82,"Méndez, Ricardo",Persona,GBA Norte,Cupón / efectivo
+83,"Peralta, Florencia",Persona,CABA,Débito automático
+84,"Molina, Laura",Persona,GBA Norte,Cupón / efectivo
+85,"Silva, Gustavo",Persona,GBA Oeste,Débito automático
+86,"Álvarez, Marcelo",Persona,Interior,Débito automático
+87,"Ruiz, Gustavo Mariana",Persona,GBA Oeste,Tarjeta de crédito
+88,Logística del Oeste S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+89,"Núñez, Leandro",Persona,GBA Norte,Tarjeta de crédito
+90,"Martínez, Gabriela Florencia",Persona,CABA,Tarjeta de crédito
+91,"Gutiérrez, Roberto",Persona,CABA,Débito automático
+92,"Benítez, Daniela María",Persona,CABA,Débito automático
+93,"Gutiérrez, Leandro Matías",Persona,CABA,Cupón / efectivo
+94,"Giménez, Romina Alejandro",Persona,GBA Oeste,Tarjeta de crédito
+95,"García, Analía",Persona,CABA,Débito automático
+96,"Suárez, Leandro",Persona,GBA Norte,Tarjeta de crédito
+97,"Domínguez, Natalia",Persona,GBA Oeste,Débito automático
+98,"Godoy, Daniela",Persona,CABA,Débito automático
+99,"Flores, Fernando Federico",Persona,Interior,Débito automático
+100,"Ledesma, Andrés Ricardo",Persona,CABA,Tarjeta de crédito
+101,"López, Cecilia Paula",Persona,CABA,Cupón / efectivo
+102,Estudio del Sur S.A.S.,Empresa,GBA Norte,Débito automático
+103,"Romero, Daniela Andrés",Persona,GBA Oeste,Tarjeta de crédito
+104,"Flores, Sergio",Persona,GBA Sur,Débito automático
+105,"Gutiérrez, Sofía",Persona,GBA Norte,Tarjeta de crédito
+106,"Suárez, Federico Nicolás",Persona,CABA,Tarjeta de crédito
+107,"Giménez, Hernán Romina",Persona,CABA,Débito automático
+108,"Acosta, Cecilia Laura",Persona,GBA Sur,Débito automático
+109,"Martínez, Federico",Persona,CABA,Débito automático
+110,"Moreno, Lorena Daniela",Persona,GBA Sur,Cupón / efectivo
+111,"Núñez, Paula",Persona,CABA,Débito automático
+112,"Herrera, Gonzalo",Persona,CABA,Débito automático
+113,"Martínez, Paula",Persona,CABA,Tarjeta de crédito
+114,"Vázquez, Ezequiel",Persona,CABA,Tarjeta de crédito
+115,"Núñez, Sofía",Persona,CABA,Cupón / efectivo
+116,"Díaz, Natalia Ricardo",Persona,GBA Norte,Débito automático
+117,"Romero, Ana",Persona,CABA,Cupón / efectivo
+118,"Núñez, Daniela",Persona,GBA Norte,Débito automático
+119,"Rojas, Roberto Ezequiel",Persona,GBA Norte,Débito automático
+120,"Díaz, Cecilia Pablo",Persona,GBA Sur,Cupón / efectivo
+121,"Flores, Fernando",Persona,GBA Sur,Débito automático
+122,"Núñez, Alejandro",Persona,CABA,Débito automático
+123,Librería Belgrano S.A.S.,Empresa,GBA Norte,Débito automático
+124,"Pérez, Florencia Juan",Persona,CABA,Tarjeta de crédito
+125,"Carrizo, Ricardo",Persona,CABA,Cupón / efectivo
+126,"Gutiérrez, Pablo Fernando",Persona,CABA,Cupón / efectivo
+127,"Romero, Andrés Cecilia",Persona,CABA,Cupón / efectivo
+128,"López, Roberto Florencia",Persona,CABA,Tarjeta de crédito
+129,"Ledesma, Matías",Persona,Interior,Tarjeta de crédito
+130,"Ortiz, Florencia",Persona,Interior,Cupón / efectivo
+131,"Aguirre, Fernando",Persona,Interior,Débito automático
+132,"Vázquez, Paula Verónica",Persona,GBA Norte,Débito automático
+133,Ferretería del Oeste S.A.S.,Empresa,GBA Oeste,Tarjeta de crédito
+134,"Morales, Marcelo Paula",Persona,GBA Sur,Débito automático
+135,"Acosta, Mariana Gustavo",Persona,GBA Sur,Tarjeta de crédito
+136,"García, Alejandro Juan",Persona,CABA,Tarjeta de crédito
+137,"Morales, Romina Paula",Persona,Interior,Débito automático
+138,"Ferreyra, Ezequiel",Persona,GBA Oeste,Débito automático
+139,"Torres, Lorena",Persona,GBA Oeste,Tarjeta de crédito
+140,"Rodríguez, Roberto María",Persona,CABA,Tarjeta de crédito
+141,"Ortiz, Laura Paula",Persona,CABA,Débito automático
+142,Gastronomía Del Valle S.R.L.,Empresa,Interior,Cupón / efectivo
+143,Gastronomía del Sur S.A.,Empresa,CABA,Débito automático
+144,"Rodríguez, Andrés Carlos",Persona,GBA Norte,Cupón / efectivo
+145,Farmacia La Ribera S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+146,"Ríos, Paula",Persona,GBA Oeste,Cupón / efectivo
+147,Constructora San Martín S.A.S.,Empresa,CABA,Débito automático
+148,"Sánchez, Ezequiel Mariana",Persona,GBA Sur,Débito automático
+149,"Álvarez, Agustina Daniela",Persona,GBA Norte,Débito automático
+150,"Peralta, Andrés",Persona,GBA Sur,Débito automático
+151,"Moreno, Julieta",Persona,CABA,Débito automático
+152,"Ferreyra, Romina Mariana",Persona,GBA Norte,Débito automático
+153,"Molina, Gustavo Ana",Persona,GBA Sur,Débito automático
+154,"Quiroga, Federico Ricardo",Persona,GBA Oeste,Débito automático
+155,"Peralta, Gabriela",Persona,GBA Norte,Débito automático
+156,Agro Rivadavia S.R.L.,Empresa,GBA Norte,Débito automático
+157,"Méndez, Fernando",Persona,Interior,Débito automático
+158,"Godoy, Hernán",Persona,GBA Sur,Débito automático
+159,"Juárez, Natalia",Persona,CABA,Cupón / efectivo
+160,"Rojas, Florencia Matías",Persona,GBA Oeste,Débito automático
+161,"Martínez, Laura",Persona,GBA Sur,Cupón / efectivo
+162,"Sánchez, Camila",Persona,GBA Oeste,Cupón / efectivo
+163,"Torres, Juan Marcelo",Persona,CABA,Débito automático
+164,"Godoy, Pablo Julieta",Persona,CABA,Débito automático
+165,"Flores, Ana Camila",Persona,CABA,Tarjeta de crédito
+166,"Ferreyra, Agustina Camila",Persona,Interior,Débito automático
+167,"Godoy, Fernando",Persona,CABA,Débito automático
+168,Gastronomía Mitre S.R.L.,Empresa,CABA,Cupón / efectivo
+169,"Ledesma, Carlos Silvina",Persona,CABA,Débito automático
+170,"Núñez, Camila Federico",Persona,GBA Oeste,Tarjeta de crédito
+171,"Pereyra, Florencia",Persona,GBA Norte,Débito automático
+172,"Vega, Gustavo",Persona,GBA Norte,Tarjeta de crédito
+173,"Castro, Sofía",Persona,GBA Norte,Tarjeta de crédito
+174,"Álvarez, Hernán Analía",Persona,GBA Oeste,Débito automático
+175,"Ledesma, Agustina Analía",Persona,GBA Oeste,Cupón / efectivo
+176,"Acosta, Juan",Persona,GBA Norte,Débito automático
+177,"Ledesma, Natalia",Persona,GBA Norte,Débito automático
+178,Logística San José S.A.S.,Empresa,GBA Sur,Débito automático
+179,"Cabrera, Gonzalo Carlos",Persona,GBA Norte,Tarjeta de crédito
+180,"González, Fernando",Persona,GBA Sur,Tarjeta de crédito
+181,"Ruiz, Gonzalo Juan",Persona,GBA Sur,Débito automático
+182,"Domínguez, Verónica",Persona,GBA Oeste,Débito automático
+183,"Moreno, Facundo",Persona,Interior,Tarjeta de crédito
+184,"Acosta, Hernán",Persona,GBA Norte,Tarjeta de crédito
+185,"Herrera, Ezequiel Fernando",Persona,Interior,Débito automático
+186,Ferretería El Puente S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+187,"Suárez, Camila",Persona,GBA Oeste,Cupón / efectivo
+188,"Aguirre, Carlos",Persona,CABA,Débito automático
+189,"Rojas, Natalia",Persona,CABA,Débito automático
+190,Librería El Puente S.A.S.,Empresa,CABA,Cupón / efectivo
+191,"Ríos, Gabriela Gabriela",Persona,GBA Norte,Débito automático
+192,"Rojas, Silvina Lorena",Persona,GBA Norte,Débito automático
+193,Agro Rivadavia S.A.,Empresa,CABA,Débito automático
+194,"Ledesma, Ana Roberto",Persona,CABA,Débito automático
+195,"Vega, Agustina",Persona,CABA,Cupón / efectivo
+196,"Quiroga, Analía",Persona,GBA Oeste,Débito automático
+197,"Gutiérrez, Nicolás",Persona,GBA Norte,Cupón / efectivo
+198,"Luna, Pablo Lorena",Persona,GBA Norte,Tarjeta de crédito
+199,"Méndez, Florencia",Persona,CABA,Débito automático
+200,"Méndez, Fernando Andrés",Persona,GBA Oeste,Cupón / efectivo
+201,"López, Juan Marcelo",Persona,GBA Norte,Débito automático
+202,"Rojas, Matías Leandro",Persona,Interior,Débito automático
+203,"Luna, Juan",Persona,GBA Norte,Débito automático
+204,"Ramírez, Roberto",Persona,CABA,Débito automático
+205,"Giménez, María",Persona,GBA Norte,Débito automático
+206,"Aguirre, Gonzalo",Persona,GBA Oeste,Débito automático
+207,"Morales, Sergio Agustina",Persona,CABA,Débito automático
+208,"Flores, Verónica",Persona,GBA Oeste,Débito automático
+209,"Vega, Andrés Federico",Persona,Interior,Tarjeta de crédito
+210,"Peralta, Alejandro",Persona,GBA Sur,Tarjeta de crédito
+211,"Ramírez, Julieta",Persona,CABA,Tarjeta de crédito
+212,"García, Lorena",Persona,GBA Oeste,Débito automático
+213,"Moreno, Federico",Persona,CABA,Débito automático
+214,"Pérez, Verónica Gustavo",Persona,GBA Oeste,Tarjeta de crédito
+215,"García, María",Persona,GBA Oeste,Débito automático
+216,"López, Florencia",Persona,GBA Oeste,Tarjeta de crédito
+217,"Rojas, Ana Alejandro",Persona,GBA Norte,Tarjeta de crédito
+218,Transportes El Puente S.A.S.,Empresa,CABA,Débito automático
+219,"Ruiz, Mariana Sergio",Persona,CABA,Tarjeta de crédito
+220,Panadería del Sur S.A.,Empresa,CABA,Débito automático
+221,"Rojas, Natalia Gonzalo",Persona,CABA,Tarjeta de crédito
+222,"Benítez, Julieta",Persona,CABA,Tarjeta de crédito
+223,"González, Gonzalo",Persona,Interior,Cupón / efectivo
+224,"Torres, Paula Verónica",Persona,CABA,Cupón / efectivo
+225,Farmacia Los Álamos S.A.S.,Empresa,GBA Sur,Débito automático
+226,"Giménez, Alejandro Sergio",Persona,GBA Sur,Débito automático
+227,Ferretería Los Álamos S.A.,Empresa,GBA Sur,Débito automático
+228,"Peralta, Matías",Persona,GBA Sur,Débito automático
+229,"Pereyra, Cecilia",Persona,GBA Oeste,Débito automático
+230,"Díaz, Natalia Florencia",Persona,GBA Norte,Débito automático
+231,"Rojas, Sergio",Persona,GBA Norte,Débito automático
+232,"Ríos, Juan Analía",Persona,GBA Sur,Tarjeta de crédito
+233,"Silva, Camila Ricardo",Persona,CABA,Débito automático
+234,"Molina, Florencia Natalia",Persona,CABA,Cupón / efectivo
+235,"Silva, Mariana Matías",Persona,CABA,Débito automático
+236,"Torres, Pablo",Persona,GBA Oeste,Cupón / efectivo
+237,"Ledesma, Agustina Sofía",Persona,GBA Norte,Cupón / efectivo
+238,Textil Norte S.R.L.,Empresa,GBA Oeste,Débito automático
+239,"Pereyra, Alejandro",Persona,GBA Oeste,Débito automático
+240,"Rojas, Hernán Laura",Persona,CABA,Débito automático
+241,"Ríos, Daniela",Persona,GBA Norte,Débito automático
+242,"Romero, Camila",Persona,CABA,Débito automático
+243,"Castro, Mariana",Persona,CABA,Débito automático
+244,"Quiroga, Verónica",Persona,CABA,Tarjeta de crédito
+245,"Romero, Roberto",Persona,GBA Norte,Débito automático
+246,"Flores, Natalia Facundo",Persona,GBA Sur,Débito automático
+247,"González, Analía Laura",Persona,GBA Oeste,Tarjeta de crédito
+248,"Ruiz, Mariana",Persona,CABA,Débito automático
+249,"Álvarez, Nicolás",Persona,CABA,Débito automático
+250,"Ferreyra, Andrés Marcelo",Persona,GBA Sur,Débito automático
+251,Estudio Norte S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+252,"Quiroga, Paula",Persona,CABA,Cupón / efectivo
+253,"Moreno, Fernando",Persona,GBA Sur,Cupón / efectivo
+254,"Flores, Leandro Gabriela",Persona,GBA Sur,Tarjeta de crédito
+255,"Luna, Florencia Federico",Persona,Interior,Cupón / efectivo
+256,"Vázquez, Facundo Julieta",Persona,GBA Sur,Débito automático
+257,Talleres del Sur S.A.,Empresa,CABA,Tarjeta de crédito
+258,"Acosta, Carlos",Persona,CABA,Tarjeta de crédito
+259,"Carrizo, Leandro Marcelo",Persona,GBA Norte,Débito automático
+260,Textil Las Heras S.A.S.,Empresa,GBA Norte,Débito automático
+261,"Gutiérrez, Pablo Leandro",Persona,GBA Sur,Débito automático
+262,"Ruiz, Nicolás",Persona,GBA Sur,Cupón / efectivo
+263,"Quiroga, Pablo",Persona,CABA,Débito automático
+264,"Godoy, María",Persona,GBA Sur,Tarjeta de crédito
+265,"Pérez, Matías Lorena",Persona,GBA Norte,Débito automático
+266,"Álvarez, Gonzalo",Persona,GBA Oeste,Tarjeta de crédito
+267,"Medina, Sergio",Persona,Interior,Débito automático
+268,"Godoy, Sergio",Persona,CABA,Débito automático
+269,"Giménez, Camila Ezequiel",Persona,GBA Norte,Débito automático
+270,Agro Del Parque S.A.,Empresa,GBA Norte,Tarjeta de crédito
+271,"Benítez, Gustavo Roberto",Persona,GBA Norte,Débito automático
+272,"Ramírez, Ezequiel",Persona,CABA,Tarjeta de crédito
+273,"Ledesma, Cecilia Cecilia",Persona,CABA,Cupón / efectivo
+274,"Gutiérrez, Daniela Gonzalo",Persona,GBA Norte,Débito automático
+275,"Juárez, Matías Ezequiel",Persona,Interior,Débito automático
+276,"Ferreyra, Laura Matías",Persona,GBA Oeste,Débito automático
+277,"Ramírez, Ezequiel Sofía",Persona,GBA Norte,Débito automático
+278,"Rojas, Ana Fernando",Persona,GBA Sur,Débito automático
+279,"Núñez, Silvina Julieta",Persona,GBA Norte,Débito automático
+280,"Ramírez, Hernán Daniela",Persona,GBA Norte,Débito automático
+281,"Herrera, Laura Cecilia",Persona,CABA,Tarjeta de crédito
+282,"Cabrera, Facundo Romina",Persona,CABA,Cupón / efectivo
+283,"Castro, Roberto",Persona,CABA,Cupón / efectivo
+284,"Benítez, Laura",Persona,CABA,Débito automático
+285,Agro El Puente S.A.,Empresa,GBA Oeste,Cupón / efectivo
+286,"Martínez, Ricardo Lorena",Persona,Interior,Cupón / efectivo
+287,"Aguirre, Agustina",Persona,CABA,Débito automático
+288,"Ponce, Paula",Persona,Interior,Débito automático
+289,"Juárez, Juan Natalia",Persona,GBA Norte,Débito automático
+290,Agro Palermo S.R.L.,Empresa,CABA,Cupón / efectivo
+291,"Álvarez, Pablo",Persona,GBA Oeste,Tarjeta de crédito
+292,"López, Gustavo Ricardo",Persona,Interior,Cupón / efectivo
+293,"Álvarez, Ezequiel Gabriela",Persona,Interior,Débito automático
+294,"Peralta, Roberto Paula",Persona,GBA Sur,Débito automático
+295,"Peralta, María",Persona,CABA,Cupón / efectivo
+296,"Sánchez, Sergio Carlos",Persona,GBA Sur,Tarjeta de crédito
+297,"Aguirre, Gustavo Andrés",Persona,GBA Sur,Cupón / efectivo
+298,"Vega, Analía Matías",Persona,GBA Sur,Cupón / efectivo
+299,"Domínguez, Mariana Laura",Persona,GBA Norte,Tarjeta de crédito
+300,"Castro, Gustavo Analía",Persona,GBA Norte,Cupón / efectivo
+301,"López, Camila",Persona,GBA Norte,Cupón / efectivo
+302,"Vega, Cecilia",Persona,GBA Sur,Débito automático
+303,"Acosta, Ricardo Gabriela",Persona,GBA Norte,Débito automático
+304,"González, Leandro",Persona,GBA Norte,Débito automático
+305,"Giménez, Nicolás Romina",Persona,Interior,Tarjeta de crédito
+306,"Martínez, Cecilia Julieta",Persona,CABA,Débito automático
+307,"Sánchez, Laura",Persona,GBA Norte,Débito automático
+308,"Juárez, Cecilia",Persona,GBA Norte,Débito automático
+309,"Juárez, Gonzalo",Persona,CABA,Cupón / efectivo
+310,"Vega, Gabriela Verónica",Persona,GBA Sur,Débito automático
+311,"Ramírez, Gabriela",Persona,GBA Sur,Débito automático
+312,"Ríos, Federico",Persona,GBA Sur,Cupón / efectivo
+313,"Ríos, Mariana Federico",Persona,GBA Norte,Cupón / efectivo
+314,Agro La Ribera S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+315,"Acosta, Julieta Verónica",Persona,GBA Sur,Débito automático
+316,"Morales, Marcelo Leandro",Persona,GBA Norte,Débito automático
+317,"Gutiérrez, Ezequiel Florencia",Persona,GBA Oeste,Débito automático
+318,"Aguirre, Facundo",Persona,GBA Norte,Cupón / efectivo
+319,"Romero, Silvina",Persona,GBA Norte,Tarjeta de crédito
+320,"Romero, Matías Daniela",Persona,CABA,Débito automático
+321,Panadería Del Valle S.R.L.,Empresa,GBA Oeste,Tarjeta de crédito
+322,"Ruiz, Paula",Persona,CABA,Débito automático
+323,"Giménez, Roberto",Persona,GBA Norte,Tarjeta de crédito
+324,"Godoy, Natalia Romina",Persona,GBA Oeste,Tarjeta de crédito
+325,Panadería El Puente S.A.S.,Empresa,Interior,Débito automático
+326,"Pérez, Matías",Persona,CABA,Tarjeta de crédito
+327,"Domínguez, Laura Mariana",Persona,GBA Sur,Débito automático
+328,Metalúrgica Palermo S.A.S.,Empresa,GBA Norte,Débito automático
+329,"Vázquez, Ricardo",Persona,GBA Sur,Débito automático
+330,"Giménez, Sergio Ana",Persona,GBA Sur,Débito automático
+331,"Álvarez, Julieta Alejandro",Persona,GBA Sur,Débito automático
+332,"Ríos, Daniela María",Persona,GBA Oeste,Débito automático
+333,"Giménez, Sofía",Persona,GBA Sur,Tarjeta de crédito
+334,"Domínguez, Sofía Cecilia",Persona,GBA Norte,Débito automático
+335,Librería Norte S.A.S.,Empresa,GBA Norte,Débito automático
+336,"Morales, Gustavo",Persona,Interior,Débito automático
+337,"Silva, Ana",Persona,CABA,Tarjeta de crédito
+338,"Godoy, Daniela Ana",Persona,GBA Sur,Débito automático
+339,Logística Mitre S.A.S.,Empresa,GBA Norte,Débito automático
+340,"Ríos, Carlos",Persona,GBA Norte,Tarjeta de crédito
+341,Metalúrgica Rivadavia S.A.S.,Empresa,GBA Sur,Tarjeta de crédito
+342,"Flores, Silvina",Persona,GBA Norte,Débito automático
+343,"Castro, Paula Andrés",Persona,GBA Sur,Débito automático
+344,"García, Verónica Camila",Persona,GBA Sur,Débito automático
+345,"Moreno, Florencia Lorena",Persona,GBA Norte,Débito automático
+346,"Luna, Laura",Persona,GBA Sur,Débito automático
+347,"Acosta, Facundo",Persona,GBA Norte,Tarjeta de crédito
+348,"Ledesma, Silvina",Persona,GBA Sur,Tarjeta de crédito
+349,"Méndez, Marcelo",Persona,CABA,Cupón / efectivo
+350,"Pérez, María Verónica",Persona,GBA Norte,Cupón / efectivo
+351,"Benítez, Gabriela Analía",Persona,GBA Oeste,Débito automático
+352,"García, Natalia",Persona,Interior,Débito automático
+353,"Herrera, Romina",Persona,GBA Sur,Tarjeta de crédito
+354,"Carrizo, Roberto",Persona,CABA,Cupón / efectivo
+355,"Herrera, Gustavo Sofía",Persona,CABA,Tarjeta de crédito
+356,Ferretería del Sur S.R.L.,Empresa,GBA Norte,Débito automático
+357,Textil del Sur S.R.L.,Empresa,Interior,Cupón / efectivo
+358,"Ruiz, Ezequiel Fernando",Persona,Interior,Débito automático
+359,"Díaz, Ricardo",Persona,GBA Norte,Cupón / efectivo
+360,"López, Hernán Cecilia",Persona,CABA,Débito automático
+361,Constructora La Esquina S.A.S.,Empresa,GBA Oeste,Débito automático
+362,"Vázquez, Andrés Romina",Persona,GBA Oeste,Tarjeta de crédito
+363,"Suárez, Analía",Persona,GBA Oeste,Tarjeta de crédito
+364,"Ramírez, Mariana",Persona,Interior,Débito automático
+365,"Pereyra, Ana Florencia",Persona,GBA Norte,Débito automático
+366,"Domínguez, Paula Carlos",Persona,GBA Oeste,Cupón / efectivo
+367,"Álvarez, María",Persona,GBA Sur,Tarjeta de crédito
+368,Transportes San Martín S.A.,Empresa,CABA,Tarjeta de crédito
+369,"Domínguez, Ezequiel",Persona,GBA Sur,Débito automático
+370,"García, Paula",Persona,CABA,Tarjeta de crédito
+371,"García, Ricardo",Persona,Interior,Débito automático
+372,"Medina, Juan",Persona,GBA Norte,Débito automático
+373,Transportes La Esquina S.R.L.,Empresa,GBA Sur,Débito automático
+374,"Domínguez, Natalia Fernando",Persona,GBA Oeste,Débito automático
+375,"Vázquez, María Julieta",Persona,CABA,Débito automático
+376,"Quiroga, Leandro Sergio",Persona,GBA Norte,Tarjeta de crédito
+377,"Romero, Lorena",Persona,GBA Norte,Cupón / efectivo
+378,"Vázquez, Matías",Persona,CABA,Débito automático
+379,"Romero, Julieta",Persona,GBA Oeste,Cupón / efectivo
+380,"Ferreyra, Agustina",Persona,CABA,Débito automático
+381,"Ledesma, Daniela",Persona,CABA,Débito automático
+382,"Ramírez, Lorena Verónica",Persona,CABA,Débito automático
+383,"Vázquez, Laura",Persona,GBA Oeste,Débito automático
+384,Librería del Oeste S.R.L.,Empresa,Interior,Cupón / efectivo
+385,"Benítez, Camila Andrés",Persona,Interior,Cupón / efectivo
+386,"Aguirre, Roberto",Persona,GBA Oeste,Débito automático
+387,"Torres, Hernán Sergio",Persona,GBA Oeste,Tarjeta de crédito
+388,"González, Mariana",Persona,GBA Norte,Cupón / efectivo
+389,"Ruiz, Leandro",Persona,GBA Norte,Cupón / efectivo
+390,"Sánchez, Facundo",Persona,CABA,Débito automático
+391,"Moreno, Julieta Agustina",Persona,GBA Norte,Cupón / efectivo
+392,"Luna, Paula Carlos",Persona,GBA Norte,Débito automático
+393,"Flores, Fernando Sofía",Persona,CABA,Tarjeta de crédito
+394,"Quiroga, Silvina",Persona,CABA,Tarjeta de crédito
+395,"Cabrera, Alejandro Julieta",Persona,GBA Sur,Tarjeta de crédito
+396,"Pereyra, Agustina",Persona,GBA Sur,Tarjeta de crédito
+397,"Vega, Roberto",Persona,GBA Norte,Débito automático
+398,"Quiroga, Camila Facundo",Persona,GBA Oeste,Tarjeta de crédito
+399,"Vega, Gabriela Gabriela",Persona,GBA Norte,Tarjeta de crédito
+400,"Rodríguez, Natalia Leandro",Persona,GBA Oeste,Cupón / efectivo
+401,"Gutiérrez, Laura",Persona,GBA Oeste,Cupón / efectivo
+402,"Ruiz, Leandro Lorena",Persona,CABA,Débito automático
+403,"Herrera, María Juan",Persona,GBA Oeste,Débito automático
+404,"Ferreyra, Alejandro",Persona,GBA Norte,Débito automático
+405,"Gutiérrez, Sofía Sofía",Persona,GBA Oeste,Cupón / efectivo
+406,"Sánchez, Gonzalo Agustina",Persona,GBA Oeste,Débito automático
+407,"García, Gustavo",Persona,GBA Norte,Cupón / efectivo
+408,"Herrera, Verónica Laura",Persona,Interior,Tarjeta de crédito
+409,"Pérez, Gabriela",Persona,GBA Oeste,Cupón / efectivo
+410,"López, Nicolás",Persona,GBA Norte,Tarjeta de crédito
+411,Panadería Los Álamos S.R.L.,Empresa,CABA,Cupón / efectivo
+412,"Moreno, Marcelo",Persona,GBA Sur,Cupón / efectivo
+413,"Acosta, Hernán Laura",Persona,GBA Oeste,Débito automático
+414,"Vázquez, Florencia Andrés",Persona,GBA Sur,Débito automático
+415,"Flores, Fernando Nicolás",Persona,GBA Sur,Tarjeta de crédito
+416,"Carrizo, Analía",Persona,GBA Norte,Débito automático
+417,"Álvarez, Verónica",Persona,GBA Sur,Débito automático
+418,"Ledesma, Gonzalo",Persona,CABA,Débito automático
+419,"Ortiz, Andrés Florencia",Persona,CABA,Débito automático
+420,Ferretería Norte S.A.S.,Empresa,Interior,Débito automático
+421,"Acosta, Daniela",Persona,GBA Norte,Débito automático
+422,"Domínguez, Nicolás Analía",Persona,Interior,Débito automático
+423,"Suárez, Roberto Cecilia",Persona,CABA,Débito automático
+424,"Pereyra, Federico Juan",Persona,GBA Oeste,Débito automático
+425,"Torres, Leandro",Persona,CABA,Débito automático
+426,"Carrizo, Roberto Pablo",Persona,CABA,Débito automático
+427,"Ruiz, Alejandro",Persona,CABA,Débito automático
+428,"Gutiérrez, Ana",Persona,GBA Oeste,Débito automático
+429,"Rodríguez, Romina",Persona,CABA,Débito automático
+430,"Molina, Roberto Fernando",Persona,GBA Sur,Tarjeta de crédito
+431,"Luna, Ricardo Hernán",Persona,GBA Norte,Cupón / efectivo
+432,"González, Facundo",Persona,CABA,Débito automático
+433,"Méndez, Carlos",Persona,GBA Norte,Cupón / efectivo
+434,Gastronomía Del Valle S.A.,Empresa,CABA,Débito automático
+435,"Gutiérrez, Fernando",Persona,CABA,Débito automático
+436,"Ríos, Cecilia",Persona,GBA Norte,Tarjeta de crédito
+437,Panadería Belgrano S.A.S.,Empresa,GBA Norte,Débito automático
+438,"Morales, Laura",Persona,CABA,Débito automático
+439,"Vega, Romina",Persona,Interior,Tarjeta de crédito
+440,"Gutiérrez, Juan",Persona,CABA,Cupón / efectivo
+441,"Ortiz, Analía",Persona,Interior,Tarjeta de crédito
+442,"López, Natalia Agustina",Persona,GBA Norte,Cupón / efectivo
+443,"Martínez, Paula Pablo",Persona,Interior,Cupón / efectivo
+444,Ferretería Los Álamos S.R.L.,Empresa,CABA,Cupón / efectivo
+445,"Rojas, Andrés Sofía",Persona,GBA Sur,Débito automático
+446,"Ríos, Sofía",Persona,CABA,Tarjeta de crédito
+447,"Torres, Matías",Persona,GBA Oeste,Cupón / efectivo
+448,"Ponce, Roberto Alejandro",Persona,CABA,Tarjeta de crédito
+449,"Ríos, Ricardo",Persona,GBA Norte,Cupón / efectivo
+450,"Luna, Alejandro Juan",Persona,CABA,Débito automático
+451,"Carrizo, Sergio",Persona,CABA,Débito automático
+452,"Luna, Natalia",Persona,Interior,Cupón / efectivo
+453,Constructora Del Valle S.R.L.,Empresa,GBA Norte,Débito automático
+454,"Vázquez, Sergio Julieta",Persona,CABA,Débito automático
+455,"Cabrera, Nicolás",Persona,GBA Norte,Cupón / efectivo
+456,"Ramírez, Alejandro",Persona,GBA Norte,Débito automático
+457,Ferretería Rivadavia S.R.L.,Empresa,GBA Oeste,Débito automático
+458,"García, Sergio Gustavo",Persona,GBA Norte,Débito automático
+459,"Romero, Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+460,"García, Roberto",Persona,CABA,Cupón / efectivo
+461,"Ponce, Fernando",Persona,CABA,Débito automático
+462,Gastronomía Las Heras S.A.S.,Empresa,CABA,Cupón / efectivo
+463,"Ruiz, Ricardo Federico",Persona,GBA Oeste,Débito automático
+464,"Quiroga, Leandro Sofía",Persona,GBA Oeste,Tarjeta de crédito
+465,"Flores, Ana",Persona,GBA Norte,Débito automático
+466,"Acosta, Leandro Lorena",Persona,GBA Oeste,Cupón / efectivo
+467,"Romero, Laura Nicolás",Persona,GBA Sur,Cupón / efectivo
+468,Metalúrgica San Martín S.A.,Empresa,Interior,Débito automático
+469,"Suárez, Sergio",Persona,GBA Sur,Débito automático
+470,"Rodríguez, Cecilia Cecilia",Persona,CABA,Débito automático
+471,"Romero, Nicolás Matías",Persona,Interior,Débito automático
+472,"Ponce, Alejandro",Persona,GBA Oeste,Tarjeta de crédito
+473,"Castro, Gustavo Roberto",Persona,GBA Norte,Tarjeta de crédito
+474,"Herrera, Facundo",Persona,GBA Norte,Tarjeta de crédito
+475,"Rodríguez, Paula María",Persona,CABA,Tarjeta de crédito
+476,"López, Alejandro Sergio",Persona,GBA Oeste,Tarjeta de crédito
+477,"Godoy, Julieta",Persona,CABA,Débito automático
+478,"Pérez, Carlos",Persona,GBA Oeste,Débito automático
+479,"Ponce, Gustavo",Persona,CABA,Cupón / efectivo
+480,Almacén San Martín S.A.,Empresa,GBA Oeste,Débito automático
+481,"Quiroga, Roberto",Persona,CABA,Débito automático
+482,"Torres, Camila Florencia",Persona,GBA Oeste,Tarjeta de crédito
+483,"Juárez, Fernando Silvina",Persona,GBA Norte,Tarjeta de crédito
+484,"Castro, Fernando",Persona,Interior,Cupón / efectivo
+485,"Peralta, Facundo",Persona,GBA Oeste,Cupón / efectivo
+486,Logística del Sur S.A.,Empresa,GBA Norte,Débito automático
+487,"Suárez, Mariana",Persona,CABA,Débito automático
+488,Estudio Del Parque S.A.,Empresa,GBA Norte,Débito automático
+489,"Giménez, Romina",Persona,CABA,Débito automático
+490,Logística Mitre S.A.,Empresa,GBA Sur,Débito automático
+491,"Ferreyra, Ezequiel Roberto",Persona,CABA,Tarjeta de crédito
+492,"Vega, Federico",Persona,GBA Oeste,Cupón / efectivo
+493,"Castro, Ricardo Camila",Persona,GBA Oeste,Débito automático
+494,"Morales, Ricardo Carlos",Persona,CABA,Débito automático
+495,"Ortiz, Carlos Analía",Persona,GBA Sur,Cupón / efectivo
+496,"Torres, Leandro Nicolás",Persona,CABA,Cupón / efectivo
+497,"García, Julieta",Persona,Interior,Débito automático
+498,"Ponce, Laura",Persona,GBA Sur,Tarjeta de crédito
+499,"Ruiz, Julieta",Persona,CABA,Débito automático
+500,"Juárez, Andrés María",Persona,Interior,Débito automático
+501,"Benítez, Cecilia Pablo",Persona,GBA Norte,Débito automático
+502,Almacén del Oeste S.A.,Empresa,CABA,Débito automático
+503,"Pereyra, Carlos",Persona,CABA,Tarjeta de crédito
+504,"Carrizo, Julieta",Persona,GBA Norte,Tarjeta de crédito
+505,Transportes Belgrano S.A.S.,Empresa,CABA,Débito automático
+506,"Ledesma, Julieta Romina",Persona,GBA Norte,Débito automático
+507,Gastronomía Norte S.R.L.,Empresa,GBA Sur,Débito automático
+508,"Luna, Marcelo",Persona,CABA,Débito automático
+509,"Giménez, Analía",Persona,GBA Norte,Débito automático
+510,"Ramírez, Roberto Julieta",Persona,CABA,Cupón / efectivo
+511,"Aguirre, Daniela María",Persona,GBA Sur,Tarjeta de crédito
+512,"Torres, Agustina Gustavo",Persona,GBA Norte,Débito automático
+513,Logística Belgrano S.R.L.,Empresa,CABA,Débito automático
+514,"Pérez, Andrés",Persona,GBA Sur,Cupón / efectivo
+515,"Romero, Andrés Ricardo",Persona,GBA Sur,Cupón / efectivo
+516,"Romero, Mariana",Persona,CABA,Débito automático
+517,"Ortiz, Matías",Persona,GBA Sur,Débito automático
+518,"Medina, Facundo Juan",Persona,CABA,Cupón / efectivo
+519,"Domínguez, Florencia",Persona,CABA,Tarjeta de crédito
+520,"Luna, Matías María",Persona,CABA,Débito automático
+521,"Godoy, Analía Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+522,Farmacia La Esquina S.A.S.,Empresa,CABA,Débito automático
+523,"Godoy, Verónica Roberto",Persona,GBA Sur,Tarjeta de crédito
+524,Agro del Sur S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+525,"Gutiérrez, Sofía Julieta",Persona,CABA,Cupón / efectivo
+526,"Suárez, Federico Romina",Persona,GBA Sur,Cupón / efectivo
+527,"Pereyra, Juan Carlos",Persona,GBA Norte,Débito automático
+528,"Rojas, Matías",Persona,CABA,Débito automático
+529,"Ponce, María",Persona,GBA Sur,Débito automático
+530,"Aguirre, Florencia",Persona,GBA Sur,Débito automático
+531,"Ramírez, Florencia",Persona,GBA Norte,Débito automático
+532,"Peralta, Analía Natalia",Persona,GBA Norte,Cupón / efectivo
+533,Talleres Las Heras S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+534,Ferretería San Martín S.A.,Empresa,GBA Norte,Débito automático
+535,"Flores, Sofía Gabriela",Persona,CABA,Cupón / efectivo
+536,"Díaz, Analía",Persona,GBA Sur,Débito automático
+537,"Godoy, Andrés Mariana",Persona,GBA Sur,Débito automático
+538,"Torres, Ana Pablo",Persona,Interior,Débito automático
+539,"Luna, Romina",Persona,CABA,Cupón / efectivo
+540,"Núñez, Carlos Lorena",Persona,GBA Norte,Tarjeta de crédito
+541,"Luna, Agustina",Persona,GBA Oeste,Débito automático
+542,Panadería Mitre S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+543,"Ponce, Alejandro Federico",Persona,GBA Norte,Cupón / efectivo
+544,"Godoy, Gonzalo",Persona,GBA Norte,Débito automático
+545,"Sánchez, Leandro Camila",Persona,GBA Sur,Débito automático
+546,"Rodríguez, Pablo",Persona,CABA,Débito automático
+547,"Molina, Mariana Daniela",Persona,CABA,Cupón / efectivo
+548,"Castro, María",Persona,GBA Sur,Tarjeta de crédito
+549,Estudio La Ribera S.R.L.,Empresa,CABA,Débito automático
+550,"Flores, Gustavo",Persona,Interior,Débito automático
+551,"Morales, Gustavo Ezequiel",Persona,Interior,Débito automático
+552,"Ledesma, Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+553,"Torres, Ricardo Lorena",Persona,GBA Oeste,Cupón / efectivo
+554,Gastronomía Del Parque S.A.S.,Empresa,CABA,Cupón / efectivo
+555,Almacén Del Parque S.A.,Empresa,Interior,Cupón / efectivo
+556,"González, Florencia Daniela",Persona,Interior,Débito automático
+557,Talleres Palermo S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+558,"Rodríguez, Matías",Persona,CABA,Tarjeta de crédito
+559,"Ledesma, Pablo",Persona,CABA,Cupón / efectivo
+560,Textil Del Valle S.A.S.,Empresa,GBA Norte,Débito automático
+561,Textil del Sur S.A.,Empresa,CABA,Débito automático
+562,Almacén del Sur S.A.,Empresa,CABA,Débito automático
+563,"Luna, Ana",Persona,Interior,Cupón / efectivo
+564,"Aguirre, Carlos Daniela",Persona,CABA,Cupón / efectivo
+565,"Rojas, Paula Fernando",Persona,Interior,Débito automático
+566,"Vázquez, Pablo",Persona,GBA Sur,Débito automático
+567,"Torres, Florencia Verónica",Persona,CABA,Débito automático
+568,Estudio Norte S.A.,Empresa,CABA,Débito automático
+569,Constructora San Martín S.R.L.,Empresa,GBA Norte,Débito automático
+570,"Vega, Natalia Ana",Persona,GBA Norte,Débito automático
+571,"Moreno, Marcelo Nicolás",Persona,GBA Norte,Débito automático
+572,"Ruiz, Sergio Hernán",Persona,CABA,Cupón / efectivo
+573,"Pereyra, Federico Julieta",Persona,CABA,Tarjeta de crédito
+574,Ferretería Del Valle S.R.L.,Empresa,GBA Oeste,Cupón / efectivo
+575,"Vázquez, Julieta",Persona,GBA Oeste,Tarjeta de crédito
+576,Farmacia Palermo S.R.L.,Empresa,Interior,Débito automático
+577,"Núñez, Pablo Pablo",Persona,CABA,Débito automático
+578,"Gutiérrez, Ricardo Lorena",Persona,CABA,Débito automático
+579,"Aguirre, Ricardo",Persona,CABA,Débito automático
+580,"Juárez, Facundo Fernando",Persona,Interior,Débito automático
+581,"Torres, Daniela",Persona,GBA Norte,Débito automático
+582,"Medina, Laura Lorena",Persona,Interior,Débito automático
+583,"Díaz, Pablo",Persona,GBA Norte,Cupón / efectivo
+584,"Ortiz, Ezequiel",Persona,GBA Norte,Tarjeta de crédito
+585,"Suárez, Matías",Persona,CABA,Débito automático
+586,"Pérez, Laura",Persona,Interior,Débito automático
+587,Librería La Ribera S.R.L.,Empresa,CABA,Débito automático
+588,Constructora Del Valle S.A.,Empresa,Interior,Tarjeta de crédito
+589,Estudio El Puente S.A.S.,Empresa,GBA Norte,Débito automático
+590,"Herrera, Natalia Gonzalo",Persona,CABA,Débito automático
+591,"Luna, Silvina",Persona,GBA Norte,Débito automático
+592,"Benítez, Verónica Mariana",Persona,CABA,Cupón / efectivo
+593,"Ferreyra, Ricardo",Persona,Interior,Tarjeta de crédito
+594,Talleres Rivadavia S.A.S.,Empresa,GBA Norte,Débito automático
+595,"Domínguez, Julieta Ana",Persona,CABA,Débito automático
+596,"Ruiz, Marcelo",Persona,CABA,Débito automático
+597,"Ríos, Roberto Pablo",Persona,CABA,Tarjeta de crédito
+598,"Juárez, Mariana Ana",Persona,CABA,Débito automático
+599,"Benítez, Natalia Alejandro",Persona,Interior,Débito automático
+600,"Ríos, Sergio María",Persona,Interior,Débito automático
+601,"Rojas, Cecilia Cecilia",Persona,GBA Norte,Débito automático
+602,Talleres Palermo S.A.S.,Empresa,GBA Norte,Débito automático
+603,"Moreno, Nicolás Analía",Persona,CABA,Débito automático
+604,"Pereyra, Analía",Persona,CABA,Cupón / efectivo
+605,Logística San José S.A.,Empresa,CABA,Débito automático
+606,"Morales, Camila",Persona,CABA,Cupón / efectivo
+607,"Torres, Ricardo Analía",Persona,Interior,Tarjeta de crédito
+608,"Molina, Carlos",Persona,CABA,Tarjeta de crédito
+609,"Medina, Matías",Persona,GBA Oeste,Cupón / efectivo
+610,Almacén La Ribera S.R.L.,Empresa,GBA Norte,Débito automático
+611,Ferretería Belgrano S.R.L.,Empresa,GBA Sur,Débito automático
+612,"Silva, Hernán Verónica",Persona,CABA,Débito automático
+613,"Ferreyra, Sergio Hernán",Persona,GBA Sur,Débito automático
+614,Metalúrgica Del Valle S.R.L.,Empresa,CABA,Débito automático
+615,"Godoy, Pablo",Persona,GBA Oeste,Débito automático
+616,"López, Fernando Andrés",Persona,GBA Sur,Débito automático
+617,"Rojas, Julieta",Persona,GBA Norte,Cupón / efectivo
+618,"Medina, Analía Matías",Persona,GBA Oeste,Tarjeta de crédito
+619,Panadería San Martín S.A.,Empresa,Interior,Tarjeta de crédito
+620,Constructora Rivadavia S.A.S.,Empresa,GBA Oeste,Débito automático
+621,"Vázquez, Federico",Persona,GBA Oeste,Débito automático
+622,Distribuidora del Oeste S.R.L.,Empresa,CABA,Débito automático
+623,"Luna, Camila",Persona,GBA Norte,Débito automático
+624,"López, Romina Facundo",Persona,GBA Oeste,Débito automático
+625,"Pereyra, Paula",Persona,GBA Oeste,Débito automático
+626,"Romero, Alejandro Romina",Persona,CABA,Débito automático
+627,"Ramírez, Laura Alejandro",Persona,GBA Norte,Cupón / efectivo
+628,"Martínez, Ana",Persona,CABA,Débito automático
+629,"Peralta, Mariana Federico",Persona,CABA,Cupón / efectivo
+630,"Ledesma, Roberto Silvina",Persona,GBA Norte,Débito automático
+631,"Rodríguez, Verónica Alejandro",Persona,CABA,Cupón / efectivo
+632,"Flores, Sergio Federico",Persona,CABA,Débito automático
+633,"González, Cecilia",Persona,CABA,Cupón / efectivo
+634,"Medina, Leandro Carlos",Persona,CABA,Cupón / efectivo
+635,"Rojas, Marcelo Laura",Persona,GBA Oeste,Débito automático
+636,Estudio del Sur S.A.,Empresa,CABA,Débito automático
+637,"Silva, Julieta",Persona,CABA,Cupón / efectivo
+638,"Godoy, Mariana Silvina",Persona,Interior,Débito automático
+639,Estudio El Puente S.A.,Empresa,GBA Sur,Débito automático
+640,"Vázquez, Nicolás Sergio",Persona,Interior,Tarjeta de crédito
+641,"Suárez, Ana Julieta",Persona,GBA Norte,Débito automático
+642,"Ortiz, Facundo",Persona,GBA Norte,Débito automático
+643,"Martínez, Silvina Facundo",Persona,GBA Sur,Débito automático
+644,"Herrera, Andrés Romina",Persona,GBA Norte,Cupón / efectivo
+645,"Rodríguez, Gabriela",Persona,CABA,Débito automático
+646,"Silva, Daniela Mariana",Persona,GBA Norte,Cupón / efectivo
+647,"Ramírez, Verónica Ezequiel",Persona,GBA Sur,Tarjeta de crédito
+648,"Aguirre, Gonzalo Facundo",Persona,CABA,Tarjeta de crédito
+649,"Romero, Florencia Federico",Persona,GBA Oeste,Cupón / efectivo
+650,Distribuidora El Puente S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+651,"Ledesma, Juan Leandro",Persona,CABA,Débito automático
+652,Logística La Esquina S.R.L.,Empresa,Interior,Débito automático
+653,Constructora San José S.R.L.,Empresa,CABA,Débito automático
+654,"López, Natalia",Persona,GBA Norte,Débito automático
+655,"González, Federico",Persona,CABA,Débito automático
+656,"García, Matías Ezequiel",Persona,CABA,Tarjeta de crédito
+657,"López, Matías Fernando",Persona,GBA Oeste,Débito automático
+658,Talleres Del Valle S.A.S.,Empresa,GBA Norte,Débito automático
+659,Textil Las Heras S.A.,Empresa,GBA Sur,Débito automático
+660,"Aguirre, Nicolás Facundo",Persona,CABA,Débito automático
+661,"Molina, Marcelo Juan",Persona,GBA Norte,Tarjeta de crédito
+662,"Ramírez, Sofía",Persona,CABA,Débito automático
+663,"Ramírez, Analía Hernán",Persona,GBA Norte,Tarjeta de crédito
+664,Metalúrgica La Esquina S.A.,Empresa,CABA,Tarjeta de crédito
+665,"Suárez, Ricardo",Persona,GBA Oeste,Tarjeta de crédito
+666,"Ferreyra, Julieta Federico",Persona,CABA,Débito automático
+667,"Martínez, Leandro Leandro",Persona,CABA,Débito automático
+668,Constructora El Puente S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+669,Gastronomía La Esquina S.A.,Empresa,CABA,Débito automático
+670,"Núñez, Analía",Persona,Interior,Tarjeta de crédito
+671,"Vega, María Federico",Persona,CABA,Débito automático
+672,"Peralta, Paula",Persona,CABA,Débito automático
+673,"Ortiz, Cecilia Gustavo",Persona,GBA Norte,Débito automático
+674,"Ortiz, Juan Silvina",Persona,CABA,Débito automático
+675,"Núñez, Cecilia Cecilia",Persona,GBA Norte,Débito automático
+676,"Vega, Sergio Juan",Persona,GBA Oeste,Débito automático
+677,"Ramírez, Cecilia",Persona,GBA Norte,Débito automático
+678,"Ríos, María",Persona,CABA,Débito automático
+679,"Silva, Daniela",Persona,GBA Norte,Cupón / efectivo
+680,"Pérez, Agustina Camila",Persona,GBA Sur,Débito automático
+681,"Vega, Marcelo Facundo",Persona,CABA,Débito automático
+682,Panadería del Sur S.A.S.,Empresa,GBA Norte,Débito automático
+683,Logística del Oeste S.A.S.,Empresa,CABA,Débito automático
+684,"Silva, Camila Verónica",Persona,CABA,Débito automático
+685,Gastronomía Del Valle S.A.S.,Empresa,GBA Oeste,Débito automático
+686,"González, Marcelo Pablo",Persona,GBA Sur,Débito automático
+687,"Ruiz, Matías Paula",Persona,GBA Norte,Débito automático
+688,"Núñez, Agustina Gustavo",Persona,GBA Norte,Débito automático
+689,"Peralta, Ana",Persona,GBA Oeste,Débito automático
+690,"Suárez, Mariana Alejandro",Persona,GBA Sur,Tarjeta de crédito
+691,"López, Sofía Camila",Persona,GBA Oeste,Débito automático
+692,"Rojas, Roberto Natalia",Persona,GBA Sur,Tarjeta de crédito
+693,"Benítez, Pablo",Persona,GBA Norte,Débito automático
+694,"Godoy, Agustina Ezequiel",Persona,GBA Sur,Débito automático
+695,"Aguirre, Agustina Ana",Persona,GBA Sur,Débito automático
+696,"Díaz, Gustavo",Persona,CABA,Cupón / efectivo
+697,"Vega, Daniela",Persona,GBA Norte,Débito automático
+698,"Flores, Federico Ricardo",Persona,CABA,Débito automático
+699,"González, Sofía",Persona,CABA,Tarjeta de crédito
+700,"Ponce, Sergio Sofía",Persona,Interior,Cupón / efectivo
+701,"Benítez, Daniela",Persona,CABA,Débito automático
+702,"Cabrera, Matías Carlos",Persona,Interior,Débito automático
+703,"Giménez, Silvina",Persona,GBA Sur,Cupón / efectivo
+704,"Acosta, Roberto Julieta",Persona,CABA,Débito automático
+705,Farmacia Belgrano S.A.S.,Empresa,Interior,Tarjeta de crédito
+706,Textil La Esquina S.A.S.,Empresa,GBA Sur,Débito automático
+707,Logística Del Valle S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+708,Almacén Norte S.R.L.,Empresa,GBA Norte,Débito automático
+709,"Flores, Juan",Persona,GBA Norte,Débito automático
+710,"Ledesma, Hernán Juan",Persona,CABA,Débito automático
+711,Transportes Mitre S.A.,Empresa,GBA Norte,Débito automático
+712,"Vázquez, Carlos Julieta",Persona,CABA,Tarjeta de crédito
+713,"Álvarez, Sergio Pablo",Persona,GBA Norte,Tarjeta de crédito
+714,"Ledesma, Florencia",Persona,CABA,Débito automático
+715,"Suárez, Daniela Analía",Persona,CABA,Débito automático
+716,"Juárez, Sofía Natalia",Persona,GBA Norte,Cupón / efectivo
+717,Estudio del Oeste S.R.L.,Empresa,CABA,Cupón / efectivo
+718,"Cabrera, Fernando Lorena",Persona,CABA,Tarjeta de crédito
+719,"Luna, Florencia Daniela",Persona,GBA Norte,Débito automático
+720,"Moreno, Analía Cecilia",Persona,Interior,Débito automático
+721,Textil La Ribera S.R.L.,Empresa,CABA,Débito automático
+722,"Gutiérrez, Federico",Persona,Interior,Débito automático
+723,"Godoy, Julieta Paula",Persona,CABA,Débito automático
+724,"Acosta, Sofía Silvina",Persona,GBA Oeste,Tarjeta de crédito
+725,"García, Sofía Marcelo",Persona,GBA Sur,Débito automático
+726,"Godoy, Ezequiel",Persona,CABA,Cupón / efectivo
+727,"Ríos, Ezequiel Alejandro",Persona,GBA Oeste,Cupón / efectivo
+728,"Rodríguez, Natalia",Persona,GBA Oeste,Débito automático
+729,"Acosta, Roberto Ricardo",Persona,GBA Oeste,Débito automático
+730,"González, Matías",Persona,GBA Oeste,Débito automático
+731,"Castro, Gabriela",Persona,GBA Norte,Cupón / efectivo
+732,"Rojas, Ana",Persona,GBA Norte,Tarjeta de crédito
+733,"Gutiérrez, Daniela",Persona,Interior,Tarjeta de crédito
+734,"Ferreyra, Natalia Mariana",Persona,GBA Norte,Tarjeta de crédito
+735,"Ledesma, Federico",Persona,GBA Sur,Tarjeta de crédito
+736,Almacén Norte S.A.S.,Empresa,GBA Norte,Cupón / efectivo
+737,"Medina, Alejandro",Persona,GBA Norte,Cupón / efectivo
+738,"Luna, Hernán Sergio",Persona,GBA Sur,Cupón / efectivo
+739,"García, Analía Florencia",Persona,Interior,Tarjeta de crédito
+740,"Carrizo, Hernán Gonzalo",Persona,CABA,Tarjeta de crédito
+741,"Romero, Verónica",Persona,CABA,Débito automático
+742,Logística Belgrano S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+743,"Ruiz, Carlos",Persona,CABA,Cupón / efectivo
+744,"Vega, Fernando",Persona,CABA,Cupón / efectivo
+745,"Silva, Gonzalo Cecilia",Persona,CABA,Débito automático
+746,"Peralta, Andrés Cecilia",Persona,CABA,Débito automático
+747,"Díaz, Camila",Persona,CABA,Débito automático
+748,"Carrizo, Ezequiel",Persona,GBA Oeste,Tarjeta de crédito
+749,Logística El Puente S.R.L.,Empresa,GBA Norte,Débito automático
+750,"Pérez, Laura Alejandro",Persona,GBA Norte,Débito automático
+751,"Díaz, Paula Cecilia",Persona,CABA,Débito automático
+752,"Díaz, Camila Ana",Persona,CABA,Cupón / efectivo
+753,"Méndez, Nicolás Sofía",Persona,GBA Sur,Débito automático
+754,"Herrera, Paula Camila",Persona,GBA Sur,Cupón / efectivo
+755,"Martínez, Camila",Persona,Interior,Débito automático
+756,"Flores, Andrés",Persona,GBA Oeste,Tarjeta de crédito
+757,Textil La Esquina S.R.L.,Empresa,GBA Oeste,Débito automático
+758,"Herrera, Gonzalo Natalia",Persona,CABA,Débito automático
+759,"Suárez, Gonzalo Natalia",Persona,CABA,Débito automático
+760,Ferretería San José S.A.S.,Empresa,Interior,Débito automático
+761,"Acosta, Federico Fernando",Persona,Interior,Cupón / efectivo
+762,"Herrera, Pablo Ricardo",Persona,GBA Oeste,Tarjeta de crédito
+763,"Martínez, Nicolás Ricardo",Persona,GBA Norte,Débito automático
+764,"Pérez, Leandro",Persona,GBA Sur,Cupón / efectivo
+765,"Méndez, Verónica Ana",Persona,Interior,Débito automático
+766,"Ferreyra, Gabriela Facundo",Persona,GBA Oeste,Cupón / efectivo
+767,"Molina, Natalia Laura",Persona,GBA Oeste,Tarjeta de crédito
+768,"Gutiérrez, María",Persona,CABA,Cupón / efectivo
+769,"Medina, Federico Gonzalo",Persona,GBA Sur,Cupón / efectivo
+770,"Benítez, Camila",Persona,GBA Sur,Débito automático
+771,"Morales, Analía Roberto",Persona,GBA Sur,Cupón / efectivo
+772,"Ponce, Lorena Roberto",Persona,GBA Sur,Cupón / efectivo
+773,"Ortiz, Mariana Andrés",Persona,GBA Sur,Débito automático
+774,"Martínez, Ricardo Carlos",Persona,GBA Norte,Cupón / efectivo
+775,"Benítez, Paula",Persona,GBA Sur,Débito automático
+776,"Rodríguez, Fernando",Persona,GBA Norte,Débito automático
+777,"Gutiérrez, Alejandro",Persona,CABA,Débito automático
+778,"Suárez, Federico Ricardo",Persona,Interior,Débito automático
+779,"Ledesma, Fernando Roberto",Persona,CABA,Tarjeta de crédito
+780,"Pérez, Cecilia Gabriela",Persona,CABA,Débito automático
+781,"Vázquez, Alejandro Fernando",Persona,CABA,Débito automático
+782,"Vega, Nicolás Paula",Persona,CABA,Débito automático
+783,"Medina, Mariana Fernando",Persona,GBA Oeste,Cupón / efectivo
+784,"Juárez, Gustavo",Persona,GBA Oeste,Débito automático
+785,"Morales, Paula Verónica",Persona,GBA Norte,Cupón / efectivo
+786,Almacén La Ribera S.A.S.,Empresa,CABA,Cupón / efectivo
+787,"Ruiz, Analía Lorena",Persona,Interior,Tarjeta de crédito
+788,Distribuidora Del Valle S.A.,Empresa,Interior,Tarjeta de crédito
+789,Farmacia El Puente S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+790,"Domínguez, Sofía",Persona,CABA,Débito automático
+791,"Vega, María",Persona,CABA,Cupón / efectivo
+792,"Domínguez, Daniela",Persona,GBA Norte,Tarjeta de crédito
+793,"Ortiz, Camila",Persona,GBA Norte,Débito automático
+794,"Ponce, Matías Gustavo",Persona,CABA,Débito automático
+795,"Ramírez, Alejandro Gustavo",Persona,GBA Sur,Débito automático
+796,Logística La Esquina S.A.,Empresa,CABA,Cupón / efectivo
+797,Gastronomía La Esquina S.A.S.,Empresa,CABA,Cupón / efectivo
+798,"Sánchez, Sergio",Persona,CABA,Tarjeta de crédito
+799,"Aguirre, Paula",Persona,CABA,Tarjeta de crédito
+800,Panadería Las Heras S.R.L.,Empresa,CABA,Cupón / efectivo
+801,"Vega, Silvina",Persona,CABA,Tarjeta de crédito
+802,"Ortiz, María Federico",Persona,GBA Norte,Tarjeta de crédito
+803,"Ramírez, Federico",Persona,GBA Sur,Débito automático
+804,"Luna, Ricardo Pablo",Persona,Interior,Cupón / efectivo
+805,"Ledesma, Agustina",Persona,GBA Sur,Cupón / efectivo
+806,Gastronomía Palermo S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+807,"López, Lorena Gonzalo",Persona,GBA Sur,Cupón / efectivo
+808,"Medina, Ana",Persona,CABA,Cupón / efectivo
+809,"Pérez, Juan",Persona,GBA Oeste,Débito automático
+810,"Méndez, Sergio Cecilia",Persona,GBA Norte,Débito automático
+811,"Méndez, Paula Lorena",Persona,Interior,Tarjeta de crédito
+812,"Rojas, Facundo",Persona,GBA Sur,Débito automático
+813,Distribuidora La Esquina S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+814,"Castro, Marcelo",Persona,GBA Oeste,Débito automático
+815,"Herrera, Leandro",Persona,CABA,Cupón / efectivo
+816,Estudio Del Valle S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+817,"Torres, Roberto",Persona,GBA Sur,Tarjeta de crédito
+818,"Díaz, Sofía Carlos",Persona,GBA Norte,Débito automático
+819,Librería Palermo S.A.,Empresa,CABA,Débito automático
+820,"Torres, Sofía",Persona,CABA,Débito automático
+821,"Díaz, Carlos Facundo",Persona,GBA Norte,Débito automático
+822,"Ramírez, Mariana Alejandro",Persona,CABA,Débito automático
+823,"Gutiérrez, Romina",Persona,GBA Norte,Cupón / efectivo
+824,"Juárez, Mariana",Persona,GBA Sur,Débito automático
+825,"Acosta, Verónica Alejandro",Persona,GBA Norte,Débito automático
+826,"López, Sofía Sergio",Persona,GBA Oeste,Débito automático
+827,"Torres, Juan Nicolás",Persona,Interior,Débito automático
+828,"Medina, Mariana",Persona,CABA,Débito automático
+829,Ferretería San Martín S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+830,"Moreno, Carlos Gabriela",Persona,CABA,Débito automático
+831,"Díaz, María",Persona,GBA Oeste,Cupón / efectivo
+832,"Medina, Nicolás",Persona,CABA,Débito automático
+833,"Ferreyra, Federico Facundo",Persona,Interior,Tarjeta de crédito
+834,"Aguirre, Natalia",Persona,CABA,Débito automático
+835,"Méndez, Matías",Persona,GBA Norte,Tarjeta de crédito
+836,"Godoy, Laura",Persona,CABA,Débito automático
+837,"Moreno, Romina Romina",Persona,GBA Oeste,Débito automático
+838,"Méndez, Leandro María",Persona,GBA Sur,Débito automático
+839,"Molina, Andrés Daniela",Persona,GBA Norte,Cupón / efectivo
+840,"Méndez, Sofía Julieta",Persona,Interior,Tarjeta de crédito
+841,"Silva, Laura Juan",Persona,CABA,Cupón / efectivo
+842,"Martínez, Leandro Analía",Persona,GBA Oeste,Cupón / efectivo
+843,Gastronomía San Martín S.A.S.,Empresa,Interior,Cupón / efectivo
+844,"Herrera, Julieta",Persona,GBA Oeste,Tarjeta de crédito
+845,"López, Agustina",Persona,CABA,Tarjeta de crédito
+846,"Luna, Cecilia Leandro",Persona,CABA,Cupón / efectivo
+847,"Benítez, Romina Natalia",Persona,CABA,Tarjeta de crédito
+848,"Moreno, Juan Lorena",Persona,GBA Oeste,Tarjeta de crédito
+849,Constructora Las Heras S.A.,Empresa,CABA,Tarjeta de crédito
+850,"Vázquez, Daniela Fernando",Persona,GBA Norte,Débito automático
+851,"Ríos, Gabriela",Persona,Interior,Tarjeta de crédito
+852,"Rojas, Cecilia",Persona,GBA Sur,Tarjeta de crédito
+853,"Domínguez, Gustavo",Persona,GBA Norte,Cupón / efectivo
+854,Panadería Del Parque S.A.S.,Empresa,GBA Oeste,Cupón / efectivo
+855,"Cabrera, Ezequiel",Persona,GBA Norte,Débito automático
+856,"Quiroga, Ezequiel",Persona,CABA,Cupón / efectivo
+857,Transportes del Sur S.A.S.,Empresa,CABA,Cupón / efectivo
+858,"Sánchez, Romina Matías",Persona,CABA,Tarjeta de crédito
+859,"Ferreyra, Gustavo Federico",Persona,GBA Norte,Débito automático
+860,"Giménez, Facundo",Persona,GBA Norte,Débito automático
+861,"Sánchez, Verónica Natalia",Persona,CABA,Tarjeta de crédito
+862,"Vega, María Camila",Persona,CABA,Tarjeta de crédito
+863,"Sánchez, Florencia Pablo",Persona,GBA Norte,Débito automático
+864,"Acosta, Pablo Julieta",Persona,GBA Norte,Débito automático
+865,"Luna, Silvina Alejandro",Persona,CABA,Débito automático
+866,"Carrizo, Pablo",Persona,CABA,Cupón / efectivo
+867,Librería del Sur S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+868,"Méndez, Julieta Daniela",Persona,CABA,Débito automático
+869,"Aguirre, Agustina Leandro",Persona,GBA Sur,Cupón / efectivo
+870,"Peralta, Analía Carlos",Persona,CABA,Tarjeta de crédito
+871,Logística Norte S.R.L.,Empresa,GBA Oeste,Tarjeta de crédito
+872,"Herrera, Carlos Federico",Persona,GBA Sur,Débito automático
+873,"Pereyra, Pablo",Persona,Interior,Débito automático
+874,"Ríos, Lorena",Persona,GBA Oeste,Débito automático
+875,"Núñez, Laura",Persona,GBA Norte,Débito automático
+876,"Pérez, Analía Fernando",Persona,CABA,Cupón / efectivo
+877,"Álvarez, Paula",Persona,GBA Norte,Débito automático
+878,"Vázquez, Agustina Natalia",Persona,GBA Sur,Débito automático
+879,"Moreno, Sergio",Persona,GBA Norte,Tarjeta de crédito
+880,"Rodríguez, Agustina",Persona,GBA Sur,Cupón / efectivo
+881,"Méndez, Gabriela Gustavo",Persona,GBA Sur,Tarjeta de crédito
+882,Almacén Palermo S.A.,Empresa,CABA,Tarjeta de crédito
+883,"Torres, Natalia Matías",Persona,CABA,Débito automático
+884,Distribuidora La Ribera S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+885,"Juárez, Andrés Julieta",Persona,GBA Sur,Cupón / efectivo
+886,"Álvarez, Roberto",Persona,GBA Sur,Débito automático
+887,"Morales, Marcelo Julieta",Persona,Interior,Tarjeta de crédito
+888,"Silva, Ana Daniela",Persona,GBA Sur,Débito automático
+889,"Díaz, Carlos",Persona,CABA,Tarjeta de crédito
+890,"Acosta, Sergio Hernán",Persona,CABA,Débito automático
+891,"Flores, Analía Julieta",Persona,CABA,Débito automático
+892,"Benítez, Alejandro",Persona,GBA Oeste,Débito automático
+893,"Silva, Camila",Persona,GBA Sur,Débito automático
+894,"Ramírez, Hernán Sergio",Persona,CABA,Cupón / efectivo
+895,"Molina, Analía Romina",Persona,CABA,Débito automático
+896,"Díaz, Lorena Pablo",Persona,GBA Oeste,Tarjeta de crédito
+897,"Pereyra, Andrés Silvina",Persona,GBA Norte,Cupón / efectivo
+898,"Suárez, Julieta",Persona,CABA,Débito automático
+899,"Morales, Andrés Matías",Persona,GBA Norte,Débito automático
+900,"Díaz, Ana",Persona,CABA,Débito automático
+901,"Rodríguez, Florencia Gustavo",Persona,CABA,Débito automático
+902,"Giménez, Gabriela",Persona,GBA Oeste,Débito automático
+903,"Ramírez, Hernán Ricardo",Persona,GBA Norte,Cupón / efectivo
+904,Talleres Mitre S.R.L.,Empresa,CABA,Débito automático
+905,"Pérez, Fernando",Persona,GBA Norte,Débito automático
+906,"Romero, Sergio",Persona,GBA Norte,Débito automático
+907,"Castro, Ana Nicolás",Persona,CABA,Débito automático
+908,"Domínguez, Alejandro",Persona,GBA Norte,Cupón / efectivo
+909,"Ruiz, Sergio",Persona,Interior,Débito automático
+910,"Giménez, Hernán Agustina",Persona,CABA,Débito automático
+911,"Aguirre, Cecilia",Persona,GBA Sur,Débito automático
+912,"Molina, Lorena",Persona,GBA Norte,Tarjeta de crédito
+913,Agro San José S.A.S.,Empresa,GBA Oeste,Débito automático
+914,"Ramírez, Analía",Persona,GBA Sur,Débito automático
+915,"Carrizo, Pablo María",Persona,Interior,Cupón / efectivo
+916,"Ledesma, Leandro",Persona,CABA,Débito automático
+917,Gastronomía La Esquina S.R.L.,Empresa,GBA Oeste,Débito automático
+918,"Ruiz, Sofía",Persona,Interior,Cupón / efectivo
+919,"Ramírez, Leandro",Persona,Interior,Débito automático
+920,Ferretería del Sur S.A.,Empresa,GBA Sur,Débito automático
+921,"Godoy, Fernando Fernando",Persona,GBA Norte,Cupón / efectivo
+922,"Peralta, Julieta Hernán",Persona,GBA Sur,Débito automático
+923,"Castro, Hernán María",Persona,GBA Sur,Débito automático
+924,"Castro, Carlos Florencia",Persona,GBA Sur,Tarjeta de crédito
+925,"Ponce, Juan Agustina",Persona,GBA Oeste,Débito automático
+926,"Díaz, Nicolás Nicolás",Persona,CABA,Débito automático
+927,"Molina, Daniela María",Persona,GBA Oeste,Débito automático
+928,"Núñez, Verónica",Persona,GBA Oeste,Tarjeta de crédito
+929,"Ponce, Romina Gabriela",Persona,GBA Norte,Tarjeta de crédito
+930,"Ríos, Gonzalo",Persona,CABA,Débito automático
+931,"Godoy, Marcelo Mariana",Persona,GBA Oeste,Tarjeta de crédito
+932,"Díaz, Hernán Camila",Persona,GBA Norte,Débito automático
+933,"Díaz, Federico",Persona,CABA,Débito automático
+934,Almacén Del Valle S.R.L.,Empresa,GBA Oeste,Tarjeta de crédito
+935,Gastronomía San José S.A.,Empresa,GBA Oeste,Débito automático
+936,"Pereyra, Silvina",Persona,CABA,Débito automático
+937,Distribuidora Del Parque S.R.L.,Empresa,GBA Oeste,Débito automático
+938,"Morales, Fernando",Persona,GBA Norte,Débito automático
+939,"Martínez, Juan Leandro",Persona,Interior,Tarjeta de crédito
+940,"Moreno, Ana Paula",Persona,CABA,Débito automático
+941,"Juárez, Ricardo",Persona,GBA Norte,Tarjeta de crédito
+942,"García, Leandro",Persona,CABA,Cupón / efectivo
+943,Transportes Del Valle S.A.,Empresa,CABA,Tarjeta de crédito
+944,"Carrizo, Sofía",Persona,GBA Norte,Tarjeta de crédito
+945,"Cabrera, Juan",Persona,GBA Norte,Débito automático
+946,"Ledesma, Gabriela Juan",Persona,CABA,Tarjeta de crédito
+947,"Ferreyra, Juan",Persona,GBA Norte,Débito automático
+948,"Ortiz, Daniela",Persona,CABA,Débito automático
+949,"Ramírez, Facundo Facundo",Persona,GBA Norte,Débito automático
+950,"Herrera, Marcelo",Persona,GBA Oeste,Tarjeta de crédito
+951,Constructora del Sur S.R.L.,Empresa,CABA,Débito automático
+952,"Méndez, Natalia Analía",Persona,GBA Oeste,Cupón / efectivo
+953,"Carrizo, Juan",Persona,GBA Oeste,Tarjeta de crédito
+954,"Ponce, Ana",Persona,CABA,Cupón / efectivo
+955,Distribuidora San José S.R.L.,Empresa,GBA Sur,Débito automático
+956,"Giménez, Federico Marcelo",Persona,GBA Norte,Débito automático
+957,"Moreno, Lorena",Persona,CABA,Tarjeta de crédito
+958,"Domínguez, Ana",Persona,GBA Norte,Débito automático
+959,Logística Palermo S.R.L.,Empresa,GBA Norte,Débito automático
+960,"Castro, Andrés Matías",Persona,GBA Norte,Tarjeta de crédito
+961,"Romero, María Analía",Persona,CABA,Cupón / efectivo
+962,"Rodríguez, Agustina Juan",Persona,Interior,Tarjeta de crédito
+963,"Carrizo, Julieta Roberto",Persona,GBA Norte,Débito automático
+964,"Flores, Verónica María",Persona,CABA,Tarjeta de crédito
+965,"Rojas, Lorena",Persona,Interior,Tarjeta de crédito
+966,"Silva, Marcelo Gustavo",Persona,GBA Sur,Tarjeta de crédito
+967,"Méndez, Mariana",Persona,GBA Oeste,Cupón / efectivo
+968,"Benítez, Ricardo",Persona,GBA Norte,Débito automático
+969,"Domínguez, Analía",Persona,Interior,Cupón / efectivo
+970,"Medina, María",Persona,GBA Sur,Tarjeta de crédito
+971,"Flores, Alejandro Alejandro",Persona,GBA Norte,Tarjeta de crédito
+972,Constructora San José S.A.,Empresa,GBA Sur,Débito automático
+973,"Ponce, Sergio",Persona,CABA,Débito automático
+974,"Núñez, Sergio Nicolás",Persona,GBA Norte,Débito automático
+975,"Cabrera, Julieta",Persona,Interior,Débito automático
+976,"Romero, Ana Daniela",Persona,GBA Norte,Tarjeta de crédito
+977,"Vázquez, Juan",Persona,GBA Oeste,Débito automático
+978,"Medina, Roberto",Persona,CABA,Débito automático
+979,"Flores, Andrés Silvina",Persona,CABA,Débito automático
+980,"Vega, Leandro",Persona,Interior,Débito automático
+981,"Ríos, Fernando Florencia",Persona,GBA Sur,Débito automático
+982,"Quiroga, Camila",Persona,CABA,Tarjeta de crédito
+983,"Carrizo, María",Persona,CABA,Cupón / efectivo
+984,"Romero, Paula Silvina",Persona,GBA Norte,Tarjeta de crédito
+985,"López, Analía Federico",Persona,GBA Oeste,Débito automático
+986,"Ruiz, Pablo Leandro",Persona,CABA,Tarjeta de crédito
+987,Gastronomía San Martín S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+988,"Castro, Ezequiel Natalia",Persona,GBA Oeste,Tarjeta de crédito
+989,"Méndez, Analía",Persona,GBA Norte,Débito automático
+990,"Carrizo, Agustina Gonzalo",Persona,GBA Sur,Débito automático
+991,Transportes Mitre S.R.L.,Empresa,GBA Sur,Tarjeta de crédito
+992,Logística Rivadavia S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+993,"Vázquez, Gustavo Leandro",Persona,GBA Sur,Débito automático
+994,"López, Nicolás Sergio",Persona,Interior,Débito automático
+995,"Carrizo, Carlos",Persona,CABA,Débito automático
+996,"Vázquez, Leandro Laura",Persona,GBA Norte,Cupón / efectivo
+997,"Moreno, Hernán",Persona,CABA,Débito automático
+998,"Martínez, Analía Silvina",Persona,CABA,Cupón / efectivo
+999,"Herrera, Pablo Agustina",Persona,CABA,Débito automático
+1000,"Romero, Sofía Marcelo",Persona,CABA,Tarjeta de crédito
+1001,"Romero, Gustavo Florencia",Persona,GBA Oeste,Débito automático
+1002,"Juárez, Sergio Camila",Persona,CABA,Cupón / efectivo
+1003,"Pérez, Carlos Carlos",Persona,GBA Sur,Débito automático
+1004,"Morales, Ana",Persona,GBA Norte,Tarjeta de crédito
+1005,"Benítez, Gustavo",Persona,GBA Oeste,Débito automático
+1006,"Vega, Gustavo Silvina",Persona,GBA Oeste,Débito automático
+1007,"Ponce, Cecilia",Persona,GBA Sur,Débito automático
+1008,"González, Paula Mariana",Persona,GBA Norte,Tarjeta de crédito
+1009,"López, Romina Sergio",Persona,CABA,Débito automático
+1010,"Vázquez, Gustavo Matías",Persona,GBA Norte,Cupón / efectivo
+1011,"Silva, Ricardo",Persona,CABA,Tarjeta de crédito
+1012,"Peralta, Andrés Leandro",Persona,GBA Norte,Tarjeta de crédito
+1013,"Álvarez, Camila Verónica",Persona,GBA Oeste,Tarjeta de crédito
+1014,"Ramírez, Hernán",Persona,Interior,Débito automático
+1015,"Díaz, Gonzalo Leandro",Persona,GBA Oeste,Débito automático
+1016,"Ramírez, Romina Gabriela",Persona,GBA Norte,Cupón / efectivo
+1017,"Pereyra, Gustavo",Persona,GBA Oeste,Débito automático
+1018,"Romero, Nicolás",Persona,GBA Norte,Cupón / efectivo
+1019,"Sánchez, Federico",Persona,CABA,Tarjeta de crédito
+1020,Librería Norte S.A.,Empresa,GBA Norte,Cupón / efectivo
+1021,"Ledesma, Sofía Andrés",Persona,GBA Oeste,Débito automático
+1022,"Ruiz, Facundo Gonzalo",Persona,GBA Sur,Cupón / efectivo
+1023,"Godoy, Marcelo Carlos",Persona,GBA Oeste,Débito automático
+1024,"Pérez, Laura María",Persona,GBA Oeste,Tarjeta de crédito
+1025,"Moreno, Nicolás Gonzalo",Persona,CABA,Débito automático
+1026,"Vázquez, Fernando",Persona,GBA Norte,Cupón / efectivo
+1027,"Silva, Carlos Federico",Persona,GBA Oeste,Débito automático
+1028,"Domínguez, Florencia Juan",Persona,GBA Norte,Cupón / efectivo
+1029,"Vega, Gustavo Pablo",Persona,GBA Norte,Débito automático
+1030,"Carrizo, Leandro Romina",Persona,Interior,Débito automático
+1031,"Luna, Daniela Verónica",Persona,GBA Norte,Tarjeta de crédito
+1032,"Quiroga, Nicolás Ezequiel",Persona,CABA,Débito automático
+1033,"Martínez, María",Persona,GBA Oeste,Débito automático
+1034,"Suárez, María Julieta",Persona,CABA,Tarjeta de crédito
+1035,"Quiroga, Analía Alejandro",Persona,CABA,Débito automático
+1036,"Ferreyra, Hernán Federico",Persona,GBA Oeste,Débito automático
+1037,"Moreno, Ezequiel",Persona,Interior,Tarjeta de crédito
+1038,"Giménez, Gonzalo",Persona,CABA,Tarjeta de crédito
+1039,"Quiroga, Juan",Persona,GBA Oeste,Débito automático
+1040,"Romero, Laura",Persona,GBA Oeste,Débito automático
+1041,"Méndez, Nicolás Camila",Persona,Interior,Cupón / efectivo
+1042,"Ledesma, Carlos",Persona,GBA Oeste,Cupón / efectivo
+1043,Panadería Rivadavia S.A.S.,Empresa,GBA Norte,Cupón / efectivo
+1044,"Castro, Sergio Camila",Persona,Interior,Cupón / efectivo
+1045,"Cabrera, Ana Federico",Persona,GBA Norte,Cupón / efectivo
+1046,"López, Alejandro",Persona,GBA Oeste,Débito automático
+1047,"Molina, María",Persona,GBA Sur,Tarjeta de crédito
+1048,"Acosta, Camila María",Persona,CABA,Débito automático
+1049,"Benítez, Leandro",Persona,GBA Sur,Cupón / efectivo
+1050,"Silva, Gonzalo Analía",Persona,GBA Oeste,Tarjeta de crédito
+1051,"Méndez, Verónica Silvina",Persona,GBA Norte,Tarjeta de crédito
+1052,"Vázquez, Paula",Persona,GBA Norte,Tarjeta de crédito
+1053,"Luna, Verónica Romina",Persona,GBA Sur,Débito automático
+1054,"Domínguez, Roberto",Persona,Interior,Tarjeta de crédito
+1055,"Romero, Alejandro Analía",Persona,Interior,Débito automático
+1056,"Peralta, Roberto",Persona,GBA Sur,Débito automático
+1057,"Díaz, Ricardo Roberto",Persona,CABA,Tarjeta de crédito
+1058,"Ruiz, Pablo",Persona,CABA,Débito automático
+1059,"Benítez, Andrés Hernán",Persona,GBA Norte,Cupón / efectivo
+1060,"Ponce, Romina Matías",Persona,Interior,Tarjeta de crédito
+1061,"Díaz, Analía Verónica",Persona,GBA Norte,Cupón / efectivo
+1062,"Suárez, María Alejandro",Persona,GBA Norte,Tarjeta de crédito
+1063,"Díaz, Daniela Nicolás",Persona,GBA Oeste,Débito automático
+1064,"Cabrera, Pablo",Persona,GBA Norte,Débito automático
+1065,"Pereyra, Lorena",Persona,Interior,Débito automático
+1066,Farmacia La Esquina S.A.,Empresa,GBA Oeste,Cupón / efectivo
+1067,"Quiroga, Romina",Persona,GBA Sur,Débito automático
+1068,"Torres, Ezequiel",Persona,CABA,Débito automático
+1069,"Benítez, Pablo Agustina",Persona,Interior,Débito automático
+1070,"Rojas, Laura",Persona,GBA Oeste,Tarjeta de crédito
+1071,"Ferreyra, Silvina Laura",Persona,GBA Sur,Cupón / efectivo
+1072,Farmacia Del Valle S.R.L.,Empresa,GBA Norte,Débito automático
+1073,Almacén Norte S.A.,Empresa,GBA Norte,Débito automático
+1074,"Cabrera, Facundo",Persona,GBA Sur,Tarjeta de crédito
+1075,"Díaz, Lorena Ezequiel",Persona,CABA,Tarjeta de crédito
+1076,"Núñez, Silvina Daniela",Persona,GBA Oeste,Tarjeta de crédito
+1077,"Rodríguez, Mariana",Persona,GBA Norte,Cupón / efectivo
+1078,"Díaz, Sofía",Persona,GBA Norte,Débito automático
+1079,Ferretería Norte S.A.,Empresa,GBA Sur,Tarjeta de crédito
+1080,"Ramírez, Agustina",Persona,CABA,Débito automático
+1081,Estudio Los Álamos S.A.S.,Empresa,GBA Oeste,Débito automático
+1082,"Godoy, Matías",Persona,GBA Norte,Tarjeta de crédito
+1083,"Peralta, Julieta Florencia",Persona,Interior,Tarjeta de crédito
+1084,"García, Florencia",Persona,GBA Sur,Tarjeta de crédito
+1085,"Morales, Analía",Persona,GBA Oeste,Cupón / efectivo
+1086,"Medina, Ezequiel Natalia",Persona,GBA Sur,Débito automático
+1087,Ferretería Del Valle S.A.S.,Empresa,GBA Sur,Cupón / efectivo
+1088,"Suárez, Silvina",Persona,CABA,Tarjeta de crédito
+1089,"Juárez, Romina",Persona,GBA Norte,Débito automático
+1090,Constructora Palermo S.A.S.,Empresa,CABA,Débito automático
+1091,"Molina, Juan",Persona,GBA Norte,Débito automático
+1092,"González, Analía",Persona,CABA,Débito automático
+1093,"Carrizo, Gustavo Matías",Persona,GBA Norte,Débito automático
+1094,"Herrera, Ricardo",Persona,CABA,Débito automático
+1095,"Pereyra, Matías Daniela",Persona,GBA Oeste,Cupón / efectivo
+1096,"Ponce, Carlos Florencia",Persona,GBA Norte,Débito automático
+1097,Transportes del Oeste S.A.,Empresa,GBA Oeste,Débito automático
+1098,"Rodríguez, Hernán",Persona,CABA,Débito automático
+1099,"Méndez, Romina",Persona,CABA,Cupón / efectivo
+1100,"Méndez, Silvina",Persona,Interior,Tarjeta de crédito
+1101,"Torres, Alejandro Sofía",Persona,GBA Norte,Débito automático
+1102,"Acosta, Gabriela María",Persona,GBA Norte,Débito automático
+1103,"Ruiz, María Marcelo",Persona,CABA,Cupón / efectivo
+1104,"Díaz, Sofía Mariana",Persona,GBA Norte,Tarjeta de crédito
+1105,"Rojas, Marcelo Romina",Persona,GBA Sur,Tarjeta de crédito
+1106,"Ferreyra, Leandro",Persona,Interior,Débito automático
+1107,"Ponce, Camila",Persona,GBA Sur,Tarjeta de crédito
+1108,"García, Ezequiel",Persona,Interior,Débito automático
+1109,"Aguirre, Andrés",Persona,Interior,Tarjeta de crédito
+1110,"Ferreyra, Facundo",Persona,CABA,Débito automático
+1111,"Domínguez, Laura Hernán",Persona,GBA Norte,Débito automático
+1112,Constructora Del Parque S.R.L.,Empresa,CABA,Cupón / efectivo
+1113,"Vega, Alejandro Romina",Persona,CABA,Débito automático
+1114,"Carrizo, Cecilia",Persona,CABA,Débito automático
+1115,"Medina, Verónica Natalia",Persona,CABA,Débito automático
+1116,"Morales, Alejandro",Persona,GBA Oeste,Tarjeta de crédito
+1117,"Méndez, Sofía",Persona,CABA,Débito automático
+1118,"Morales, Federico Federico",Persona,GBA Oeste,Débito automático
+1119,"Molina, Sergio",Persona,GBA Sur,Débito automático
+1120,"Cabrera, Daniela",Persona,GBA Oeste,Tarjeta de crédito
+1121,"Ortiz, Julieta",Persona,GBA Sur,Tarjeta de crédito
+1122,Logística Los Álamos S.R.L.,Empresa,GBA Oeste,Débito automático
+1123,Transportes San Martín S.A.S.,Empresa,CABA,Débito automático
+1124,"Carrizo, Julieta Paula",Persona,Interior,Tarjeta de crédito
+1125,Talleres del Sur S.A.S.,Empresa,GBA Sur,Tarjeta de crédito
+1126,"Morales, Verónica Roberto",Persona,CABA,Débito automático
+1127,"Juárez, Lorena",Persona,CABA,Débito automático
+1128,"González, Hernán",Persona,CABA,Cupón / efectivo
+1129,"Pérez, Analía Julieta",Persona,GBA Norte,Débito automático
+1130,"Juárez, Pablo",Persona,GBA Norte,Tarjeta de crédito
+1131,"Rodríguez, Leandro Paula",Persona,GBA Norte,Tarjeta de crédito
+1132,"Pérez, Roberto Marcelo",Persona,GBA Sur,Débito automático
+1133,"Ruiz, Julieta Agustina",Persona,GBA Norte,Tarjeta de crédito
+1134,"Gutiérrez, Silvina",Persona,GBA Sur,Débito automático
+1135,"Herrera, Daniela Verónica",Persona,CABA,Débito automático
+1136,"Molina, Fernando",Persona,Interior,Cupón / efectivo
+1137,"Aguirre, Gabriela",Persona,Interior,Cupón / efectivo
+1138,"Silva, Natalia",Persona,GBA Norte,Cupón / efectivo
+1139,"Flores, Camila",Persona,CABA,Débito automático
+1140,"Morales, Pablo",Persona,GBA Norte,Tarjeta de crédito
+1141,Agro La Ribera S.A.,Empresa,CABA,Tarjeta de crédito
+1142,"Álvarez, Verónica María",Persona,GBA Oeste,Débito automático
+1143,"Sánchez, Paula Leandro",Persona,GBA Norte,Débito automático
+1144,Farmacia San José S.A.,Empresa,CABA,Tarjeta de crédito
+1145,"Díaz, Gustavo Sofía",Persona,CABA,Débito automático
+1146,Talleres San José S.A.S.,Empresa,CABA,Tarjeta de crédito
+1147,"Luna, Federico María",Persona,GBA Sur,Cupón / efectivo
+1148,"Benítez, Carlos Paula",Persona,GBA Norte,Cupón / efectivo
+1149,"Sánchez, Gonzalo",Persona,GBA Norte,Tarjeta de crédito
+1150,"Rojas, Gustavo Agustina",Persona,GBA Sur,Cupón / efectivo
+1151,"Ríos, Matías",Persona,CABA,Débito automático
+1152,Talleres San Martín S.A.,Empresa,GBA Norte,Débito automático
+1153,"Cabrera, Matías",Persona,CABA,Débito automático
+1154,Distribuidora del Oeste S.A.S.,Empresa,GBA Sur,Débito automático
+1155,"Juárez, Cecilia Roberto",Persona,GBA Norte,Débito automático
+1156,Panadería Del Valle S.A.S.,Empresa,GBA Oeste,Débito automático
+1157,"Castro, Nicolás Hernán",Persona,CABA,Tarjeta de crédito
+1158,Agro Del Parque S.A.S.,Empresa,GBA Oeste,Cupón / efectivo
+1159,"Godoy, Alejandro Laura",Persona,GBA Norte,Débito automático
+1160,"Quiroga, Laura",Persona,GBA Oeste,Cupón / efectivo
+1161,"López, Pablo Cecilia",Persona,GBA Oeste,Cupón / efectivo
+1162,"Acosta, Ezequiel Romina",Persona,GBA Sur,Débito automático
+1163,"Torres, Andrés Nicolás",Persona,CABA,Débito automático
+1164,"Gutiérrez, Pablo",Persona,CABA,Débito automático
+1165,"Álvarez, Verónica Andrés",Persona,GBA Sur,Débito automático
+1166,"López, Hernán Gabriela",Persona,CABA,Tarjeta de crédito
+1167,"Godoy, Alejandro Marcelo",Persona,Interior,Cupón / efectivo
+1168,"Pereyra, Cecilia Cecilia",Persona,CABA,Tarjeta de crédito
+1169,"Cabrera, Gabriela",Persona,Interior,Tarjeta de crédito
+1170,"Luna, Hernán Facundo",Persona,CABA,Tarjeta de crédito
+1171,"López, Ezequiel",Persona,GBA Norte,Débito automático
+1172,"Aguirre, Nicolás",Persona,GBA Oeste,Débito automático
+1173,"Aguirre, Alejandro Silvina",Persona,GBA Norte,Cupón / efectivo
+1174,"Gutiérrez, Gonzalo",Persona,CABA,Débito automático
+1175,Transportes San José S.R.L.,Empresa,GBA Norte,Débito automático
+1176,Transportes El Puente S.R.L.,Empresa,GBA Sur,Cupón / efectivo
+1177,"Ponce, Hernán",Persona,CABA,Débito automático
+1178,"López, Julieta",Persona,CABA,Tarjeta de crédito
+1179,"González, Verónica",Persona,GBA Oeste,Débito automático
+1180,Farmacia Rivadavia S.A.,Empresa,GBA Oeste,Débito automático
+1181,Ferretería del Oeste S.A.,Empresa,GBA Norte,Débito automático
+1182,"Ortiz, Juan",Persona,GBA Norte,Débito automático
+1183,"Carrizo, Sofía Nicolás",Persona,Interior,Débito automático
+1184,"Álvarez, Carlos Julieta",Persona,GBA Norte,Cupón / efectivo
+1185,"Rodríguez, Marcelo Leandro",Persona,CABA,Tarjeta de crédito
+1186,"Álvarez, Gustavo",Persona,CABA,Tarjeta de crédito
+1187,"Giménez, Daniela",Persona,Interior,Débito automático
+1188,"Moreno, Florencia Cecilia",Persona,GBA Sur,Débito automático
+1189,"Díaz, Florencia Agustina",Persona,GBA Norte,Cupón / efectivo
+1190,"Flores, Gustavo Carlos",Persona,GBA Norte,Débito automático
+1191,"Ruiz, Agustina",Persona,GBA Norte,Débito automático
+1192,"Benítez, Ana",Persona,CABA,Débito automático
+1193,"Aguirre, Florencia Juan",Persona,GBA Oeste,Débito automático
+1194,"García, Verónica",Persona,CABA,Débito automático
+1195,"Benítez, Sofía Gonzalo",Persona,GBA Sur,Débito automático
+1196,"Ruiz, Natalia",Persona,GBA Norte,Débito automático
+1197,"Luna, Pablo Laura",Persona,CABA,Tarjeta de crédito
+1198,Estudio Belgrano S.A.,Empresa,Interior,Tarjeta de crédito
+1199,"Herrera, Silvina Gabriela",Persona,GBA Norte,Tarjeta de crédito
+1200,"Giménez, Agustina",Persona,CABA,Débito automático
+1201,"Suárez, Agustina Nicolás",Persona,GBA Norte,Tarjeta de crédito
+1202,"Gutiérrez, Lorena",Persona,CABA,Tarjeta de crédito
+1203,"Martínez, Roberto Andrés",Persona,GBA Sur,Débito automático
+1204,Textil La Ribera S.A.S.,Empresa,CABA,Tarjeta de crédito
+1205,"Martínez, Federico Nicolás",Persona,GBA Oeste,Débito automático
+1206,"González, Carlos Ricardo",Persona,CABA,Tarjeta de crédito
+1207,"Castro, Hernán Natalia",Persona,CABA,Débito automático
+1208,Agro La Esquina S.R.L.,Empresa,CABA,Débito automático
+1209,Metalúrgica Norte S.A.,Empresa,Interior,Tarjeta de crédito
+1210,"Pérez, Facundo Silvina",Persona,GBA Sur,Débito automático
+1211,"Martínez, Natalia",Persona,CABA,Débito automático
+1212,"Ferreyra, Analía",Persona,GBA Norte,Tarjeta de crédito
+1213,"Juárez, Fernando Agustina",Persona,CABA,Débito automático
+1214,"Medina, Cecilia",Persona,GBA Oeste,Débito automático
+1215,Gastronomía Los Álamos S.A.S.,Empresa,GBA Oeste,Tarjeta de crédito
+1216,"Ponce, Matías Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+1217,"Méndez, Nicolás",Persona,Interior,Tarjeta de crédito
+1218,"Benítez, Ana Romina",Persona,GBA Norte,Tarjeta de crédito
+1219,"Suárez, Facundo",Persona,Interior,Cupón / efectivo
+1220,"Juárez, Silvina Marcelo",Persona,GBA Norte,Débito automático
+1221,Constructora Mitre S.A.S.,Empresa,GBA Norte,Débito automático
+1222,Logística El Puente S.A.,Empresa,GBA Sur,Débito automático
+1223,"Flores, Agustina Leandro",Persona,GBA Sur,Débito automático
+1224,"Sánchez, Silvina Sergio",Persona,CABA,Débito automático
+1225,"Álvarez, Alejandro Andrés",Persona,Interior,Débito automático
+1226,"Acosta, Lorena Ricardo",Persona,CABA,Cupón / efectivo
+1227,"Álvarez, Agustina",Persona,CABA,Tarjeta de crédito
+1228,"Martínez, Verónica Florencia",Persona,CABA,Débito automático
+1229,"Sánchez, Mariana",Persona,GBA Oeste,Tarjeta de crédito
+1230,"López, Fernando Juan",Persona,CABA,Tarjeta de crédito
+1231,"Godoy, Carlos Leandro",Persona,GBA Norte,Cupón / efectivo
+1232,Estudio Del Parque S.R.L.,Empresa,CABA,Tarjeta de crédito
+1233,"García, Camila Sergio",Persona,GBA Sur,Débito automático
+1234,Gastronomía del Sur S.R.L.,Empresa,GBA Norte,Débito automático
+1235,"González, Juan Mariana",Persona,CABA,Tarjeta de crédito
+1236,"Carrizo, Cecilia Laura",Persona,GBA Norte,Tarjeta de crédito
+1237,"Pereyra, Carlos Matías",Persona,GBA Norte,Cupón / efectivo
+1238,Metalúrgica Del Valle S.A.,Empresa,CABA,Cupón / efectivo
+1239,"Torres, Analía",Persona,CABA,Débito automático
+1240,"Quiroga, Lorena Hernán",Persona,GBA Sur,Tarjeta de crédito
+1241,"Rojas, Laura Romina",Persona,CABA,Cupón / efectivo
+1242,"Peralta, Andrés Agustina",Persona,GBA Norte,Cupón / efectivo
+1243,"Juárez, Camila Gonzalo",Persona,CABA,Débito automático
+1244,"Núñez, Julieta Cecilia",Persona,GBA Sur,Débito automático
+1245,"Pérez, Pablo",Persona,GBA Norte,Débito automático
+1246,"Giménez, Ana",Persona,Interior,Débito automático
+1247,"Morales, Roberto",Persona,CABA,Tarjeta de crédito
+1248,Librería Del Valle S.A.,Empresa,GBA Norte,Débito automático
+1249,"Romero, Pablo",Persona,CABA,Débito automático
+1250,Transportes Norte S.R.L.,Empresa,Interior,Tarjeta de crédito
+1251,"Torres, Gustavo Gonzalo",Persona,GBA Oeste,Cupón / efectivo
+1252,"Ramírez, Nicolás Verónica",Persona,GBA Sur,Cupón / efectivo
+1253,"Carrizo, Julieta Lorena",Persona,GBA Oeste,Débito automático
+1254,"Aguirre, Julieta Leandro",Persona,GBA Sur,Tarjeta de crédito
+1255,"Suárez, Agustina Sergio",Persona,CABA,Cupón / efectivo
+1256,"Díaz, Alejandro",Persona,CABA,Tarjeta de crédito
+1257,"Medina, Agustina",Persona,CABA,Tarjeta de crédito
+1258,"Morales, Cecilia Facundo",Persona,GBA Sur,Cupón / efectivo
+1259,"García, Ana Lorena",Persona,GBA Norte,Cupón / efectivo
+1260,"López, Marcelo Andrés",Persona,CABA,Débito automático
+1261,"Moreno, Ricardo",Persona,GBA Norte,Tarjeta de crédito
+1262,"Ponce, Florencia Gustavo",Persona,GBA Norte,Tarjeta de crédito
+1263,Transportes San José S.A.S.,Empresa,GBA Norte,Débito automático
+1264,"Díaz, Gonzalo",Persona,CABA,Débito automático
+1265,"Romero, Romina",Persona,GBA Sur,Cupón / efectivo
+1266,"Medina, Hernán",Persona,CABA,Débito automático
+1267,"Gutiérrez, Mariana Gonzalo",Persona,GBA Norte,Débito automático
+1268,"Rojas, Pablo Julieta",Persona,CABA,Débito automático
+1269,Agro Belgrano S.A.S.,Empresa,CABA,Tarjeta de crédito
+1270,"Gutiérrez, Marcelo Natalia",Persona,CABA,Tarjeta de crédito
+1271,Distribuidora Palermo S.A.S.,Empresa,CABA,Tarjeta de crédito
+1272,"Cabrera, María Ricardo",Persona,GBA Sur,Débito automático
+1273,"Quiroga, Nicolás",Persona,GBA Norte,Débito automático
+1274,"González, Verónica Carlos",Persona,Interior,Débito automático
+1275,"Molina, Hernán Alejandro",Persona,CABA,Cupón / efectivo
+1276,"Ferreyra, Mariana",Persona,GBA Sur,Tarjeta de crédito
+1277,"Medina, Silvina Leandro",Persona,GBA Norte,Débito automático
+1278,"González, Laura Mariana",Persona,GBA Norte,Cupón / efectivo
+1279,"Ponce, Analía Fernando",Persona,Interior,Débito automático
+1280,"Vázquez, Andrés",Persona,GBA Norte,Débito automático
+1281,Farmacia Los Álamos S.A.,Empresa,CABA,Débito automático
+1282,"García, Andrés Silvina",Persona,GBA Sur,Tarjeta de crédito
+1283,"Ferreyra, Gustavo Analía",Persona,GBA Oeste,Tarjeta de crédito
+1284,"Martínez, Carlos Andrés",Persona,Interior,Débito automático
+1285,"Ríos, Alejandro Gabriela",Persona,GBA Norte,Débito automático
+1286,"Méndez, Camila",Persona,GBA Norte,Tarjeta de crédito
+1287,"Morales, Andrés Mariana",Persona,GBA Oeste,Débito automático
+1288,Distribuidora Rivadavia S.R.L.,Empresa,Interior,Tarjeta de crédito
+1289,"García, Agustina",Persona,GBA Sur,Tarjeta de crédito
+1290,"Torres, Gonzalo Ana",Persona,CABA,Débito automático
+1291,"Ponce, Gustavo Gustavo",Persona,GBA Oeste,Débito automático
+1292,"López, Pablo",Persona,GBA Norte,Cupón / efectivo
+1293,"Méndez, Gabriela Daniela",Persona,CABA,Cupón / efectivo
+1294,"García, Matías",Persona,Interior,Tarjeta de crédito
+1295,"Cabrera, Marcelo",Persona,GBA Norte,Tarjeta de crédito
+1296,"Godoy, Gabriela",Persona,GBA Norte,Débito automático
+1297,"Ponce, Carlos",Persona,GBA Norte,Tarjeta de crédito
+1298,"Núñez, Ezequiel",Persona,CABA,Cupón / efectivo
+1299,"Carrizo, Florencia Paula",Persona,GBA Norte,Cupón / efectivo
+1300,"Cabrera, Pablo Leandro",Persona,GBA Oeste,Tarjeta de crédito
+1301,"López, Mariana Gabriela",Persona,GBA Sur,Tarjeta de crédito
+1302,"Quiroga, Facundo",Persona,Interior,Débito automático
+1303,"Martínez, Juan Alejandro",Persona,Interior,Tarjeta de crédito
+1304,"Molina, Fernando Ana",Persona,GBA Norte,Tarjeta de crédito
+1305,Agro Belgrano S.A.,Empresa,Interior,Débito automático
+1306,"García, Gabriela Matías",Persona,Interior,Cupón / efectivo
+1307,"Juárez, Natalia Gonzalo",Persona,CABA,Tarjeta de crédito
+1308,"Benítez, Agustina Natalia",Persona,CABA,Débito automático
+1309,"Núñez, Gabriela",Persona,GBA Norte,Débito automático
+1310,"Silva, Ezequiel Facundo",Persona,CABA,Débito automático
+1311,Librería Del Parque S.A.S.,Empresa,CABA,Débito automático
+1312,"Giménez, Mariana",Persona,GBA Norte,Tarjeta de crédito
+1313,"Suárez, Romina",Persona,Interior,Tarjeta de crédito
+1314,"Suárez, Gabriela Ricardo",Persona,GBA Oeste,Tarjeta de crédito
+1315,"Suárez, Fernando",Persona,GBA Sur,Débito automático
+1316,"Molina, Cecilia Camila",Persona,GBA Norte,Débito automático
+1317,"Ramírez, Andrés Romina",Persona,Interior,Cupón / efectivo
+1318,"Luna, Alejandro",Persona,CABA,Tarjeta de crédito
+1319,"Sánchez, Mariana Laura",Persona,CABA,Débito automático
+1320,"Flores, Marcelo Gabriela",Persona,CABA,Tarjeta de crédito
+1321,"Quiroga, Sofía Federico",Persona,GBA Oeste,Débito automático
+1322,"Suárez, María Cecilia",Persona,GBA Norte,Cupón / efectivo
+1323,"Herrera, Gustavo",Persona,Interior,Cupón / efectivo
+1324,Textil del Oeste S.A.S.,Empresa,GBA Norte,Débito automático
+1325,"Aguirre, Leandro",Persona,GBA Sur,Tarjeta de crédito
+1326,Textil Mitre S.A.,Empresa,GBA Norte,Cupón / efectivo
+1327,Distribuidora Belgrano S.A.S.,Empresa,GBA Sur,Débito automático
+1328,"Carrizo, Matías Roberto",Persona,CABA,Débito automático
+1329,"Domínguez, Andrés",Persona,GBA Norte,Débito automático
+1330,"Ruiz, Andrés Matías",Persona,GBA Sur,Débito automático
+1331,Ferretería del Sur S.A.S.,Empresa,CABA,Tarjeta de crédito
+1332,"Godoy, Andrés",Persona,Interior,Tarjeta de crédito
+1333,Gastronomía Norte S.A.S.,Empresa,GBA Oeste,Tarjeta de crédito
+1334,"Herrera, Cecilia",Persona,CABA,Débito automático
+1335,Ferretería La Esquina S.A.S.,Empresa,CABA,Débito automático
+1336,"Rojas, Gonzalo Romina",Persona,CABA,Débito automático
+1337,"González, Camila Gonzalo",Persona,Interior,Débito automático
+1338,Textil San Martín S.A.,Empresa,GBA Norte,Cupón / efectivo
+1339,"Giménez, Gustavo Hernán",Persona,GBA Oeste,Débito automático
+1340,"Pérez, Cecilia",Persona,Interior,Débito automático
+1341,"González, Roberto Ricardo",Persona,CABA,Débito automático
+1342,"Molina, Analía Facundo",Persona,CABA,Débito automático
+1343,"Ortiz, Roberto",Persona,GBA Oeste,Débito automático
+1344,"Ponce, Julieta",Persona,GBA Norte,Tarjeta de crédito
+1345,"Silva, Analía Sergio",Persona,GBA Sur,Débito automático
+1346,"Herrera, Verónica Silvina",Persona,CABA,Tarjeta de crédito
+1347,Logística del Sur S.A.S.,Empresa,Interior,Cupón / efectivo
+1348,"Medina, Facundo",Persona,Interior,Débito automático
+1349,"Ponce, Alejandro Lorena",Persona,Interior,Cupón / efectivo
+1350,"Ferreyra, Roberto",Persona,GBA Oeste,Tarjeta de crédito
+1351,"Rojas, Alejandro",Persona,CABA,Débito automático
+1352,Gastronomía del Oeste S.R.L.,Empresa,CABA,Tarjeta de crédito
+1353,"Núñez, Ricardo Juan",Persona,GBA Norte,Débito automático
+1354,Panadería Mitre S.A.S.,Empresa,CABA,Débito automático
+1355,"López, Cecilia Camila",Persona,GBA Norte,Tarjeta de crédito
+1356,"Romero, Hernán Paula",Persona,CABA,Débito automático
+1357,"Suárez, Analía Carlos",Persona,GBA Norte,Débito automático
+1358,"Vázquez, Gabriela",Persona,GBA Oeste,Débito automático
+1359,Agro Los Álamos S.R.L.,Empresa,GBA Oeste,Cupón / efectivo
+1360,"Benítez, Gonzalo Ana",Persona,GBA Norte,Débito automático
+1361,"Romero, Sergio Facundo",Persona,GBA Sur,Tarjeta de crédito
+1362,"Flores, Gustavo Matías",Persona,CABA,Cupón / efectivo
+1363,"Acosta, Roberto",Persona,CABA,Tarjeta de crédito
+1364,"Díaz, Andrés Andrés",Persona,CABA,Cupón / efectivo
+1365,"Carrizo, Roberto Ricardo",Persona,GBA Oeste,Cupón / efectivo
+1366,"Carrizo, Sergio Lorena",Persona,CABA,Cupón / efectivo
+1367,Agro Del Valle S.A.S.,Empresa,GBA Norte,Débito automático
+1368,Almacén Los Álamos S.A.,Empresa,CABA,Débito automático
+1369,"Molina, Matías",Persona,Interior,Débito automático
+1370,"Gutiérrez, Carlos Mariana",Persona,GBA Norte,Débito automático
+1371,"Vega, Natalia",Persona,Interior,Débito automático
+1372,"Díaz, Andrés Gabriela",Persona,GBA Sur,Débito automático
+1373,"Morales, Leandro",Persona,CABA,Tarjeta de crédito
+1374,"Díaz, Leandro Ricardo",Persona,GBA Oeste,Débito automático
+1375,"Vázquez, Mariana",Persona,Interior,Tarjeta de crédito
+1376,"Herrera, Florencia Florencia",Persona,CABA,Tarjeta de crédito
+1377,"Flores, Paula Gonzalo",Persona,CABA,Tarjeta de crédito
+1378,"Acosta, Natalia Verónica",Persona,GBA Sur,Débito automático
+1379,"Benítez, Facundo Federico",Persona,GBA Norte,Débito automático
+1380,"Méndez, Pablo Marcelo",Persona,GBA Oeste,Tarjeta de crédito
+1381,"Medina, Ricardo Carlos",Persona,CABA,Débito automático
+1382,"García, Ana",Persona,CABA,Tarjeta de crédito
+1383,"Rodríguez, Andrés",Persona,Interior,Débito automático
+1384,"Núñez, Ricardo",Persona,GBA Sur,Débito automático
+1385,"Aguirre, Juan",Persona,CABA,Débito automático
+1386,Distribuidora Mitre S.A.,Empresa,GBA Norte,Débito automático
+1387,Metalúrgica San José S.A.S.,Empresa,Interior,Tarjeta de crédito
+1388,"Luna, Agustina Marcelo",Persona,CABA,Cupón / efectivo
+1389,"Méndez, Roberto",Persona,Interior,Tarjeta de crédito
+1390,"Vega, Verónica",Persona,GBA Oeste,Débito automático
+1391,"Acosta, Natalia",Persona,Interior,Tarjeta de crédito
+1392,Transportes La Esquina S.A.S.,Empresa,Interior,Débito automático
+1393,"Ledesma, Verónica",Persona,Interior,Tarjeta de crédito
+1394,"Díaz, Facundo",Persona,CABA,Tarjeta de crédito
+1395,"Quiroga, Natalia Julieta",Persona,GBA Norte,Cupón / efectivo
+1396,"Vázquez, Leandro",Persona,GBA Sur,Tarjeta de crédito
+1397,"Sánchez, Carlos",Persona,CABA,Cupón / efectivo
+1398,"Ledesma, Gabriela",Persona,GBA Norte,Débito automático
+1399,"Quiroga, Juan Federico",Persona,CABA,Tarjeta de crédito
+1400,"Flores, Hernán Daniela",Persona,CABA,Débito automático
+1401,Talleres Rivadavia S.R.L.,Empresa,GBA Oeste,Débito automático
+1402,"Castro, Nicolás Nicolás",Persona,CABA,Débito automático
+1403,"Vázquez, Analía Lorena",Persona,GBA Sur,Tarjeta de crédito
+1404,"Luna, Gabriela",Persona,CABA,Débito automático
+1405,"Pereyra, Laura",Persona,GBA Norte,Débito automático
+1406,Logística Los Álamos S.A.S.,Empresa,Interior,Débito automático
+1407,"Gutiérrez, Federico Gabriela",Persona,CABA,Débito automático
+1408,"Torres, Sergio",Persona,Interior,Débito automático
+1409,"Giménez, Natalia Analía",Persona,CABA,Cupón / efectivo
+1410,Logística San Martín S.A.,Empresa,CABA,Cupón / efectivo
+1411,"Molina, Daniela Roberto",Persona,CABA,Cupón / efectivo
+1412,"Rojas, Mariana Federico",Persona,Interior,Débito automático
+1413,"Ferreyra, Lorena",Persona,GBA Oeste,Cupón / efectivo
+1414,"Núñez, Andrés",Persona,GBA Oeste,Cupón / efectivo
+1415,"Benítez, Ezequiel María",Persona,CABA,Débito automático
+1416,"Gutiérrez, Ezequiel",Persona,GBA Oeste,Cupón / efectivo
+1417,"Castro, Carlos Lorena",Persona,GBA Sur,Débito automático
+1418,Librería Mitre S.A.S.,Empresa,Interior,Tarjeta de crédito
+1419,"Gutiérrez, Marcelo Ezequiel",Persona,Interior,Tarjeta de crédito
+1420,"Aguirre, Gabriela Silvina",Persona,Interior,Tarjeta de crédito
+1421,Ferretería Las Heras S.A.,Empresa,Interior,Cupón / efectivo
+1422,"Juárez, Hernán",Persona,Interior,Tarjeta de crédito
+1423,Distribuidora Del Parque S.A.S.,Empresa,Interior,Débito automático
+1424,"Cabrera, Alejandro Florencia",Persona,CABA,Débito automático
+1425,Estudio Belgrano S.A.S.,Empresa,Interior,Cupón / efectivo
+1426,"Quiroga, Carlos",Persona,GBA Norte,Tarjeta de crédito
+1427,"Moreno, Hernán Natalia",Persona,CABA,Débito automático
+1428,"Ledesma, Fernando",Persona,GBA Norte,Tarjeta de crédito
+1429,Textil Norte S.A.,Empresa,GBA Norte,Débito automático
+1430,"Vázquez, Matías Hernán",Persona,Interior,Débito automático
+1431,"Vázquez, Facundo",Persona,Interior,Débito automático
+1432,"Méndez, Agustina Federico",Persona,CABA,Débito automático
+1433,"Domínguez, Agustina",Persona,GBA Sur,Tarjeta de crédito
+1434,"Cabrera, Pablo Roberto",Persona,CABA,Débito automático
+1435,"Pérez, Ezequiel",Persona,GBA Oeste,Tarjeta de crédito
+1436,"Ríos, Ricardo Federico",Persona,CABA,Débito automático
+1437,"Morales, Laura Daniela",Persona,GBA Norte,Tarjeta de crédito
+1438,"Aguirre, Alejandro Ricardo",Persona,GBA Oeste,Débito automático
+1439,"Ramírez, Gabriela Analía",Persona,CABA,Cupón / efectivo
+1440,"Cabrera, Florencia Daniela",Persona,GBA Sur,Débito automático
+1441,Constructora Palermo S.A.,Empresa,Interior,Tarjeta de crédito
+1442,"Castro, Daniela Fernando",Persona,GBA Sur,Tarjeta de crédito
+1443,Gastronomía San José S.A.S.,Empresa,CABA,Débito automático
+1444,"Vega, Ana Julieta",Persona,Interior,Cupón / efectivo
+1445,"Vega, Ezequiel Laura",Persona,GBA Norte,Tarjeta de crédito
+1446,"Godoy, Lorena",Persona,GBA Norte,Débito automático
+1447,"Medina, Analía",Persona,CABA,Tarjeta de crédito
+1448,"Herrera, Agustina",Persona,CABA,Débito automático
+1449,"Godoy, Sofía",Persona,GBA Sur,Tarjeta de crédito
+1450,"Díaz, Laura",Persona,GBA Norte,Tarjeta de crédito
+1451,"Benítez, Ezequiel Marcelo",Persona,CABA,Tarjeta de crédito
+1452,"Vázquez, Ana",Persona,GBA Sur,Débito automático
+1453,"Molina, Nicolás",Persona,CABA,Cupón / efectivo
+1454,"Flores, Gustavo Alejandro",Persona,GBA Sur,Débito automático
+1455,"Sánchez, Pablo Alejandro",Persona,CABA,Cupón / efectivo
+1456,Almacén Del Parque S.A.S.,Empresa,CABA,Débito automático
+1457,"Torres, Matías Florencia",Persona,GBA Oeste,Débito automático
+1458,Farmacia Las Heras S.A.,Empresa,GBA Sur,Tarjeta de crédito
+1459,"Molina, Camila Gonzalo",Persona,GBA Oeste,Débito automático
+1460,"Juárez, Alejandro",Persona,GBA Oeste,Débito automático
+1461,"Ortiz, Fernando Paula",Persona,GBA Oeste,Débito automático
+1462,"Romero, Fernando Leandro",Persona,CABA,Cupón / efectivo
+1463,"Quiroga, Ricardo",Persona,GBA Norte,Débito automático
+1464,"Morales, Ricardo",Persona,GBA Oeste,Cupón / efectivo
+1465,"Ponce, Paula Andrés",Persona,CABA,Débito automático
+1466,"Godoy, Agustina Florencia",Persona,CABA,Tarjeta de crédito
+1467,"Suárez, Carlos",Persona,GBA Sur,Débito automático
+1468,"Pérez, Agustina",Persona,GBA Norte,Débito automático
+1469,"Giménez, Leandro",Persona,CABA,Cupón / efectivo
+1470,"Silva, Matías",Persona,GBA Norte,Débito automático
+1471,Textil El Puente S.A.,Empresa,CABA,Débito automático
+1472,"Medina, Roberto Cecilia",Persona,Interior,Débito automático
+1473,"Luna, Paula",Persona,GBA Sur,Tarjeta de crédito
+1474,"Castro, Matías Ricardo",Persona,GBA Norte,Débito automático
+1475,"Quiroga, Nicolás Alejandro",Persona,GBA Norte,Cupón / efectivo
+1476,"Aguirre, Andrés Andrés",Persona,GBA Sur,Tarjeta de crédito
+1477,"Luna, Pablo",Persona,GBA Norte,Tarjeta de crédito
+1478,"Luna, Analía Sofía",Persona,GBA Norte,Débito automático
+1479,"Pereyra, Federico",Persona,GBA Oeste,Débito automático
+1480,"Medina, Andrés Lorena",Persona,CABA,Tarjeta de crédito
+1481,"Carrizo, Federico",Persona,GBA Norte,Cupón / efectivo
+1482,"Aguirre, Lorena Paula",Persona,GBA Oeste,Cupón / efectivo
+1483,"Rojas, Sofía Camila",Persona,GBA Norte,Débito automático
+1484,"Cabrera, Laura",Persona,GBA Oeste,Tarjeta de crédito
+1485,Talleres La Ribera S.A.,Empresa,GBA Norte,Débito automático
+1486,"Luna, Mariana Gustavo",Persona,GBA Oeste,Débito automático
+1487,Estudio del Oeste S.A.,Empresa,Interior,Débito automático
+1488,Distribuidora Belgrano S.A.,Empresa,GBA Oeste,Débito automático
+1489,"Méndez, Agustina",Persona,GBA Norte,Débito automático
+1490,"Castro, Sergio Verónica",Persona,Interior,Débito automático
+1491,"Giménez, Alejandro Julieta",Persona,CABA,Débito automático
+1492,Agro Palermo S.A.S.,Empresa,GBA Sur,Débito automático
+1493,"García, Fernando",Persona,CABA,Tarjeta de crédito
+1494,"Medina, Lorena",Persona,GBA Sur,Débito automático
+1495,"Juárez, Pablo Sergio",Persona,GBA Oeste,Tarjeta de crédito
+1496,Panadería Norte S.A.S.,Empresa,GBA Oeste,Débito automático
+1497,"Quiroga, Ana Facundo",Persona,GBA Norte,Débito automático
+1498,"Suárez, Sofía",Persona,CABA,Tarjeta de crédito
+1499,Agro del Oeste S.R.L.,Empresa,CABA,Tarjeta de crédito
+1500,"Álvarez, Pablo Silvina",Persona,CABA,Débito automático
+1501,"Ramírez, Nicolás",Persona,Interior,Débito automático
+1502,"Morales, Paula",Persona,GBA Norte,Débito automático
+1503,"Benítez, Leandro Roberto",Persona,GBA Norte,Débito automático
+1504,"Giménez, Nicolás",Persona,GBA Norte,Débito automático
+1505,"Benítez, Gabriela Pablo",Persona,GBA Sur,Débito automático
+1506,"Molina, Agustina Camila",Persona,CABA,Débito automático
+1507,"Luna, Verónica",Persona,Interior,Débito automático
+1508,"Cabrera, Natalia",Persona,CABA,Tarjeta de crédito
+1509,Talleres El Puente S.A.S.,Empresa,CABA,Tarjeta de crédito
+1510,"Torres, Carlos",Persona,GBA Oeste,Débito automático
+1511,"García, Carlos",Persona,GBA Oeste,Débito automático
+1512,"González, Facundo Paula",Persona,GBA Norte,Cupón / efectivo
+1513,"Ortiz, Carlos Daniela",Persona,CABA,Cupón / efectivo
+1514,Almacén Mitre S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+1515,"Rojas, Gabriela",Persona,CABA,Débito automático
+1516,"Romero, Carlos Silvina",Persona,CABA,Cupón / efectivo
+1517,Ferretería Del Valle S.A.,Empresa,GBA Sur,Cupón / efectivo
+1518,"Sánchez, Paula",Persona,GBA Norte,Tarjeta de crédito
+1519,Metalúrgica Norte S.A.S.,Empresa,CABA,Débito automático
+1520,"Díaz, Sergio",Persona,GBA Oeste,Cupón / efectivo
+1521,"Méndez, Mariana Sergio",Persona,GBA Sur,Débito automático
+1522,"Ríos, Nicolás",Persona,CABA,Débito automático
+1523,"Cabrera, Lorena",Persona,CABA,Cupón / efectivo
+1524,"Ponce, Ezequiel Sofía",Persona,GBA Sur,Débito automático
+1525,"Vázquez, Nicolás Gustavo",Persona,CABA,Débito automático
+1526,"Castro, Paula",Persona,GBA Sur,Tarjeta de crédito
+1527,"Juárez, Leandro",Persona,CABA,Débito automático
+1528,"Vázquez, Sergio",Persona,GBA Norte,Débito automático
+1529,"Aguirre, Pablo",Persona,Interior,Cupón / efectivo
+1530,"García, Ana María",Persona,GBA Norte,Tarjeta de crédito
+1531,Transportes Los Álamos S.A.S.,Empresa,GBA Sur,Débito automático
+1532,"González, Hernán Paula",Persona,CABA,Débito automático
+1533,Almacén Del Valle S.A.S.,Empresa,CABA,Débito automático
+1534,"López, Laura Julieta",Persona,GBA Oeste,Cupón / efectivo
+1535,"Flores, Gonzalo",Persona,GBA Norte,Débito automático
+1536,"Rojas, Analía Facundo",Persona,Interior,Débito automático
+1537,"Ruiz, Facundo",Persona,Interior,Débito automático
+1538,"Castro, Lorena",Persona,GBA Sur,Tarjeta de crédito
+1539,"Ríos, Verónica Natalia",Persona,GBA Sur,Débito automático
+1540,Logística Del Parque S.A.,Empresa,GBA Norte,Débito automático
+1541,"Carrizo, Laura Sergio",Persona,GBA Sur,Cupón / efectivo
+1542,"Ortiz, Gustavo",Persona,GBA Oeste,Tarjeta de crédito
+1543,Textil La Ribera S.A.,Empresa,GBA Sur,Débito automático
+1544,"Quiroga, Gustavo",Persona,GBA Norte,Débito automático
+1545,"Herrera, Daniela",Persona,Interior,Débito automático
+1546,Panadería La Esquina S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+1547,Almacén Las Heras S.R.L.,Empresa,Interior,Cupón / efectivo
+1548,"Ortiz, Gonzalo",Persona,GBA Norte,Tarjeta de crédito
+1549,"Pérez, Natalia Ezequiel",Persona,Interior,Débito automático
+1550,"Méndez, Laura",Persona,GBA Sur,Débito automático
+1551,Metalúrgica del Oeste S.A.,Empresa,CABA,Débito automático
+1552,"Herrera, Nicolás",Persona,CABA,Cupón / efectivo
+1553,"Ponce, Mariana Federico",Persona,Interior,Tarjeta de crédito
+1554,"Romero, Romina Cecilia",Persona,CABA,Cupón / efectivo
+1555,"Aguirre, Roberto María",Persona,CABA,Débito automático
+1556,"Benítez, Marcelo Marcelo",Persona,GBA Norte,Débito automático
+1557,"Torres, Mariana Sergio",Persona,Interior,Tarjeta de crédito
+1558,"Domínguez, Silvina",Persona,Interior,Débito automático
+1559,"Giménez, Sergio",Persona,CABA,Débito automático
+1560,Textil San José S.A.,Empresa,CABA,Débito automático
+1561,"Castro, Agustina Hernán",Persona,GBA Norte,Débito automático
+1562,"Torres, Roberto Marcelo",Persona,GBA Oeste,Cupón / efectivo
+1563,"Pérez, Sofía",Persona,GBA Norte,Cupón / efectivo
+1564,"Ledesma, Nicolás Ana",Persona,CABA,Débito automático
+1565,"Ferreyra, Cecilia",Persona,GBA Sur,Débito automático
+1566,"Ferreyra, Paula",Persona,GBA Oeste,Tarjeta de crédito
+1567,Agro San José S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+1568,Librería Los Álamos S.A.S.,Empresa,GBA Norte,Tarjeta de crédito
+1569,Librería del Oeste S.A.,Empresa,GBA Sur,Débito automático
+1570,"Pérez, Pablo Mariana",Persona,Interior,Cupón / efectivo
+1571,"Álvarez, Ezequiel",Persona,GBA Norte,Tarjeta de crédito
+1572,"Ramírez, Sergio",Persona,GBA Norte,Tarjeta de crédito
+1573,Estudio Mitre S.A.S.,Empresa,CABA,Cupón / efectivo
+1574,"Silva, Andrés Ana",Persona,GBA Sur,Débito automático
+1575,"Rodríguez, Lorena Marcelo",Persona,GBA Norte,Débito automático
+1576,"Álvarez, Federico",Persona,CABA,Débito automático
+1577,"Vega, Ricardo",Persona,CABA,Débito automático
+1578,"Molina, Leandro",Persona,GBA Sur,Cupón / efectivo
+1579,"Carrizo, María Hernán",Persona,GBA Oeste,Tarjeta de crédito
+1580,"Aguirre, Silvina Analía",Persona,Interior,Débito automático
+1581,Textil Del Parque S.R.L.,Empresa,CABA,Tarjeta de crédito
+1582,"Ramírez, Analía Facundo",Persona,GBA Oeste,Tarjeta de crédito
+1583,"Romero, Federico",Persona,CABA,Tarjeta de crédito
+1584,"Ledesma, Gonzalo Fernando",Persona,CABA,Débito automático
+1585,"Sánchez, Fernando",Persona,GBA Norte,Débito automático
+1586,"Ledesma, Sofía Romina",Persona,GBA Oeste,Tarjeta de crédito
+1587,"Vega, Natalia Sofía",Persona,CABA,Cupón / efectivo
+1588,"Luna, Daniela Marcelo",Persona,CABA,Débito automático
+1589,"Rojas, Roberto Juan",Persona,GBA Norte,Tarjeta de crédito
+1590,"Rojas, Ana María",Persona,GBA Norte,Débito automático
+1591,"Vega, Roberto Pablo",Persona,CABA,Cupón / efectivo
+1592,"Peralta, Verónica Sergio",Persona,CABA,Cupón / efectivo
+1593,Farmacia San José S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+1594,"Rojas, Marcelo",Persona,GBA Sur,Cupón / efectivo
+1595,"Rodríguez, Nicolás Nicolás",Persona,GBA Norte,Débito automático
+1596,Textil Palermo S.A.,Empresa,GBA Sur,Cupón / efectivo
+1597,"Luna, Fernando Ricardo",Persona,Interior,Tarjeta de crédito
+1598,"Herrera, Sergio Verónica",Persona,GBA Sur,Débito automático
+1599,"Aguirre, Julieta",Persona,GBA Sur,Cupón / efectivo
+1600,"Álvarez, Juan Agustina",Persona,GBA Oeste,Débito automático
+1601,"Luna, Agustina Daniela",Persona,CABA,Tarjeta de crédito
+1602,"Castro, Cecilia",Persona,CABA,Tarjeta de crédito
+1603,Farmacia Rivadavia S.R.L.,Empresa,GBA Norte,Débito automático
+1604,"Juárez, Ezequiel Nicolás",Persona,CABA,Débito automático
+1605,"Molina, Carlos Leandro",Persona,CABA,Tarjeta de crédito
+1606,"Gutiérrez, Matías",Persona,CABA,Débito automático
+1607,"González, Verónica Leandro",Persona,CABA,Débito automático
+1608,"Pérez, Natalia Gustavo",Persona,CABA,Débito automático
+1609,"Vega, Verónica Leandro",Persona,CABA,Débito automático
+1610,"Díaz, Ezequiel",Persona,CABA,Cupón / efectivo
+1611,"Ledesma, Sergio",Persona,GBA Oeste,Tarjeta de crédito
+1612,"Suárez, Verónica",Persona,CABA,Débito automático
+1613,"Rodríguez, Facundo Cecilia",Persona,GBA Sur,Débito automático
+1614,"Méndez, María Ricardo",Persona,CABA,Débito automático
+1615,"Peralta, Gustavo",Persona,CABA,Débito automático
+1616,"Medina, Verónica",Persona,CABA,Débito automático
+1617,"Quiroga, Sofía Hernán",Persona,GBA Sur,Tarjeta de crédito
+1618,"Benítez, Juan",Persona,CABA,Débito automático
+1619,"Morales, Daniela",Persona,CABA,Tarjeta de crédito
+1620,"Cabrera, Hernán Carlos",Persona,CABA,Cupón / efectivo
+1621,"Martínez, Julieta",Persona,GBA Oeste,Débito automático
+1622,"Carrizo, Hernán Daniela",Persona,GBA Norte,Tarjeta de crédito
+1623,"Vázquez, Carlos",Persona,GBA Norte,Tarjeta de crédito
+1624,"Gutiérrez, Marcelo Daniela",Persona,GBA Sur,Débito automático
+1625,"Díaz, Ana Sergio",Persona,CABA,Cupón / efectivo
+1626,"Acosta, Federico Andrés",Persona,GBA Sur,Tarjeta de crédito
+1627,Distribuidora del Sur S.R.L.,Empresa,GBA Sur,Débito automático
+1628,"Luna, Paula Sofía",Persona,GBA Oeste,Tarjeta de crédito
+1629,"Pérez, Alejandro",Persona,CABA,Débito automático
+1630,"Benítez, Andrés",Persona,GBA Norte,Débito automático
+1631,"Herrera, Verónica",Persona,CABA,Débito automático
+1632,Logística Las Heras S.A.,Empresa,GBA Oeste,Cupón / efectivo
+1633,"Moreno, Silvina Juan",Persona,Interior,Tarjeta de crédito
+1634,"Quiroga, Mariana Ana",Persona,GBA Norte,Tarjeta de crédito
+1635,"Luna, Nicolás",Persona,CABA,Débito automático
+1636,"García, Florencia Ricardo",Persona,GBA Norte,Débito automático
+1637,"Ríos, Ana Lorena",Persona,GBA Sur,Cupón / efectivo
+1638,"Pérez, Juan Marcelo",Persona,GBA Oeste,Tarjeta de crédito
+1639,"Benítez, Agustina",Persona,GBA Oeste,Cupón / efectivo
+1640,"Medina, Carlos Andrés",Persona,CABA,Tarjeta de crédito
+1641,"Molina, Marcelo Pablo",Persona,GBA Sur,Débito automático
+1642,"Herrera, Paula",Persona,GBA Norte,Débito automático
+1643,"Medina, Natalia Daniela",Persona,CABA,Débito automático
+1644,"Castro, Gonzalo",Persona,GBA Norte,Tarjeta de crédito
+1645,"Molina, Sofía Ana",Persona,CABA,Débito automático
+1646,"Méndez, Ricardo María",Persona,Interior,Tarjeta de crédito
+1647,"Luna, Carlos Gonzalo",Persona,Interior,Débito automático
+1648,"Flores, Ezequiel Pablo",Persona,GBA Norte,Cupón / efectivo
+1649,Constructora San Martín S.A.,Empresa,GBA Oeste,Débito automático
+1650,"Martínez, Ezequiel",Persona,CABA,Cupón / efectivo
+1651,"Núñez, Marcelo",Persona,Interior,Débito automático
+1652,"Ponce, Lorena",Persona,Interior,Débito automático
+1653,"Álvarez, Laura",Persona,GBA Oeste,Tarjeta de crédito
+1654,"Ponce, Pablo",Persona,CABA,Tarjeta de crédito
+1655,"Rodríguez, Cecilia Andrés",Persona,Interior,Tarjeta de crédito
+1656,Almacén Belgrano S.A.S.,Empresa,GBA Norte,Cupón / efectivo
+1657,"Díaz, Juan María",Persona,GBA Norte,Débito automático
+1658,"Pérez, Sergio",Persona,CABA,Débito automático
+1659,"Ríos, Silvina",Persona,GBA Sur,Débito automático
+1660,Farmacia del Sur S.R.L.,Empresa,Interior,Cupón / efectivo
+1661,"Vega, Sergio",Persona,GBA Sur,Débito automático
+1662,"Acosta, Gabriela",Persona,CABA,Cupón / efectivo
+1663,"Ortiz, Mariana",Persona,CABA,Débito automático
+1664,"Aguirre, Mariana",Persona,CABA,Débito automático
+1665,"Ruiz, Daniela Hernán",Persona,Interior,Débito automático
+1666,"Luna, Analía",Persona,GBA Norte,Cupón / efectivo
+1667,"Carrizo, Analía Carlos",Persona,GBA Sur,Débito automático
+1668,"Ledesma, Juan",Persona,CABA,Débito automático
+1669,Panadería Rivadavia S.A.,Empresa,CABA,Tarjeta de crédito
+1670,Textil Del Parque S.A.S.,Empresa,CABA,Débito automático
+1671,"Ponce, Nicolás Pablo",Persona,GBA Sur,Tarjeta de crédito
+1672,"Domínguez, Daniela Florencia",Persona,CABA,Débito automático
+1673,"Sánchez, Agustina Cecilia",Persona,GBA Sur,Débito automático
+1674,"Moreno, Hernán Andrés",Persona,GBA Sur,Débito automático
+1675,"Vázquez, María",Persona,GBA Sur,Tarjeta de crédito
+1676,"Rodríguez, Fernando Roberto",Persona,Interior,Débito automático
+1677,"Álvarez, Alejandro",Persona,CABA,Tarjeta de crédito
+1678,"García, Gonzalo Laura",Persona,CABA,Débito automático
+1679,"Quiroga, Federico Sergio",Persona,CABA,Tarjeta de crédito
+1680,"Moreno, Juan Federico",Persona,CABA,Tarjeta de crédito
+1681,Librería El Puente S.A.,Empresa,GBA Oeste,Cupón / efectivo
+1682,"Rodríguez, Cecilia",Persona,CABA,Tarjeta de crédito
+1683,"Giménez, Verónica",Persona,Interior,Débito automático
+1684,"Peralta, Natalia",Persona,GBA Oeste,Tarjeta de crédito
+1685,"Medina, María Lorena",Persona,GBA Norte,Débito automático
+1686,"Díaz, Andrés Federico",Persona,CABA,Débito automático
+1687,"Ortiz, Roberto Pablo",Persona,GBA Oeste,Débito automático
+1688,"Carrizo, María Paula",Persona,GBA Norte,Débito automático
+1689,"Molina, Daniela",Persona,GBA Norte,Tarjeta de crédito
+1690,"Vázquez, Andrés Paula",Persona,GBA Oeste,Débito automático
+1691,"Giménez, Florencia Gustavo",Persona,CABA,Débito automático
+1692,"Carrizo, Gonzalo Carlos",Persona,GBA Norte,Débito automático
+1693,Gastronomía Palermo S.A.S.,Empresa,GBA Norte,Débito automático
+1694,"López, Andrés Ana",Persona,Interior,Débito automático
+1695,"Godoy, Cecilia",Persona,CABA,Tarjeta de crédito
+1696,"Luna, Hernán Lorena",Persona,Interior,Débito automático
+1697,"Aguirre, Ezequiel",Persona,GBA Sur,Cupón / efectivo
+1698,"Luna, Ana Gonzalo",Persona,Interior,Tarjeta de crédito
+1699,"Romero, Silvina Ana",Persona,GBA Norte,Débito automático
+1700,"Medina, Ricardo",Persona,GBA Norte,Débito automático
+1701,"Ledesma, Carlos Alejandro",Persona,CABA,Cupón / efectivo
+1702,"Ortiz, Cecilia Leandro",Persona,CABA,Débito automático
+1703,"Ramírez, Analía Carlos",Persona,GBA Norte,Débito automático
+1704,"Morales, Sergio",Persona,GBA Norte,Débito automático
+1705,"Núñez, Sergio",Persona,GBA Norte,Tarjeta de crédito
+1706,"Benítez, Hernán Cecilia",Persona,GBA Norte,Débito automático
+1707,"Vega, Juan",Persona,GBA Sur,Débito automático
+1708,Ferretería Mitre S.A.S.,Empresa,CABA,Cupón / efectivo
+1709,"Ponce, Pablo Alejandro",Persona,GBA Norte,Tarjeta de crédito
+1710,"Torres, Fernando Gabriela",Persona,GBA Oeste,Débito automático
+1711,"Romero, Ana Gustavo",Persona,GBA Sur,Tarjeta de crédito
+1712,"Luna, Daniela",Persona,GBA Norte,Débito automático
+1713,"López, Leandro",Persona,Interior,Tarjeta de crédito
+1714,Transportes Del Parque S.A.S.,Empresa,GBA Norte,Débito automático
+1715,"Godoy, Agustina",Persona,GBA Norte,Tarjeta de crédito
+1716,"Godoy, Laura Nicolás",Persona,GBA Oeste,Débito automático
+1717,"Godoy, Marcelo",Persona,GBA Norte,Tarjeta de crédito
+1718,"Vázquez, Alejandro",Persona,CABA,Débito automático
+1719,"Morales, Ezequiel Carlos",Persona,Interior,Tarjeta de crédito
+1720,"Herrera, Paula Alejandro",Persona,Interior,Débito automático
+1721,"Rodríguez, Ricardo Camila",Persona,CABA,Tarjeta de crédito
+1722,"Molina, Lorena Laura",Persona,GBA Norte,Tarjeta de crédito
+1723,"Quiroga, Sofía Agustina",Persona,GBA Oeste,Débito automático
+1724,"Medina, Sergio Hernán",Persona,CABA,Débito automático
+1725,"Medina, Hernán Silvina",Persona,CABA,Débito automático
+1726,"Carrizo, Cecilia Florencia",Persona,CABA,Débito automático
+1727,"Ortiz, Silvina Romina",Persona,CABA,Cupón / efectivo
+1728,"Torres, Juan Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+1729,Metalúrgica El Puente S.R.L.,Empresa,CABA,Cupón / efectivo
+1730,"Méndez, Juan",Persona,GBA Norte,Tarjeta de crédito
+1731,"Martínez, Matías Paula",Persona,GBA Sur,Débito automático
+1732,"Ramírez, Ana",Persona,GBA Oeste,Tarjeta de crédito
+1733,"Sánchez, Julieta",Persona,CABA,Débito automático
+1734,"Cabrera, Cecilia Natalia",Persona,Interior,Débito automático
+1735,"Suárez, Facundo Nicolás",Persona,CABA,Cupón / efectivo
+1736,"Herrera, Natalia",Persona,GBA Sur,Débito automático
+1737,"Peralta, Florencia Sofía",Persona,GBA Norte,Débito automático
+1738,"González, Florencia",Persona,CABA,Débito automático
+1739,"Méndez, Ana",Persona,Interior,Cupón / efectivo
+1740,"Moreno, Agustina",Persona,Interior,Tarjeta de crédito
+1741,"Godoy, Verónica",Persona,Interior,Débito automático
+1742,"Díaz, Matías",Persona,GBA Norte,Débito automático
+1743,"Giménez, Paula Ana",Persona,CABA,Tarjeta de crédito
+1744,"Juárez, Sofía Fernando",Persona,CABA,Débito automático
+1745,"Gutiérrez, Andrés",Persona,GBA Norte,Débito automático
+1746,"Rojas, Facundo Roberto",Persona,Interior,Débito automático
+1747,"Moreno, Leandro",Persona,GBA Oeste,Cupón / efectivo
+1748,"Torres, María Ezequiel",Persona,GBA Norte,Débito automático
+1749,"Pereyra, Facundo Julieta",Persona,CABA,Débito automático
+1750,"Rojas, Gabriela Sergio",Persona,CABA,Débito automático
+1751,"Martínez, Fernando Julieta",Persona,CABA,Débito automático
+1752,"Ferreyra, Pablo María",Persona,CABA,Cupón / efectivo
+1753,"Quiroga, Matías",Persona,Interior,Tarjeta de crédito
+1754,Metalúrgica del Sur S.A.,Empresa,Interior,Débito automático
+1755,"Ponce, Juan Lorena",Persona,CABA,Cupón / efectivo
+1756,"Flores, Julieta",Persona,CABA,Débito automático
+1757,"Luna, Cecilia Marcelo",Persona,GBA Norte,Cupón / efectivo
+1758,"Godoy, Federico Roberto",Persona,CABA,Débito automático
+1759,"Rojas, Hernán Facundo",Persona,GBA Sur,Débito automático
+1760,Talleres La Esquina S.A.S.,Empresa,CABA,Débito automático
+1761,"Ferreyra, Romina",Persona,GBA Sur,Tarjeta de crédito
+1762,"Silva, Juan Agustina",Persona,GBA Norte,Débito automático
+1763,"Pereyra, Cecilia Pablo",Persona,CABA,Débito automático
+1764,"Álvarez, María Leandro",Persona,CABA,Tarjeta de crédito
+1765,"Díaz, Daniela Lorena",Persona,GBA Oeste,Tarjeta de crédito
+1766,"Acosta, Federico",Persona,Interior,Débito automático
+1767,"Ponce, Nicolás",Persona,CABA,Tarjeta de crédito
+1768,"Pérez, Gonzalo",Persona,GBA Norte,Tarjeta de crédito
+1769,"Martínez, Cecilia",Persona,GBA Norte,Tarjeta de crédito
+1770,"Luna, Matías",Persona,CABA,Tarjeta de crédito
+1771,"Medina, Matías Gustavo",Persona,GBA Sur,Cupón / efectivo
+1772,"Vázquez, Daniela Juan",Persona,Interior,Tarjeta de crédito
+1773,Transportes Palermo S.R.L.,Empresa,CABA,Débito automático
+1774,"Flores, Ezequiel Hernán",Persona,CABA,Débito automático
+1775,"Rojas, Silvina Ezequiel",Persona,GBA Norte,Tarjeta de crédito
+1776,Agro del Sur S.A.,Empresa,CABA,Cupón / efectivo
+1777,"Juárez, Matías",Persona,GBA Norte,Tarjeta de crédito
+1778,"Castro, Lorena Camila",Persona,GBA Sur,Cupón / efectivo
+1779,"Acosta, Federico Paula",Persona,GBA Oeste,Débito automático
+1780,"Juárez, Federico",Persona,GBA Norte,Débito automático
+1781,"Silva, Florencia Analía",Persona,CABA,Tarjeta de crédito
+1782,"Peralta, Romina",Persona,GBA Oeste,Cupón / efectivo
+1783,"Acosta, Lorena",Persona,GBA Norte,Tarjeta de crédito
+1784,Logística Norte S.A.,Empresa,GBA Norte,Tarjeta de crédito
+1785,"Aguirre, Julieta Daniela",Persona,CABA,Tarjeta de crédito
+1786,"Suárez, Marcelo",Persona,GBA Oeste,Débito automático
+1787,"Aguirre, Pablo Florencia",Persona,GBA Norte,Tarjeta de crédito
+1788,"Ortiz, Silvina",Persona,Interior,Débito automático
+1789,Transportes Del Valle S.R.L.,Empresa,CABA,Débito automático
+1790,"Ortiz, Sergio Gustavo",Persona,GBA Sur,Débito automático
+1791,"Martínez, Analía",Persona,CABA,Tarjeta de crédito
+1792,"Aguirre, María",Persona,GBA Oeste,Cupón / efectivo
+1793,Distribuidora El Puente S.R.L.,Empresa,GBA Sur,Cupón / efectivo
+1794,"Méndez, Sergio Paula",Persona,CABA,Tarjeta de crédito
+1795,Textil Del Valle S.R.L.,Empresa,CABA,Débito automático
+1796,"Vázquez, Gustavo",Persona,CABA,Débito automático
+1797,Gastronomía San José S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+1798,"Rojas, Agustina",Persona,GBA Sur,Cupón / efectivo
+1799,Agro La Ribera S.R.L.,Empresa,GBA Norte,Débito automático
+1800,"Ríos, Fernando",Persona,CABA,Cupón / efectivo
+1801,"Ferreyra, Nicolás Analía",Persona,CABA,Débito automático
+1802,"González, Gonzalo Ana",Persona,GBA Oeste,Débito automático
+1803,"Carrizo, Silvina",Persona,CABA,Débito automático
+1804,"Juárez, Alejandro Sofía",Persona,GBA Norte,Tarjeta de crédito
+1805,"Pérez, Hernán Romina",Persona,GBA Oeste,Débito automático
+1806,Metalúrgica Rivadavia S.A.,Empresa,GBA Norte,Tarjeta de crédito
+1807,"Cabrera, Andrés Leandro",Persona,Interior,Débito automático
+1808,"Rodríguez, Mariana Agustina",Persona,GBA Oeste,Débito automático
+1809,"Torres, Gustavo",Persona,GBA Norte,Débito automático
+1810,"Ríos, Andrés Federico",Persona,GBA Oeste,Tarjeta de crédito
+1811,"Silva, Ezequiel",Persona,GBA Norte,Débito automático
+1812,"Suárez, Ana",Persona,CABA,Débito automático
+1813,Distribuidora Norte S.R.L.,Empresa,GBA Sur,Débito automático
+1814,"Rojas, Sofía Julieta",Persona,GBA Oeste,Tarjeta de crédito
+1815,"Ríos, Natalia Hernán",Persona,GBA Norte,Débito automático
+1816,"Rodríguez, Carlos Laura",Persona,GBA Norte,Tarjeta de crédito
+1817,"Ramírez, Sergio Romina",Persona,GBA Sur,Débito automático
+1818,"Domínguez, Juan",Persona,GBA Sur,Cupón / efectivo
+1819,"Pereyra, Facundo Natalia",Persona,GBA Norte,Débito automático
+1820,"Juárez, Laura María",Persona,CABA,Débito automático
+1821,"Ruiz, Camila Mariana",Persona,GBA Sur,Cupón / efectivo
+1822,"Ponce, Andrés Juan",Persona,GBA Sur,Cupón / efectivo
+1823,"García, Carlos Sergio",Persona,GBA Norte,Débito automático
+1824,Textil Belgrano S.R.L.,Empresa,CABA,Débito automático
+1825,"Castro, Federico Fernando",Persona,GBA Sur,Débito automático
+1826,"Ledesma, Gustavo Andrés",Persona,GBA Sur,Tarjeta de crédito
+1827,"Ríos, Daniela Natalia",Persona,CABA,Cupón / efectivo
+1828,Distribuidora La Ribera S.A.S.,Empresa,CABA,Cupón / efectivo
+1829,"González, Facundo Ezequiel",Persona,GBA Sur,Tarjeta de crédito
+1830,"Benítez, Roberto Matías",Persona,GBA Norte,Tarjeta de crédito
+1831,"Vázquez, Paula Gustavo",Persona,GBA Norte,Cupón / efectivo
+1832,"Martínez, Facundo",Persona,GBA Sur,Tarjeta de crédito
+1833,"Pérez, Romina Facundo",Persona,GBA Norte,Débito automático
+1834,"Díaz, Facundo Facundo",Persona,CABA,Débito automático
+1835,"Pérez, Julieta Fernando",Persona,GBA Oeste,Tarjeta de crédito
+1836,"Romero, Agustina",Persona,GBA Norte,Tarjeta de crédito
+1837,"Domínguez, Gonzalo Hernán",Persona,GBA Norte,Tarjeta de crédito
+1838,"Carrizo, Paula Julieta",Persona,CABA,Tarjeta de crédito
+1839,"Ponce, Juan",Persona,Interior,Débito automático
+1840,Transportes del Oeste S.R.L.,Empresa,GBA Norte,Tarjeta de crédito
+1841,Estudio Del Valle S.A.S.,Empresa,GBA Sur,Tarjeta de crédito
+1842,"Morales, Leandro Ezequiel",Persona,Interior,Tarjeta de crédito
+1843,"Moreno, Marcelo Carlos",Persona,Interior,Débito automático
+1844,"Ferreyra, Ana Juan",Persona,CABA,Cupón / efectivo
+1845,"Carrizo, Roberto Julieta",Persona,Interior,Cupón / efectivo
+1846,"Ledesma, Laura",Persona,GBA Oeste,Débito automático
+1847,"Silva, Paula Sofía",Persona,GBA Sur,Débito automático
+1848,"Díaz, Sergio Sergio",Persona,GBA Norte,Cupón / efectivo
+1849,"Moreno, Nicolás Juan",Persona,CABA,Tarjeta de crédito
+1850,"Rodríguez, Nicolás Gabriela",Persona,CABA,Débito automático
+1851,"Ponce, Marcelo Ana",Persona,GBA Oeste,Débito automático
+1852,"Vázquez, Cecilia",Persona,CABA,Tarjeta de crédito
+1853,"Acosta, Romina",Persona,CABA,Cupón / efectivo
+1854,"Rodríguez, Gabriela Agustina",Persona,GBA Sur,Débito automático
+1855,"Godoy, Alejandro Roberto",Persona,GBA Sur,Tarjeta de crédito
+1856,"Méndez, Leandro",Persona,GBA Norte,Débito automático
+1857,"Luna, María Federico",Persona,GBA Norte,Débito automático
+1858,"Ortiz, Federico Fernando",Persona,GBA Norte,Tarjeta de crédito
+1859,"Domínguez, Ezequiel Sofía",Persona,GBA Norte,Débito automático
+1860,"Méndez, Mariana Federico",Persona,CABA,Tarjeta de crédito
+1861,"Pereyra, Ricardo Facundo",Persona,CABA,Tarjeta de crédito
+1862,Transportes Palermo S.A.,Empresa,CABA,Cupón / efectivo
+1863,"Suárez, Alejandro",Persona,CABA,Cupón / efectivo
+1864,"Torres, Federico",Persona,Interior,Débito automático
+1865,"Méndez, Gustavo",Persona,GBA Norte,Débito automático
+1866,"Gutiérrez, Sergio",Persona,CABA,Débito automático
+1867,"Moreno, Nicolás",Persona,Interior,Débito automático
+1868,"López, Ezequiel Fernando",Persona,GBA Norte,Cupón / efectivo
+1869,"Pérez, Sofía Gabriela",Persona,GBA Oeste,Débito automático
+1870,"Rodríguez, María Pablo",Persona,GBA Oeste,Débito automático
+1871,"Morales, Gabriela",Persona,GBA Norte,Débito automático
+1872,"Castro, Florencia",Persona,CABA,Débito automático
+1873,"Luna, Camila Sofía",Persona,GBA Oeste,Débito automático
+1874,"Ferreyra, Gustavo",Persona,GBA Oeste,Tarjeta de crédito
+1875,"Ponce, Marcelo Matías",Persona,GBA Norte,Débito automático
+1876,Librería Belgrano S.A.,Empresa,GBA Norte,Tarjeta de crédito
+1877,Agro Mitre S.R.L.,Empresa,Interior,Débito automático
+1878,"Medina, Leandro Pablo",Persona,GBA Sur,Tarjeta de crédito
+1879,"Ruiz, Ana",Persona,CABA,Débito automático
+1880,"Vázquez, Matías Julieta",Persona,GBA Oeste,Tarjeta de crédito
+1881,"Rojas, Analía Mariana",Persona,GBA Oeste,Débito automático
+1882,"Núñez, Julieta",Persona,CABA,Débito automático
+1883,"Benítez, Federico",Persona,GBA Norte,Tarjeta de crédito
+1884,"Ríos, Carlos Lorena",Persona,GBA Sur,Débito automático
+1885,"Rodríguez, Pablo Marcelo",Persona,Interior,Cupón / efectivo
+1886,"Álvarez, Laura Ezequiel",Persona,Interior,Débito automático
+1887,"Torres, Camila",Persona,CABA,Cupón / efectivo
+1888,"Benítez, Matías",Persona,GBA Sur,Tarjeta de crédito
+1889,"Moreno, Silvina Marcelo",Persona,CABA,Tarjeta de crédito
+1890,"Gutiérrez, Marcelo Andrés",Persona,GBA Norte,Cupón / efectivo
+1891,"Giménez, Gonzalo Florencia",Persona,GBA Norte,Débito automático
+1892,"Martínez, Gustavo",Persona,Interior,Tarjeta de crédito
+1893,"Vega, María Gustavo",Persona,GBA Oeste,Cupón / efectivo
+1894,"Díaz, Ezequiel Pablo",Persona,Interior,Débito automático
+1895,"Rodríguez, Alejandro Silvina",Persona,GBA Norte,Débito automático
+1896,"Ponce, Marcelo",Persona,CABA,Cupón / efectivo
+1897,"Aguirre, Romina",Persona,GBA Oeste,Débito automático
+1898,Almacén Del Parque S.R.L.,Empresa,GBA Norte,Débito automático
+1899,"Ferreyra, Alejandro Federico",Persona,CABA,Débito automático
+1900,Agro del Oeste S.A.S.,Empresa,GBA Sur,Débito automático
+1901,"Domínguez, Florencia Facundo",Persona,CABA,Tarjeta de crédito
+1902,"Ramírez, Laura Cecilia",Persona,GBA Sur,Débito automático
+1903,Talleres Del Parque S.A.,Empresa,CABA,Tarjeta de crédito
+1904,"Martínez, Romina",Persona,CABA,Débito automático
+1905,"Ortiz, Gabriela Carlos",Persona,GBA Oeste,Tarjeta de crédito
+1906,"Moreno, Alejandro Romina",Persona,GBA Oeste,Débito automático
+1907,"Aguirre, Cecilia Verónica",Persona,GBA Norte,Débito automático
+1908,"Peralta, Pablo",Persona,CABA,Cupón / efectivo
+1909,"Herrera, Sergio Camila",Persona,CABA,Cupón / efectivo
+1910,"Castro, Alejandro",Persona,GBA Sur,Tarjeta de crédito
+1911,"Juárez, Gonzalo Federico",Persona,GBA Oeste,Tarjeta de crédito
+1912,"Ferreyra, Verónica Nicolás",Persona,Interior,Cupón / efectivo
+1913,"González, Romina",Persona,CABA,Débito automático
+1914,"Herrera, Analía",Persona,GBA Oeste,Tarjeta de crédito
+1915,"Méndez, Andrés Leandro",Persona,CABA,Débito automático
+1916,"Benítez, Florencia",Persona,CABA,Débito automático
+1917,Gastronomía del Oeste S.A.,Empresa,GBA Norte,Tarjeta de crédito
+1918,"Vázquez, Gonzalo",Persona,GBA Norte,Débito automático
+1919,"Suárez, Nicolás Mariana",Persona,CABA,Tarjeta de crédito
+1920,"Ortiz, Leandro",Persona,GBA Sur,Cupón / efectivo
+1921,"Peralta, Marcelo",Persona,GBA Sur,Tarjeta de crédito
+1922,Metalúrgica El Puente S.A.,Empresa,GBA Norte,Débito automático
+1923,"Vázquez, Lorena",Persona,GBA Norte,Débito automático
+1924,"González, Facundo Sergio",Persona,CABA,Débito automático
+1925,"Herrera, Agustina Gustavo",Persona,GBA Oeste,Cupón / efectivo
+1926,"Domínguez, Matías Verónica",Persona,GBA Norte,Débito automático
+1927,Textil Las Heras S.R.L.,Empresa,GBA Norte,Débito automático
+1928,Librería La Ribera S.A.,Empresa,GBA Oeste,Débito automático
+1929,Metalúrgica Las Heras S.R.L.,Empresa,GBA Norte,Débito automático
+1930,"Flores, Ana Florencia",Persona,GBA Oeste,Débito automático
+1931,"Herrera, Julieta Mariana",Persona,CABA,Tarjeta de crédito
+1932,"Moreno, Daniela Cecilia",Persona,GBA Norte,Débito automático
+1933,"Ramírez, Lorena",Persona,GBA Norte,Débito automático
+1934,"Rojas, Camila Analía",Persona,GBA Oeste,Débito automático
+1935,"Herrera, Alejandro Verónica",Persona,CABA,Tarjeta de crédito
+1936,"Aguirre, Silvina María",Persona,GBA Norte,Cupón / efectivo
+1937,"Ferreyra, Andrés",Persona,GBA Norte,Débito automático
+1938,"Carrizo, Florencia",Persona,GBA Oeste,Débito automático
+1939,Distribuidora del Sur S.A.,Empresa,GBA Norte,Tarjeta de crédito
+1940,Ferretería Del Parque S.A.,Empresa,GBA Sur,Débito automático
+1941,"Medina, Romina",Persona,GBA Oeste,Débito automático
+1942,"Castro, Silvina",Persona,GBA Norte,Tarjeta de crédito
+1943,Panadería La Esquina S.A.S.,Empresa,GBA Sur,Débito automático
+1944,"Vázquez, Ezequiel Mariana",Persona,GBA Oeste,Cupón / efectivo
+1945,"Carrizo, Ana",Persona,GBA Norte,Tarjeta de crédito
+1946,"Gutiérrez, Federico Matías",Persona,CABA,Débito automático
+1947,Ferretería Palermo S.A.,Empresa,CABA,Tarjeta de crédito
+1948,"Moreno, Silvina",Persona,CABA,Cupón / efectivo
+1949,"Ortiz, Silvina Fernando",Persona,CABA,Débito automático
+1950,"Sánchez, Leandro",Persona,GBA Sur,Débito automático
+1951,"Méndez, Natalia",Persona,CABA,Cupón / efectivo
+1952,Farmacia Del Parque S.R.L.,Empresa,GBA Norte,Débito automático
+1953,"Vega, Pablo",Persona,CABA,Débito automático
+1954,Estudio Rivadavia S.A.,Empresa,GBA Sur,Débito automático
+1955,"Torres, Marcelo Cecilia",Persona,CABA,Débito automático
+1956,"Peralta, Lorena Cecilia",Persona,Interior,Débito automático
+1957,"Ortiz, Gabriela Ricardo",Persona,CABA,Débito automático
+1958,"Benítez, Pablo Andrés",Persona,GBA Sur,Tarjeta de crédito
+1959,"Luna, María Gonzalo",Persona,GBA Norte,Débito automático
+1960,Farmacia San José S.A.S.,Empresa,GBA Sur,Tarjeta de crédito
+1961,"Medina, Julieta",Persona,CABA,Débito automático
+1962,"Pérez, Cecilia Sofía",Persona,Interior,Tarjeta de crédito
+1963,"Flores, Alejandro María",Persona,CABA,Cupón / efectivo
+1964,"Aguirre, Mariana Roberto",Persona,CABA,Tarjeta de crédito
+1965,"Silva, Andrés",Persona,CABA,Débito automático
+1966,"Sánchez, Sofía",Persona,GBA Oeste,Tarjeta de crédito
+1967,"Ponce, Gabriela Leandro",Persona,GBA Norte,Tarjeta de crédito
+1968,"Molina, Florencia",Persona,GBA Norte,Tarjeta de crédito
+1969,"Moreno, Gustavo",Persona,CABA,Débito automático
+1970,"Quiroga, Nicolás Florencia",Persona,Interior,Débito automático
+1971,"Pérez, Romina Ana",Persona,GBA Oeste,Débito automático
+1972,"Domínguez, María Federico",Persona,GBA Norte,Débito automático
+1973,"Moreno, Agustina Silvina",Persona,CABA,Débito automático
+1974,"Silva, Analía Silvina",Persona,Interior,Tarjeta de crédito
+1975,"Silva, Lorena",Persona,CABA,Cupón / efectivo
+1976,"Gutiérrez, Sergio Ana",Persona,GBA Norte,Tarjeta de crédito
+1977,"Benítez, Marcelo Roberto",Persona,GBA Norte,Tarjeta de crédito
+1978,"Ríos, Juan Nicolás",Persona,GBA Oeste,Tarjeta de crédito
+1979,"Flores, Roberto",Persona,GBA Norte,Débito automático
+1980,"Quiroga, Julieta",Persona,GBA Sur,Débito automático
+1981,"Silva, Gustavo María",Persona,CABA,Tarjeta de crédito
+1982,"Ramírez, Ana Ezequiel",Persona,CABA,Débito automático
+1983,"Acosta, Julieta",Persona,GBA Norte,Débito automático
+1984,"Luna, Ezequiel Paula",Persona,GBA Norte,Débito automático
+1985,"Ferreyra, Camila Natalia",Persona,CABA,Débito automático
+1986,"Moreno, Juan",Persona,GBA Sur,Cupón / efectivo
+1987,"Ferreyra, Gabriela",Persona,CABA,Tarjeta de crédito
+1988,"Pérez, Ricardo",Persona,CABA,Débito automático
+1989,"Flores, Verónica Gabriela",Persona,Interior,Débito automático
+1990,"Suárez, Daniela",Persona,GBA Sur,Cupón / efectivo
+1991,"Herrera, Gabriela",Persona,GBA Oeste,Cupón / efectivo
+1992,"Benítez, Cecilia",Persona,GBA Oeste,Tarjeta de crédito
+1993,"Quiroga, Pablo Nicolás",Persona,Interior,Débito automático
+1994,Panadería La Ribera S.A.S.,Empresa,CABA,Débito automático
+1995,"Torres, Analía Roberto",Persona,GBA Norte,Débito automático
+1996,Librería San Martín S.A.,Empresa,GBA Sur,Tarjeta de crédito
+1997,"Peralta, Laura",Persona,GBA Sur,Tarjeta de crédito
+1998,"Ledesma, Gabriela Andrés",Persona,GBA Oeste,Débito automático
+1999,"Pérez, Sergio Ana",Persona,GBA Sur,Débito automático
+2000,"Peralta, Verónica Fernando",Persona,CABA,Débito automático
+2001,Metalúrgica Rivadavia S.R.L.,Empresa,Interior,Débito automático
+2002,"Ferreyra, Sergio Verónica",Persona,CABA,Débito automático
+2003,"Aguirre, Paula Roberto",Persona,GBA Sur,Débito automático
+2004,"Romero, Gonzalo Marcelo",Persona,Interior,Débito automático
+2005,"Quiroga, Ana",Persona,GBA Norte,Débito automático
+2006,"Flores, Ezequiel",Persona,Interior,Débito automático
+2007,"Moreno, Alejandro",Persona,Interior,Tarjeta de crédito
+2008,Ferretería El Puente S.A.S.,Empresa,GBA Norte,Débito automático
+2009,"Vázquez, Andrés Gabriela",Persona,GBA Norte,Débito automático
+2010,"Peralta, Laura Pablo",Persona,CABA,Tarjeta de crédito
+2011,"Moreno, Camila Pablo",Persona,Interior,Débito automático
+2012,"Ramírez, Matías Agustina",Persona,CABA,Débito automático
+2013,"Vega, Leandro Leandro",Persona,GBA Norte,Cupón / efectivo
+2014,"Morales, Carlos Ezequiel",Persona,GBA Sur,Tarjeta de crédito
+2015,Farmacia Mitre S.A.,Empresa,GBA Oeste,Débito automático
+2016,"López, Mariana",Persona,GBA Oeste,Cupón / efectivo
+2017,"Domínguez, Daniela Natalia",Persona,GBA Oeste,Débito automático
+2018,"Rojas, Natalia Agustina",Persona,GBA Oeste,Débito automático
+2019,"Ríos, Verónica",Persona,GBA Norte,Tarjeta de crédito
+2020,"Vega, Julieta",Persona,CABA,Débito automático
+2021,Panadería Norte S.A.,Empresa,Interior,Débito automático
+2022,"López, Nicolás Silvina",Persona,GBA Sur,Cupón / efectivo
+2023,"Flores, Agustina Hernán",Persona,GBA Sur,Tarjeta de crédito
+2024,"Moreno, Florencia",Persona,GBA Sur,Débito automático
+2025,"Morales, Roberto Lorena",Persona,Interior,Débito automático
+2026,"López, Lorena",Persona,CABA,Débito automático
+2027,"Ponce, Andrés Hernán",Persona,Interior,Débito automático
+2028,"García, Mariana Sergio",Persona,CABA,Tarjeta de crédito
+2029,"Flores, Ana Natalia",Persona,GBA Sur,Débito automático
+2030,"González, Juan Florencia",Persona,CABA,Tarjeta de crédito
+2031,"Torres, Andrés Paula",Persona,GBA Norte,Débito automático
+2032,Librería Rivadavia S.R.L.,Empresa,GBA Norte,Cupón / efectivo
+2033,"González, Camila",Persona,CABA,Débito automático
+2034,"Pereyra, Gabriela",Persona,CABA,Débito automático
+2035,"Ponce, Roberto",Persona,GBA Sur,Débito automático
+2036,"Medina, Federico",Persona,GBA Sur,Tarjeta de crédito
+2037,Almacén Rivadavia S.A.,Empresa,CABA,Débito automático
+2038,"Gutiérrez, Mariana",Persona,CABA,Cupón / efectivo
+2039,"Rodríguez, Gonzalo Ana",Persona,GBA Norte,Débito automático
+2040,"Godoy, Gonzalo Cecilia",Persona,GBA Norte,Débito automático
+2041,"Díaz, Paula",Persona,GBA Norte,Débito automático
+2042,"Ríos, Natalia Alejandro",Persona,CABA,Débito automático
+2043,Transportes Del Parque S.R.L.,Empresa,Interior,Débito automático
+2044,"Carrizo, Leandro",Persona,CABA,Débito automático
+2045,"Méndez, Ricardo Agustina",Persona,GBA Norte,Débito automático
+2046,"Ledesma, Leandro Romina",Persona,CABA,Débito automático
+2047,"Acosta, Andrés Romina",Persona,CABA,Débito automático
+2048,"Díaz, Federico Romina",Persona,GBA Norte,Cupón / efectivo
+2049,"Herrera, Andrés Fernando",Persona,GBA Sur,Tarjeta de crédito
+2050,"Ramírez, Verónica",Persona,GBA Oeste,Débito automático
+2051,"Juárez, Sofía",Persona,GBA Norte,Tarjeta de crédito
+2052,"Carrizo, Marcelo Marcelo",Persona,CABA,Cupón / efectivo
+2053,"Pérez, Verónica Juan",Persona,CABA,Débito automático
+2054,"López, Juan Agustina",Persona,GBA Norte,Débito automático
+2055,"Silva, Gustavo Roberto",Persona,CABA,Cupón / efectivo
+2056,"Rojas, Ezequiel",Persona,CABA,Cupón / efectivo
+2057,"Moreno, Mariana Hernán",Persona,Interior,Débito automático
+2058,Constructora San José S.A.S.,Empresa,GBA Oeste,Tarjeta de crédito
+2059,"López, Ezequiel Nicolás",Persona,GBA Norte,Débito automático
+2060,"Juárez, Pablo Andrés",Persona,GBA Oeste,Tarjeta de crédito
+2061,"Domínguez, Cecilia",Persona,GBA Norte,Débito automático
+2062,"Medina, Natalia Agustina",Persona,GBA Norte,Tarjeta de crédito
+2063,"Rodríguez, Florencia",Persona,CABA,Débito automático
+2064,"Ortiz, Ricardo Andrés",Persona,GBA Oeste,Tarjeta de crédito
+2065,Textil El Puente S.A.S.,Empresa,CABA,Tarjeta de crédito
+2066,"Morales, Natalia Florencia",Persona,Interior,Débito automático
+2067,"Juárez, Juan Sergio",Persona,GBA Norte,Tarjeta de crédito
+2068,"Silva, Silvina",Persona,GBA Sur,Débito automático
+2069,Librería del Oeste S.A.S.,Empresa,CABA,Débito automático
+2070,"Rodríguez, Juan",Persona,GBA Norte,Débito automático
+2071,"Moreno, Juan Paula",Persona,GBA Oeste,Débito automático
+2072,"Ferreyra, Sergio",Persona,GBA Norte,Débito automático
+2073,"Núñez, Ana Gabriela",Persona,GBA Sur,Tarjeta de crédito
+2074,"Suárez, Laura Analía",Persona,GBA Oeste,Débito automático
+2075,"Domínguez, Ricardo",Persona,GBA Norte,Débito automático
+2076,"Ruiz, Romina",Persona,CABA,Cupón / efectivo
+2077,"Herrera, Hernán",Persona,Interior,Débito automático
+2078,"Suárez, Juan Verónica",Persona,GBA Sur,Débito automático
+2079,"Morales, Silvina Nicolás",Persona,Interior,Débito automático
+2080,"Silva, María",Persona,GBA Norte,Tarjeta de crédito
+2081,"Díaz, Roberto Paula",Persona,CABA,Cupón / efectivo
+2082,Ferretería San José S.R.L.,Empresa,CABA,Tarjeta de crédito
+2083,Textil Los Álamos S.R.L.,Empresa,CABA,Débito automático
+2084,"Díaz, Sergio Sofía",Persona,CABA,Débito automático
+2085,"Moreno, Cecilia Sergio",Persona,GBA Oeste,Débito automático
+2086,"Romero, Facundo Sofía",Persona,CABA,Débito automático
+2087,"Morales, Ana Cecilia",Persona,CABA,Débito automático
+2088,"Martínez, Pablo Sergio",Persona,GBA Norte,Cupón / efectivo
+2089,Librería Belgrano S.R.L.,Empresa,Interior,Cupón / efectivo
+2090,"Godoy, Nicolás Juan",Persona,CABA,Cupón / efectivo
+2091,"Herrera, Analía Alejandro",Persona,Interior,Cupón / efectivo
+2092,"Ferreyra, Matías",Persona,CABA,Tarjeta de crédito
+2093,"Vega, Ezequiel",Persona,GBA Norte,Débito automático
+2094,"Domínguez, Silvina Fernando",Persona,GBA Sur,Débito automático
+2095,"Torres, Ricardo",Persona,CABA,Débito automático
+2096,Talleres Norte S.A.,Empresa,GBA Oeste,Tarjeta de crédito
+2097,"Ortiz, Camila Ezequiel",Persona,GBA Norte,Tarjeta de crédito
+2098,"Luna, Natalia Cecilia",Persona,CABA,Tarjeta de crédito
+2099,"Ríos, Roberto",Persona,GBA Sur,Cupón / efectivo
+2100,"Suárez, Gonzalo Alejandro",Persona,GBA Norte,Tarjeta de crédito

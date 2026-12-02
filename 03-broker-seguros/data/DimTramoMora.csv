@@ -1,0 +1,5 @@
+TramoKey,Tramo,MinDias,MaxDias
+1,1-30 días,1,30
+2,31-60 días,31,60
+3,61-90 días,61,90
+4,+90 días,91,99999

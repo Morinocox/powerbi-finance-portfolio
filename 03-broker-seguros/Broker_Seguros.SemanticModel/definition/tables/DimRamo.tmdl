@@ -1,0 +1,33 @@
+table DimRamo
+	lineageTag: 710f27d9-1e9f-4aad-b4da-1437dbec405c
+
+	column RamoKey
+		dataType: int64
+		isHidden
+		lineageTag: 58b04f19-e239-4e86-a66e-964874d4e596
+		summarizeBy: none
+		sourceColumn: RamoKey
+
+	column Ramo
+		dataType: string
+		lineageTag: bbfb7811-45a2-4615-b6f3-5b6674e3c012
+		sourceColumn: Ramo
+		sortByColumn: RamoOrden
+
+	column RamoOrden
+		dataType: int64
+		isHidden
+		lineageTag: 4bf4479e-c105-42ef-aeb4-a6baf91cb9a4
+		summarizeBy: none
+		sourceColumn: RamoOrden
+
+	partition DimRamo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimRamo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"RamoKey", Int64.Type}, {"Ramo", type text}, {"RamoOrden", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

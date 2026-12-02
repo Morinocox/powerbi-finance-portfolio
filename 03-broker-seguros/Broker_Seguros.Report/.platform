@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Broker_Seguros"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c6b3c068-7ac1-4a06-b4d8-0e1e84930dc2"
+  }
+}

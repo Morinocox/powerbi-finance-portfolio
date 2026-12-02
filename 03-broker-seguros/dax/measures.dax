@@ -1,0 +1,646 @@
+// Broker de seguros — todas las medidas DAX (tabla _Medidas)
+
+Fecha de Corte =
+DATE ( 2026, 11, 30 )
+
+Fecha Análisis =
+VAR _c = [Fecha de Corte]
+RETURN
+    IF ( MIN ( DimFecha[Fecha] ) > _c, BLANK (), MIN ( MAX ( DimFecha[Fecha] ), _c ) )
+
+Pólizas Vigentes =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Prima en Cartera =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaAnual] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Comisión Anual Estimada =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUMX ( FactPolizas, FactPolizas[PrimaAnual] * FactPolizas[ComisionPct] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Comisión % s/Prima =
+DIVIDE ( [Comisión Anual Estimada], [Prima en Cartera] )
+
+Clientes Activos =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            DISTINCTCOUNT ( FactPolizas[ClienteKey] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Prima en Cartera AA =
+VAR _f = EDATE ( [Fecha Análisis], -12 )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaAnual] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Pólizas Vigentes AA =
+VAR _f = EDATE ( [Fecha Análisis], -12 )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+        )
+    )
+
+Var Cartera % =
+DIVIDE ( [Prima en Cartera] - [Prima en Cartera AA], [Prima en Cartera AA] )
+
+Var Pólizas % =
+DIVIDE ( [Pólizas Vigentes] - [Pólizas Vigentes AA], [Pólizas Vigentes AA] )
+
+Prima Emitida =
+SUM ( FactPolizas[PrimaPoliza] )
+
+Prima Emitida AA =
+CALCULATE ( [Prima Emitida], DATEADD ( DimFecha[Fecha], -1, YEAR ) )
+
+Pólizas Nuevas =
+CALCULATE ( COUNTROWS ( FactPolizas ), FactPolizas[EsRenovacion] = 0 )
+
+Prima Póliza =
+CALCULATE ( SUM ( FactPolizas[PrimaPoliza] ), REMOVEFILTERS ( DimFecha ) )
+
+Participación Cartera % =
+DIVIDE ( [Prima en Cartera], CALCULATE ( [Prima en Cartera], ALLSELECTED ( DimProductor ) ) )
+
+Objetivo Renovación =
+0.85
+
+Tasa de Renovación =
+CALCULATE (
+    DIVIDE ( SUM ( FactPolizas[Renovada] ), COUNT ( FactPolizas[Renovada] ) ),
+    USERELATIONSHIP ( FactPolizas[FechaFin], DimFecha[Fecha] )
+)
+
+Tasa de Renovación 12M =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            DIVIDE ( SUM ( FactPolizas[Renovada] ), COUNT ( FactPolizas[Renovada] ) ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaFin] > EDATE ( _f, -12 ),
+            FactPolizas[FechaFin] <= _f
+        )
+    )
+
+Renovación vs Objetivo =
+IF ( NOT ISBLANK ( [Tasa de Renovación 12M] ), ( [Tasa de Renovación 12M] - [Objetivo Renovación] ) * 100 )
+
+Pólizas Perdidas =
+CALCULATE (
+    COUNTROWS ( FactPolizas ),
+    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+)
+
+Prima Perdida =
+CALCULATE (
+    SUM ( FactPolizas[PrimaAnual] ),
+    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+)
+
+Prima Perdida 12M =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaAnual] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaSalida] > EDATE ( _f, -12 ),
+            FactPolizas[FechaSalida] <= _f
+        )
+    )
+
+Pólizas Perdidas 12M =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaSalida] > EDATE ( _f, -12 ),
+            FactPolizas[FechaSalida] <= _f
+        )
+    )
+
+Vencen 30 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 30
+        )
+    )
+
+Comisión en Juego 30 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 30
+        )
+    )
+
+Prima a Vencer 30 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaPoliza] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 30
+        )
+    )
+
+Vencen 90 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 90
+        )
+    )
+
+Comisión en Juego 90 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 90
+        )
+    )
+
+Prima a Vencer 90 Días =
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaPoliza] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] <= _f + 90
+        )
+    )
+
+Pólizas a Vencer =
+VAR _desde = MIN ( DimVentana[Desde] )
+VAR _hasta = MAX ( DimVentana[Hasta] )
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactPolizas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] >= _f + _desde,
+            FactPolizas[FechaFin] <= _f + _hasta
+        )
+    )
+
+Prima a Vencer =
+VAR _desde = MIN ( DimVentana[Desde] )
+VAR _hasta = MAX ( DimVentana[Hasta] )
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactPolizas[PrimaPoliza] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] >= _f + _desde,
+            FactPolizas[FechaFin] <= _f + _hasta
+        )
+    )
+
+Comisión en Juego =
+VAR _desde = MIN ( DimVentana[Desde] )
+VAR _hasta = MAX ( DimVentana[Hasta] )
+VAR _f = [Fecha de Corte]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactPolizas[FechaInicio] <= _f,
+            FactPolizas[FechaFin] > _f,
+            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+            FactPolizas[FechaFin] >= _f + _desde,
+            FactPolizas[FechaFin] <= _f + _hasta
+        )
+    )
+
+Días para Vencer =
+VAR _f = [Fecha de Corte]
+VAR _one = CALCULATE ( HASONEVALUE ( FactPolizas[PolizaID] ), REMOVEFILTERS ( DimFecha ) )
+VAR _n = CALCULATE ( COUNTROWS ( FactPolizas ), REMOVEFILTERS ( DimFecha ), FactPolizas[FechaInicio] <= _f, FactPolizas[FechaFin] > _f, ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f, FactPolizas[FechaFin] <= _f + 60 )
+VAR _fin = CALCULATE ( MAX ( FactPolizas[FechaFin] ), REMOVEFILTERS ( DimFecha ) )
+RETURN
+    IF ( _one && _n > 0, DATEDIFF ( _f, _fin, DAY ) )
+
+Prima Vence 60D =
+IF ( NOT ISBLANK ( [Días para Vencer] ), [Prima Póliza] )
+
+Comisión Vence 60D =
+IF ( NOT ISBLANK ( [Días para Vencer] ),
+    CALCULATE ( SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ), REMOVEFILTERS ( DimFecha ) ) )
+
+Cuotas Impagas $ =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactCuotas[Monto] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Cuotas Impagas =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FactCuotas ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Clientes Morosos =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            DISTINCTCOUNT ( FactCuotas[ClienteKey] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Mora por Tramo =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+VAR _min = MIN ( DimTramoMora[MinDias] )
+VAR _max = MAX ( DimTramoMora[MaxDias] )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUMX (
+                FILTER (
+                    FactCuotas,
+                    VAR _d = DATEDIFF ( FactCuotas[Vencimiento], _f, DAY )
+                    RETURN _d >= _min && _d <= _max
+                ),
+                FactCuotas[Monto]
+            ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Pólizas en Riesgo =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            COUNTROWS ( FILTER ( VALUES ( FactCuotas[PolizaID] ), CALCULATE ( COUNTROWS ( FactCuotas ) ) >= 2 ) ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Días Máx Atraso =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            MAXX ( FactCuotas, DATEDIFF ( FactCuotas[Vencimiento], _f, DAY ) ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] )
+        )
+    )
+
+Vencido 90 Días =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactCuotas[Monto] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            FactCuotas[Vencimiento] >= _f - 90
+        )
+    )
+
+Impago 90 Días =
+VAR _f = [Fecha Análisis]
+VAR _vig =
+    CALCULATETABLE (
+        VALUES ( FactPolizas[PolizaID] ),
+        REMOVEFILTERS ( DimFecha ),
+        FactPolizas[FechaInicio] <= _f,
+        FactPolizas[FechaFin] > _f,
+        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactCuotas[Monto] ),
+            REMOVEFILTERS ( DimFecha ),
+            FactCuotas[Vencimiento] < _f,
+            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+            TREATAS ( _vig, FactCuotas[PolizaID] ),
+            FactCuotas[Vencimiento] >= _f - 90
+        )
+    )
+
+Morosidad % =
+DIVIDE ( [Impago 90 Días], [Vencido 90 Días] )
+
+Anuladas por Falta de Pago =
+CALCULATE (
+    COUNTROWS ( FactPolizas ),
+    FactPolizas[MotivoBaja] = "Falta de pago",
+    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+)
+
+Cobrado =
+CALCULATE ( SUM ( FactCuotas[Monto] ), USERELATIONSHIP ( FactCuotas[FechaPago], DimFecha[Fecha] ) )
+
+Comisión Devengada =
+CALCULATE ( SUM ( FactCuotas[Comision] ), USERELATIONSHIP ( FactCuotas[FechaPago], DimFecha[Fecha] ) )
+
+Comisión Liquidada =
+CALCULATE ( SUM ( FactCuotas[Comision] ), USERELATIONSHIP ( FactCuotas[FechaLiquidacion], DimFecha[Fecha] ) )
+
+Comisión Pendiente =
+VAR _f = [Fecha Análisis]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            SUM ( FactCuotas[Comision] ),
+            REMOVEFILTERS ( DimFecha ),
+            NOT ISBLANK ( FactCuotas[FechaPago] ),
+            FactCuotas[FechaPago] <= _f,
+            ISBLANK ( FactCuotas[FechaLiquidacion] ) || FactCuotas[FechaLiquidacion] > _f
+        )
+    )
+
+Días Promedio Liquidación =
+CALCULATE (
+    AVERAGEX (
+        FILTER ( FactCuotas, NOT ISBLANK ( FactCuotas[FechaLiquidacion] ) ),
+        DATEDIFF ( FactCuotas[FechaPago], FactCuotas[FechaLiquidacion], DAY )
+    ),
+    USERELATIONSHIP ( FactCuotas[FechaLiquidacion], DimFecha[Fecha] )
+)
+
+Siniestros =
+COUNTROWS ( FactSiniestros )
+
+Monto Siniestros =
+CALCULATE ( SUM ( FactSiniestros[Monto] ), FactSiniestros[Estado] <> "Rechazado" )
+
+Siniestralidad =
+DIVIDE ( [Monto Siniestros], [Cobrado] )
+
+Siniestros en Trámite =
+CALCULATE ( COUNTROWS ( FactSiniestros ), FactSiniestros[Estado] = "En trámite" )
+
+Tasa de Rechazo =
+DIVIDE ( CALCULATE ( COUNTROWS ( FactSiniestros ), FactSiniestros[Estado] = "Rechazado" ), [Siniestros] )
+
+Título Período =
+IF ( NOT ISBLANK ( [Fecha Análisis] ), "Cartera al " & FORMAT ( [Fecha Análisis], "dd/mm/yyyy" ) & " · montos en pesos (ARS)" )
+
+Título Renovaciones =
+"Vencimientos desde el " & FORMAT ( [Fecha de Corte], "dd/mm/yyyy" ) & " · montos en pesos (ARS)"
+
+Título Ficha =
+"Ficha del cliente · al " & FORMAT ( [Fecha Análisis], "dd/mm/yyyy" )
+
+Color Var =
+IF ( [Var Cartera %] < 0, "#E5484D", "#1F9D74" )
+
+Color Var Pólizas =
+IF ( [Var Pólizas %] < 0, "#E5484D", "#1F9D74" )
+
+Color Renovación =
+IF ( [Tasa de Renovación 12M] < [Objetivo Renovación], "#E5484D", "#1F9D74" )
+
+Color Renovación Tabla =
+VAR _r = [Tasa de Renovación 12M]
+RETURN
+    IF ( _r < 0.8, "#E5484D", IF ( _r < [Objetivo Renovación], "#E9A23B", "#1F9D74" ) )
+
+Color Morosidad =
+IF ( [Morosidad %] > 0.05, "#E5484D", IF ( [Morosidad %] > 0.03, "#E9A23B", "#1F9D74" ) )
+
+Color Riesgo =
+IF ( [Pólizas en Riesgo] > 0, "#E5484D", "#1F9D74" )
+
+Color Siniestralidad =
+VAR _s = [Siniestralidad]
+RETURN
+    IF ( _s > 0.7, "#E5484D", IF ( _s > 0.6, "#E9A23B", "#14284B" ) )
+
+Color Días Vencer =
+VAR _d = [Días para Vencer]
+RETURN
+    IF ( _d <= 15, "#E5484D", IF ( _d <= 30, "#E9A23B", "#14284B" ) )
+
+Color Atraso =
+VAR _d = [Días Máx Atraso]
+RETURN
+    IF ( _d > 60, "#E5484D", IF ( _d > 30, "#F08A3C", "#E9A23B" ) )
+
+Color Tramo =
+SWITCH (
+    SELECTEDVALUE ( DimTramoMora[TramoKey] ),
+    1, "#E9A23B",
+    2, "#F08A3C",
+    3, "#F2685A",
+    4, "#E5484D",
+    "#5B6B82"
+)
+
+Color Ventana =
+SWITCH (
+    SELECTEDVALUE ( DimVentana[VentanaKey] ),
+    1, "#F2685A",
+    2, "#24467F",
+    3, "#7FA7D9",
+    "#5B6B82"
+)
+
+Color Liquidación =
+IF ( [Días Promedio Liquidación] > 60, "#E5484D", "#14284B" )

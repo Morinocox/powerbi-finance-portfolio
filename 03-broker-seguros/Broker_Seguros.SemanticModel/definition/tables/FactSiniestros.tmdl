@@ -1,0 +1,86 @@
+table FactSiniestros
+	lineageTag: ccf24175-7ba5-4f55-b86f-3548cb5c133f
+
+	column SiniestroID
+		dataType: string
+		lineageTag: c82b930f-1bb8-4d6f-b261-4fad3c7ef2f1
+		sourceColumn: SiniestroID
+
+	column PolizaID
+		dataType: string
+		lineageTag: 9af6c829-83ba-464f-9e89-7149ab80ea78
+		sourceColumn: PolizaID
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		lineageTag: 36621ca8-4b38-44e7-a44a-c3bb0fe818e8
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+	column RamoKey
+		dataType: int64
+		isHidden
+		lineageTag: 351ca083-1bd5-4c15-8bc8-a2606c677f42
+		summarizeBy: none
+		sourceColumn: RamoKey
+
+	column AseguradoraKey
+		dataType: int64
+		isHidden
+		lineageTag: 97b384b1-d202-4cfa-83ce-fb44bb50b8ee
+		summarizeBy: none
+		sourceColumn: AseguradoraKey
+
+	column ProductorKey
+		dataType: int64
+		isHidden
+		lineageTag: fb66ece1-f6ee-4b8e-ada9-b41d9ab0b52a
+		summarizeBy: none
+		sourceColumn: ProductorKey
+
+	column FechaSiniestro
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: f85623d9-5e51-42a5-ad9a-438174c363e8
+		summarizeBy: none
+		sourceColumn: FechaSiniestro
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 08d7be53-d626-42ff-bbb7-f987066ca9ad
+		sourceColumn: Estado
+
+	column FechaPago
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 25abc836-4bb8-40cd-b5ec-bd53a84ded40
+		summarizeBy: none
+		sourceColumn: FechaPago
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 440d906a-a395-4d5a-a3fd-8bc79d4381ef
+		summarizeBy: sum
+		sourceColumn: Monto
+
+	partition FactSiniestros = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactSiniestros.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"SiniestroID", type text}, {"PolizaID", type text}, {"ClienteKey", Int64.Type}, {"RamoKey", Int64.Type}, {"AseguradoraKey", Int64.Type}, {"ProductorKey", Int64.Type}, {"FechaSiniestro", type date}, {"Estado", type text}, {"FechaPago", type date}, {"Monto", type number}}, "en-US")
+				in
+				    #"Set data types"
+

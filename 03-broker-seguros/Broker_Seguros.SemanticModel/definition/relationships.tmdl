@@ -1,0 +1,80 @@
+relationship FactPolizas_ClienteKey_DimCliente
+	fromColumn: FactPolizas.ClienteKey
+	toColumn: DimCliente.ClienteKey
+
+relationship FactPolizas_RamoKey_DimRamo
+	fromColumn: FactPolizas.RamoKey
+	toColumn: DimRamo.RamoKey
+
+relationship FactPolizas_AseguradoraKey_DimAseguradora
+	fromColumn: FactPolizas.AseguradoraKey
+	toColumn: DimAseguradora.AseguradoraKey
+
+relationship FactPolizas_ProductorKey_DimProductor
+	fromColumn: FactPolizas.ProductorKey
+	toColumn: DimProductor.ProductorKey
+
+relationship FactCuotas_ClienteKey_DimCliente
+	fromColumn: FactCuotas.ClienteKey
+	toColumn: DimCliente.ClienteKey
+
+relationship FactCuotas_RamoKey_DimRamo
+	fromColumn: FactCuotas.RamoKey
+	toColumn: DimRamo.RamoKey
+
+relationship FactCuotas_AseguradoraKey_DimAseguradora
+	fromColumn: FactCuotas.AseguradoraKey
+	toColumn: DimAseguradora.AseguradoraKey
+
+relationship FactCuotas_ProductorKey_DimProductor
+	fromColumn: FactCuotas.ProductorKey
+	toColumn: DimProductor.ProductorKey
+
+relationship FactSiniestros_ClienteKey_DimCliente
+	fromColumn: FactSiniestros.ClienteKey
+	toColumn: DimCliente.ClienteKey
+
+relationship FactSiniestros_RamoKey_DimRamo
+	fromColumn: FactSiniestros.RamoKey
+	toColumn: DimRamo.RamoKey
+
+relationship FactSiniestros_AseguradoraKey_DimAseguradora
+	fromColumn: FactSiniestros.AseguradoraKey
+	toColumn: DimAseguradora.AseguradoraKey
+
+relationship FactSiniestros_ProductorKey_DimProductor
+	fromColumn: FactSiniestros.ProductorKey
+	toColumn: DimProductor.ProductorKey
+
+relationship FactPolizas_FechaInicio_DimFecha
+	fromColumn: FactPolizas.FechaInicio
+	toColumn: DimFecha.Fecha
+
+relationship FactPolizas_FechaFin_DimFecha
+	isActive: false
+	fromColumn: FactPolizas.FechaFin
+	toColumn: DimFecha.Fecha
+
+relationship FactPolizas_FechaSalida_DimFecha
+	isActive: false
+	fromColumn: FactPolizas.FechaSalida
+	toColumn: DimFecha.Fecha
+
+relationship FactCuotas_Vencimiento_DimFecha
+	fromColumn: FactCuotas.Vencimiento
+	toColumn: DimFecha.Fecha
+
+relationship FactCuotas_FechaPago_DimFecha
+	isActive: false
+	fromColumn: FactCuotas.FechaPago
+	toColumn: DimFecha.Fecha
+
+relationship FactCuotas_FechaLiquidacion_DimFecha
+	isActive: false
+	fromColumn: FactCuotas.FechaLiquidacion
+	toColumn: DimFecha.Fecha
+
+relationship FactSiniestros_FechaSiniestro_DimFecha
+	fromColumn: FactSiniestros.FechaSiniestro
+	toColumn: DimFecha.Fecha
+

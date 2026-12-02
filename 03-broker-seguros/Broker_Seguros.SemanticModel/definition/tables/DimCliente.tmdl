@@ -1,0 +1,40 @@
+table DimCliente
+	lineageTag: 0b103314-9e48-4c80-9dbc-4aa7c54dacce
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		lineageTag: dae66c23-d730-4adf-9f47-235c75b7fee2
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+	column Cliente
+		dataType: string
+		lineageTag: d2eafce1-b5f5-4470-9057-db978025497a
+		sourceColumn: Cliente
+
+	column TipoCliente
+		dataType: string
+		lineageTag: d56156b8-2652-4719-aa17-09f741cbe167
+		sourceColumn: TipoCliente
+
+	column Zona
+		dataType: string
+		lineageTag: a7384136-8f8f-48cf-adeb-1b65238192cd
+		sourceColumn: Zona
+
+	column FormaPago
+		dataType: string
+		lineageTag: 580516b7-72ec-4f87-80d7-bfc6fd526ebb
+		sourceColumn: FormaPago
+
+	partition DimCliente = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimCliente.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"ClienteKey", Int64.Type}, {"Cliente", type text}, {"TipoCliente", type text}, {"Zona", type text}, {"FormaPago", type text}}, "en-US")
+				in
+				    #"Set data types"
+

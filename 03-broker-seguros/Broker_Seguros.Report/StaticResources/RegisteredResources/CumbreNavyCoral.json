@@ -1,0 +1,150 @@
+{
+  "name": "Cumbre Navy Coral",
+  "dataColors": [
+    "#14284B",
+    "#F2685A",
+    "#7FA7D9",
+    "#2BA39A",
+    "#E9B44C",
+    "#24467F",
+    "#9AA8BC",
+    "#C65D7B"
+  ],
+  "foreground": "#14284B",
+  "foregroundNeutralSecondary": "#5B6B82",
+  "foregroundNeutralTertiary": "#8A97AB",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F6F8FB",
+  "backgroundNeutral": "#E2E7EF",
+  "tableAccent": "#F2685A",
+  "good": "#1F9D74",
+  "neutral": "#E9A23B",
+  "bad": "#E5484D",
+  "maximum": "#14284B",
+  "center": "#7FA7D9",
+  "minimum": "#FFFFFF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14284B"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14284B"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14284B"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B6B82"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#14284B"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E2E7EF"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E2E7EF"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5B6B82"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#14284B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F5F9"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F5F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

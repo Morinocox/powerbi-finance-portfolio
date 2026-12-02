@@ -1,0 +1,40 @@
+table DimVentana
+	lineageTag: 604181c8-9410-4058-9b1f-ce6794ff030e
+
+	column VentanaKey
+		dataType: int64
+		isHidden
+		lineageTag: 106e5f66-fd1e-4e55-8786-db58631e2c6d
+		summarizeBy: none
+		sourceColumn: VentanaKey
+
+	column Ventana
+		dataType: string
+		lineageTag: 5e79b725-22bc-43d3-a8d7-df6ecddb4e48
+		sourceColumn: Ventana
+		sortByColumn: VentanaKey
+
+	column Desde
+		dataType: int64
+		isHidden
+		lineageTag: e1293440-12a9-4dbc-a3d8-c84afca920ba
+		summarizeBy: none
+		sourceColumn: Desde
+
+	column Hasta
+		dataType: int64
+		isHidden
+		lineageTag: a0f09f50-9afe-4b3a-ae16-30a54fdd9d46
+		summarizeBy: none
+		sourceColumn: Hasta
+
+	partition DimVentana = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimVentana.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"VentanaKey", Int64.Type}, {"Ventana", type text}, {"Desde", Int64.Type}, {"Hasta", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

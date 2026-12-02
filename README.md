@@ -34,7 +34,18 @@ forecast against a minimum-cash policy. Billing ties to project 01's revenue, so
 DSO vs target · running cash balance with funding gap · credit-limit risk · drillthrough
 → [See the project](02-ar-cashflow/)
 
-### 03 · Sales Performance & Forecast · *coming soon*
+### 03 · Insurance Broker Management Dashboard (in Spanish)
+[![Cumbre Broker de Seguros](03-broker-seguros/images/01-cartera.png)](03-broker-seguros/)
+
+Built in Spanish for a small insurance broker that runs everything on a manual Excel file: portfolio, upcoming
+renewals, unpaid installments, commissions owed by insurers and claims ratio by insurer (2,100 clients,
+9,383 policies, ARS with monthly inflation). Light navy + coral theme.
+
+**Key techniques:** renewal pipeline with disconnected windows (30/60/90 days) · point-in-time balances ·
+role-playing dates with `USERELATIONSHIP` · arrears aging · claims ratio · client drillthrough
+→ [See the project](03-broker-seguros/)
+
+### 04 · Sales Performance & Forecast · *coming soon*
 
 ---
 
@@ -48,6 +59,7 @@ Power BI Desktop (PBIP / TMDL / PBIR) · DAX · Power Query (M) · Python (panda
 powerbi-finance-portfolio/
 ├── 01-pnl-variance/     P&L performance & variance analysis
 ├── 02-ar-cashflow/      accounts receivable & 13-week cash forecast
+├── 03-broker-seguros/   insurance broker management dashboard (Spanish)
 ├── theme/               shared Power BI theme (Andes Dark Fintech)
 └── README.md
 ```

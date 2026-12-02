@@ -1,0 +1,6 @@
+/// Carpeta con los archivos CSV
+expression DataFolder = "C:\Users\Lenovo\Documents\03. Miguel\04. Claude Dashboard Portfolio\powerbi-finance-portfolio\03-broker-seguros\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8976eb33-722c-4214-8797-fa3f7684b6df
+
+	annotation PBI_ResultType = Text
+

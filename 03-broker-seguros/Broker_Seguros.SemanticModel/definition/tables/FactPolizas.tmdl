@@ -1,0 +1,138 @@
+table FactPolizas
+	lineageTag: 8737a0fa-7945-4da3-8b4c-0a59f8891a01
+
+	column PolizaID
+		dataType: string
+		lineageTag: f1cdf015-d8fd-4595-b814-63b786e0e029
+		sourceColumn: PolizaID
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		lineageTag: 05858579-45c3-4d21-af5e-8b4fb13f5a33
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+	column RamoKey
+		dataType: int64
+		isHidden
+		lineageTag: 367d642a-ea24-4bb4-b153-39b279c232b5
+		summarizeBy: none
+		sourceColumn: RamoKey
+
+	column AseguradoraKey
+		dataType: int64
+		isHidden
+		lineageTag: a30c83d9-4f24-4305-ba99-76e26d788839
+		summarizeBy: none
+		sourceColumn: AseguradoraKey
+
+	column ProductorKey
+		dataType: int64
+		isHidden
+		lineageTag: ff98dd05-ea39-4a98-a7fd-614127d1fe79
+		summarizeBy: none
+		sourceColumn: ProductorKey
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: d0679539-22b6-473f-b2c4-9adfab7a0c45
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaFin
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 37ad7c58-0e96-4048-b163-e2af66bf3eeb
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaBaja
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 78e36b51-5631-407f-8563-e2e379418f73
+		summarizeBy: none
+		sourceColumn: FechaBaja
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaPoliza
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 99e042fe-7b36-47b5-a947-11d8de3d3cc4
+		summarizeBy: sum
+		sourceColumn: PrimaPoliza
+
+	column PrimaAnual
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 8bf418f8-0859-479c-a477-f3a4acffded2
+		summarizeBy: sum
+		sourceColumn: PrimaAnual
+
+	column ComisionPct
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 3d27f480-f254-4d6d-8ebe-d3ef8d3b5bff
+		summarizeBy: sum
+		sourceColumn: ComisionPct
+
+	column Renovada
+		dataType: int64
+		isHidden
+		lineageTag: 3678a9b6-63e0-451e-bab2-1a5b19a6be2c
+		summarizeBy: none
+		sourceColumn: Renovada
+
+	column MotivoBaja
+		dataType: string
+		lineageTag: c0d525e1-ccb7-49bb-90f4-063a5686c25c
+		sourceColumn: MotivoBaja
+
+	column Estado
+		dataType: string
+		lineageTag: f83da55e-baa0-42d7-af24-14c74c92f118
+		sourceColumn: Estado
+
+	column EsRenovacion
+		dataType: int64
+		isHidden
+		lineageTag: afdf34c9-338f-4217-bdfa-bc1049537001
+		summarizeBy: none
+		sourceColumn: EsRenovacion
+
+	column FechaSalida
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 5eb975c1-582c-4231-b0fb-94a20683507a
+		summarizeBy: none
+		sourceColumn: FechaSalida
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPolizas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactPolizas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"PolizaID", type text}, {"ClienteKey", Int64.Type}, {"RamoKey", Int64.Type}, {"AseguradoraKey", Int64.Type}, {"ProductorKey", Int64.Type}, {"FechaInicio", type date}, {"FechaFin", type date}, {"FechaBaja", type date}, {"PrimaPoliza", type number}, {"PrimaAnual", type number}, {"ComisionPct", type number}, {"Renovada", Int64.Type}, {"MotivoBaja", type text}, {"Estado", type text}, {"EsRenovacion", Int64.Type}, {"FechaSalida", type date}}, "en-US")
+				in
+				    #"Set data types"
+

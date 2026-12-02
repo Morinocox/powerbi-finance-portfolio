@@ -1,0 +1,25 @@
+table DimProductor
+	lineageTag: c4238331-f606-4a04-b8c1-cf6aff95e44e
+
+	column ProductorKey
+		dataType: int64
+		isHidden
+		lineageTag: cdec159a-4b66-48a3-bd64-bd968302dd03
+		summarizeBy: none
+		sourceColumn: ProductorKey
+
+	column Productor
+		dataType: string
+		lineageTag: ab8b7b70-0d43-46dd-af26-1e5acb9a2e59
+		sourceColumn: Productor
+
+	partition DimProductor = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimProductor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"ProductorKey", Int64.Type}, {"Productor", type text}}, "en-US")
+				in
+				    #"Set data types"
+

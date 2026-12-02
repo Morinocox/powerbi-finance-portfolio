@@ -1,0 +1,120 @@
+table FactCuotas
+	lineageTag: 9614225b-3bfb-4143-bb1d-b34d6decfd95
+
+	column CuotaID
+		dataType: int64
+		isHidden
+		lineageTag: 31bf9b46-4d40-4b24-b659-8520f6682c0a
+		summarizeBy: none
+		sourceColumn: CuotaID
+
+	column PolizaID
+		dataType: string
+		lineageTag: 88a5e580-1e6a-4e83-bce2-e2001c6dec40
+		sourceColumn: PolizaID
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		lineageTag: ebad083c-99c3-4429-9748-c1f57b2de81a
+		summarizeBy: none
+		sourceColumn: ClienteKey
+
+	column RamoKey
+		dataType: int64
+		isHidden
+		lineageTag: 649506e8-4930-4297-90ba-734c914dcad5
+		summarizeBy: none
+		sourceColumn: RamoKey
+
+	column AseguradoraKey
+		dataType: int64
+		isHidden
+		lineageTag: b733c018-f66c-44b6-b1da-608e39d2f978
+		summarizeBy: none
+		sourceColumn: AseguradoraKey
+
+	column ProductorKey
+		dataType: int64
+		isHidden
+		lineageTag: 2821a5b4-224c-4f42-b0bf-c7097bf49305
+		summarizeBy: none
+		sourceColumn: ProductorKey
+
+	column NroCuota
+		dataType: int64
+		lineageTag: 9e6ea7a6-d1e4-42c2-9d60-846cbb8821cd
+		summarizeBy: none
+		sourceColumn: NroCuota
+
+	column Vencimiento
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 5b7dd71b-0c2b-4037-aee7-dfc297f26750
+		summarizeBy: none
+		sourceColumn: Vencimiento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaPago
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 33da542a-ce9b-4554-9dcc-8a8f9d79a571
+		summarizeBy: none
+		sourceColumn: FechaPago
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: f07e32a6-b161-4925-8401-8f7ec8867bc9
+		summarizeBy: sum
+		sourceColumn: Monto
+
+	column Comision
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: d61a90cb-8b06-47ee-99b9-eebfac4fcd21
+		summarizeBy: sum
+		sourceColumn: Comision
+
+	column FechaLiquidacion
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: bb911508-a7e1-4d4f-9294-420550f54bbf
+		summarizeBy: none
+		sourceColumn: FechaLiquidacion
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaBajaPoliza
+		dataType: dateTime
+		isHidden
+		formatString: dd-mm-yyyy
+		lineageTag: a99b6a01-5588-4075-ac17-85580a556264
+		summarizeBy: none
+		sourceColumn: FechaBajaPoliza
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCuotas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactCuotas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"CuotaID", Int64.Type}, {"PolizaID", type text}, {"ClienteKey", Int64.Type}, {"RamoKey", Int64.Type}, {"AseguradoraKey", Int64.Type}, {"ProductorKey", Int64.Type}, {"NroCuota", Int64.Type}, {"Vencimiento", type date}, {"FechaPago", type date}, {"Monto", type number}, {"Comision", type number}, {"FechaLiquidacion", type date}, {"FechaBajaPoliza", type date}}, "en-US")
+				in
+				    #"Set data types"
+

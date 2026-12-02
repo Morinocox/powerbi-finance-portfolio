@@ -1,0 +1,56 @@
+table DimFecha
+	lineageTag: 7fc03e5d-74e4-48cb-b469-e001cb57379d
+	dataCategory: Time
+
+	column Fecha
+		isUnique
+		formatString: dd/mm/yyyy
+		lineageTag: 92117338-5b90-4444-8af6-1a1c49df2a54
+		isNameInferred
+		sourceColumn: [Fecha]
+
+	column Año
+		formatString: 0
+		lineageTag: 12f0173e-5d82-4332-ad5c-d9f457f2796a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+	column MesNum
+		isHidden
+		lineageTag: 1f17a64b-188b-439d-95aa-7b02d881715f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+	column Mes
+		lineageTag: e15a41c0-e46e-4ec5-8536-083d219b253c
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNum
+
+	column Período
+		lineageTag: 05d0b45f-ddfa-4f58-a9aa-e9454d3f840a
+		isNameInferred
+		sourceColumn: [Período]
+		sortByColumn: PeríodoNum
+
+	column PeríodoNum
+		isHidden
+		lineageTag: cb22a608-08b8-49bf-bc6a-9295d67a8a97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PeríodoNum]
+
+	partition DimFecha = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				        SELECTCOLUMNS ( CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ), "Fecha", [Date] ),
+				        "Año", YEAR ( [Fecha] ),
+				        "MesNum", MONTH ( [Fecha] ),
+				        "Mes", SWITCH ( MONTH ( [Fecha] ), 1, "Ene", 2, "Feb", 3, "Mar", 4, "Abr", 5, "May", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Sep", 10, "Oct", 11, "Nov", "Dic" ),
+				        "Período", SWITCH ( MONTH ( [Fecha] ), 1, "Ene", 2, "Feb", 3, "Mar", 4, "Abr", 5, "May", 6, "Jun", 7, "Jul", 8, "Ago", 9, "Sep", 10, "Oct", 11, "Nov", "Dic" ) & " " & RIGHT ( YEAR ( [Fecha] ), 2 ),
+				        "PeríodoNum", YEAR ( [Fecha] ) * 100 + MONTH ( [Fecha] )
+				)
+

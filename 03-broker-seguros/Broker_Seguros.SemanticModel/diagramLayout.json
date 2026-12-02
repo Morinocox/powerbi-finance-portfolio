@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1152.63162395331,
+            "y": 417.85735153772316
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "9d91ed0e-2bbe-46cf-9dce-14890813e46d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 918.63162395331017,
+            "y": 420.760677987094
+          },
+          "nodeIndex": "DimAseguradora",
+          "nodeLineageTag": "f8a1f518-4bbc-431d-8e2a-2ed10f4ed7a8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 307.27775013014082
+          },
+          "nodeIndex": "DimCliente",
+          "nodeLineageTag": "0b103314-9e48-4c80-9dbc-4aa7c54dacce",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 596.464419537681,
+            "y": 861.71470307544632
+          },
+          "nodeIndex": "DimFecha",
+          "nodeLineageTag": "7fc03e5d-74e4-48cb-b469-e001cb57379d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 57.919558931141523,
+            "y": 738.7299785122002
+          },
+          "nodeIndex": "DimProductor",
+          "nodeLineageTag": "c4238331-f606-4a04-b8c1-cf6aff95e44e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 507.87660547902266,
+            "y": -50
+          },
+          "nodeIndex": "DimRamo",
+          "nodeLineageTag": "710f27d9-1e9f-4aad-b4da-1437dbec405c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1436.63162395331,
+            "y": 479.85735153772316
+          },
+          "nodeIndex": "DimTramoMora",
+          "nodeLineageTag": "6c0c85f8-00c9-4a90-8211-e0e9a2c0108e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1720.63162395331,
+            "y": 479.85735153772316
+          },
+          "nodeIndex": "DimVentana",
+          "nodeLineageTag": "604181c8-9410-4058-9b1f-ce6794ff030e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 344.890834437378,
+            "y": 508.49665311118326
+          },
+          "nodeIndex": "FactCuotas",
+          "nodeLineageTag": "9614225b-3bfb-4143-bb1d-b34d6decfd95",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 631.651129163675,
+            "y": 383.808216730965
+          },
+          "nodeIndex": "FactPolizas",
+          "nodeLineageTag": "8737a0fa-7945-4da3-8b4c-0a59f8891a01",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.76102579641883,
+            "y": 154.88608576271963
+          },
+          "nodeIndex": "FactSiniestros",
+          "nodeLineageTag": "ccf24175-7ba5-4f55-b86f-3548cb5c133f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

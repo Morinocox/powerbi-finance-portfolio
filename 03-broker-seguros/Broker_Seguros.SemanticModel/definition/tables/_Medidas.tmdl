@@ -1,0 +1,853 @@
+table _Medidas
+	lineageTag: 9d91ed0e-2bbe-46cf-9dce-14890813e46d
+
+	/// Fecha de corte de los datos.
+	measure 'Fecha de Corte' = DATE ( 2026, 11, 30 )
+		formatString: dd/mm/yyyy
+		displayFolder: Base
+		lineageTag: 211fd5f2-cf27-4f54-bcca-a5320a808209
+
+	/// Fin del período seleccionado, sin pasar la fecha de corte. Todos los saldos se calculan a esta fecha.
+	measure 'Fecha Análisis' =
+			VAR _c = [Fecha de Corte]
+			RETURN
+			    IF ( MIN ( DimFecha[Fecha] ) > _c, BLANK (), MIN ( MAX ( DimFecha[Fecha] ), _c ) )
+		formatString: dd/mm/yyyy
+		displayFolder: Base
+		lineageTag: ba631691-d87c-4e9b-a7ac-b63853766800
+
+	/// Pólizas en vigor a la fecha de análisis.
+	measure 'Pólizas Vigentes' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: 4c79691b-8c3e-4652-afcf-758c61218149
+
+	/// Prima anualizada de las pólizas vigentes.
+	measure 'Prima en Cartera' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaAnual] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: 6221abf2-7136-46ea-92fc-8227d8e32d5a
+
+	measure 'Comisión Anual Estimada' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUMX ( FactPolizas, FactPolizas[PrimaAnual] * FactPolizas[ComisionPct] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: 3b1c10af-7c37-4831-9b83-c794328327fd
+
+	measure 'Comisión % s/Prima' = DIVIDE ( [Comisión Anual Estimada], [Prima en Cartera] )
+		formatString: 0.0%
+		displayFolder: Cartera
+		lineageTag: cba186dd-a7e7-448f-a233-823c23d4170d
+
+	measure 'Clientes Activos' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( FactPolizas[ClienteKey] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: ea1ac1a3-cabe-4fc2-ad69-e4b0486c4643
+
+	measure 'Prima en Cartera AA' =
+			VAR _f = EDATE ( [Fecha Análisis], -12 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaAnual] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: 0846c227-cc12-4980-b016-37b948faadbe
+
+	measure 'Pólizas Vigentes AA' =
+			VAR _f = EDATE ( [Fecha Análisis], -12 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: 3219c45e-aa97-440b-8675-c31b6c038aae
+
+	measure 'Var Cartera %' = DIVIDE ( [Prima en Cartera] - [Prima en Cartera AA], [Prima en Cartera AA] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Cartera
+		lineageTag: 8d57c69b-331a-4396-a7bc-02d2a2152678
+
+	measure 'Var Pólizas %' = DIVIDE ( [Pólizas Vigentes] - [Pólizas Vigentes AA], [Pólizas Vigentes AA] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Cartera
+		lineageTag: 78944e5a-fd91-44ac-ac84-b386c01b6c3f
+
+	/// Prima de las pólizas emitidas o renovadas en el período (por fecha de inicio).
+	measure 'Prima Emitida' = SUM ( FactPolizas[PrimaPoliza] )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: ee44df93-07bd-4463-b523-48a581bdd1ad
+
+	measure 'Prima Emitida AA' = CALCULATE ( [Prima Emitida], DATEADD ( DimFecha[Fecha], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: bdcdc4ba-0612-4ccc-8788-e299905e444c
+
+	measure 'Pólizas Nuevas' = CALCULATE ( COUNTROWS ( FactPolizas ), FactPolizas[EsRenovacion] = 0 )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: a7b8b0bb-eec9-4b92-b3e5-bb416eb39667
+
+	measure 'Prima Póliza' = CALCULATE ( SUM ( FactPolizas[PrimaPoliza] ), REMOVEFILTERS ( DimFecha ) )
+		formatString: #,0
+		displayFolder: Cartera
+		lineageTag: dc6adbb2-e46c-479f-8340-d17a0acbb029
+
+	measure 'Participación Cartera %' = DIVIDE ( [Prima en Cartera], CALCULATE ( [Prima en Cartera], ALLSELECTED ( DimProductor ) ) )
+		formatString: 0.0%
+		displayFolder: Cartera
+		lineageTag: 01ca7f7a-8fc5-4ec5-b1ff-e3c96fad40a2
+
+	measure 'Objetivo Renovación' = 0.85
+		formatString: 0%
+		displayFolder: Renovaciones
+		lineageTag: 6807e424-59d6-4c66-bea2-3561fc6d8f7c
+
+	/// Pólizas renovadas / pólizas que llegaron a su vencimiento en el período (fecha de fin).
+	measure 'Tasa de Renovación' =
+			CALCULATE (
+			    DIVIDE ( SUM ( FactPolizas[Renovada] ), COUNT ( FactPolizas[Renovada] ) ),
+			    USERELATIONSHIP ( FactPolizas[FechaFin], DimFecha[Fecha] )
+			)
+		formatString: 0.0%
+		displayFolder: Renovaciones
+		lineageTag: 42a66d8a-81e8-4b87-a913-4c780e312467
+
+	measure 'Tasa de Renovación 12M' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            DIVIDE ( SUM ( FactPolizas[Renovada] ), COUNT ( FactPolizas[Renovada] ) ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaFin] > EDATE ( _f, -12 ),
+			            FactPolizas[FechaFin] <= _f
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: Renovaciones
+		lineageTag: 864ef074-8ef5-4858-9e33-613a12c5bad7
+
+	measure 'Renovación vs Objetivo' = IF ( NOT ISBLANK ( [Tasa de Renovación 12M] ), ( [Tasa de Renovación 12M] - [Objetivo Renovación] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Renovaciones
+		lineageTag: ae9f7ccd-8daa-4ba1-bc74-5a0f161d13e8
+
+	/// Pólizas no renovadas o anuladas, por fecha de salida.
+	measure 'Pólizas Perdidas' =
+			CALCULATE (
+			    COUNTROWS ( FactPolizas ),
+			    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+			)
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: b088559e-f67a-4825-a9b6-d61985c9c8f5
+
+	measure 'Prima Perdida' =
+			CALCULATE (
+			    SUM ( FactPolizas[PrimaAnual] ),
+			    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+			)
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 3170277e-b563-4ee8-9b50-3716b8f44fe5
+
+	measure 'Prima Perdida 12M' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaAnual] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaSalida] > EDATE ( _f, -12 ),
+			            FactPolizas[FechaSalida] <= _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: e40f2873-3599-4bdf-b1de-8c4a2ddfba3b
+
+	measure 'Pólizas Perdidas 12M' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaSalida] > EDATE ( _f, -12 ),
+			            FactPolizas[FechaSalida] <= _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: b1da8451-01e3-4bda-aea2-be4b5d995c69
+
+	measure 'Vencen 30 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    0 + IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 30
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: c97706bb-b9aa-4318-bb1b-425dedb08571
+
+	measure 'Comisión en Juego 30 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 30
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 64cf8bbb-958d-49d7-aeac-abf626d0f497
+
+	measure 'Prima a Vencer 30 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaPoliza] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 30
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: fe3801b8-36ea-43f7-a7ad-8f662ed33c83
+
+	measure 'Vencen 90 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 90
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 58aa0f3b-1e82-48ab-80a0-f8788f8454e2
+
+	measure 'Comisión en Juego 90 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 90
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: d9aa499b-ef89-465b-bbb2-8a055db2c728
+
+	measure 'Prima a Vencer 90 Días' =
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaPoliza] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] <= _f + 90
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 9418798b-7701-4a3f-9852-a7b27caa9aa4
+
+	/// Pólizas vigentes que vencen en la ventana seleccionada (tabla desconectada DimVentana).
+	measure 'Pólizas a Vencer' =
+			VAR _desde = MIN ( DimVentana[Desde] )
+			VAR _hasta = MAX ( DimVentana[Hasta] )
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactPolizas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] >= _f + _desde,
+			            FactPolizas[FechaFin] <= _f + _hasta
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 3997a190-ec21-4f26-8173-c70ffc569716
+
+	measure 'Prima a Vencer' =
+			VAR _desde = MIN ( DimVentana[Desde] )
+			VAR _hasta = MAX ( DimVentana[Hasta] )
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactPolizas[PrimaPoliza] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] >= _f + _desde,
+			            FactPolizas[FechaFin] <= _f + _hasta
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 7685e9d3-47c3-429d-be27-16116ee349f2
+
+	measure 'Comisión en Juego' =
+			VAR _desde = MIN ( DimVentana[Desde] )
+			VAR _hasta = MAX ( DimVentana[Hasta] )
+			VAR _f = [Fecha de Corte]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactPolizas[FechaInicio] <= _f,
+			            FactPolizas[FechaFin] > _f,
+			            ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f,
+			            FactPolizas[FechaFin] >= _f + _desde,
+			            FactPolizas[FechaFin] <= _f + _hasta
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 2275b263-59d2-48aa-a7af-1f569d70026c
+
+	/// Por póliza: días hasta el vencimiento (solo pólizas que vencen en los próximos 60 días).
+	measure 'Días para Vencer' =
+			VAR _f = [Fecha de Corte]
+			VAR _t = CALCULATETABLE ( FactPolizas, REMOVEFILTERS ( DimFecha ) )
+			VAR _fin = MAXX ( _t, FactPolizas[FechaFin] )
+			VAR _ini = MAXX ( _t, FactPolizas[FechaInicio] )
+			VAR _baja = MAXX ( _t, FactPolizas[FechaBaja] )
+			RETURN
+			    IF (
+			        COUNTROWS ( _t ) = 1
+			            && _ini <= _f
+			            && _fin > _f
+			            && _fin <= _f + 60
+			            && ( ISBLANK ( _baja ) || _baja > _f ),
+			        DATEDIFF ( _f, _fin, DAY )
+			    )
+		formatString: 0
+		displayFolder: Renovaciones
+		lineageTag: 880dcc50-9b1c-41ad-bb2b-b95774558437
+
+	measure 'Prima Vence 60D' = IF ( NOT ISBLANK ( [Días para Vencer] ), [Prima Póliza] )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 743ee6f9-4499-4a9d-a83a-46fdc9bacd8c
+
+	measure 'Comisión Vence 60D' =
+			IF ( NOT ISBLANK ( [Días para Vencer] ),
+			    CALCULATE ( SUMX ( FactPolizas, FactPolizas[PrimaPoliza] * FactPolizas[ComisionPct] ), REMOVEFILTERS ( DimFecha ) ) )
+		formatString: #,0
+		displayFolder: Renovaciones
+		lineageTag: 8ee6cc9b-16e9-4e85-ac29-ad92fbb5c0ef
+
+	/// Cuotas vencidas y no cobradas de pólizas vigentes a la fecha de análisis.
+	measure 'Cuotas Impagas $' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactCuotas[Monto] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 7b3c3c6b-d451-41f8-b52d-d5651b3a5b1c
+
+	measure 'Cuotas Impagas' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FactCuotas ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: ed4363ef-1c84-4198-b2a0-310c62c740a9
+
+	measure 'Clientes Morosos' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( FactCuotas[ClienteKey] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 38ebb6b9-dac8-4bb8-aaf5-b2341cded330
+
+	/// Cuotas impagas por días de atraso (tabla desconectada DimTramoMora).
+	measure 'Mora por Tramo' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			VAR _min = MIN ( DimTramoMora[MinDias] )
+			VAR _max = MAX ( DimTramoMora[MaxDias] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUMX (
+			                FILTER (
+			                    FactCuotas,
+			                    VAR _d = DATEDIFF ( FactCuotas[Vencimiento], _f, DAY )
+			                    RETURN _d >= _min && _d <= _max
+			                ),
+			                FactCuotas[Monto]
+			            ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 3a6e6207-e4dc-44c9-9333-fa5a27c1d05d
+
+	/// Pólizas vigentes con 2 o más cuotas vencidas impagas: candidatas a anulación.
+	measure 'Pólizas en Riesgo' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            COUNTROWS ( FILTER ( VALUES ( FactCuotas[PolizaID] ), CALCULATE ( COUNTROWS ( FactCuotas ) ) >= 2 ) ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: eef5912f-4bed-49bf-8ce5-795e537e7683
+
+	measure 'Días Máx Atraso' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            MAXX ( FactCuotas, DATEDIFF ( FactCuotas[Vencimiento], _f, DAY ) ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] )
+			        )
+			    )
+		formatString: 0
+		displayFolder: Cobranzas
+		lineageTag: d2ff0638-c0c1-4843-9583-5b931baf04a6
+
+	measure 'Vencido 90 Días' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactCuotas[Monto] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            FactCuotas[Vencimiento] >= _f - 90
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 0813c9e5-f1c7-4828-add4-ed4e7cd2f743
+
+	measure 'Impago 90 Días' =
+			VAR _f = [Fecha Análisis]
+			VAR _vig =
+			    CALCULATETABLE (
+			        VALUES ( FactPolizas[PolizaID] ),
+			        REMOVEFILTERS ( DimFecha ),
+			        FactPolizas[FechaInicio] <= _f,
+			        FactPolizas[FechaFin] > _f,
+			        ISBLANK ( FactPolizas[FechaBaja] ) || FactPolizas[FechaBaja] > _f
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactCuotas[Monto] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            FactCuotas[Vencimiento] < _f,
+			            ISBLANK ( FactCuotas[FechaPago] ) || FactCuotas[FechaPago] > _f,
+			            ISBLANK ( FactCuotas[FechaBajaPoliza] ) || FactCuotas[FechaBajaPoliza] > _f,
+			            TREATAS ( _vig, FactCuotas[PolizaID] ),
+			            FactCuotas[Vencimiento] >= _f - 90
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: adc1558d-1e1b-40cd-a78f-c0b45a4f8978
+
+	/// Cuotas impagas / cuotas vencidas, sobre los últimos 90 días.
+	measure 'Morosidad %' = DIVIDE ( [Impago 90 Días], [Vencido 90 Días] )
+		formatString: 0.0%
+		displayFolder: Cobranzas
+		lineageTag: 26310e6a-cf71-4a39-a08d-1078d81a76ac
+
+	measure 'Anuladas por Falta de Pago' =
+			CALCULATE (
+			    COUNTROWS ( FactPolizas ),
+			    FactPolizas[MotivoBaja] = "Falta de pago",
+			    USERELATIONSHIP ( FactPolizas[FechaSalida], DimFecha[Fecha] )
+			)
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 82aa5431-3106-4c8f-b8ee-a9fbda15694f
+
+	/// Prima cobrada por fecha de pago.
+	measure Cobrado = CALCULATE ( SUM ( FactCuotas[Monto] ), USERELATIONSHIP ( FactCuotas[FechaPago], DimFecha[Fecha] ) )
+		formatString: #,0
+		displayFolder: Cobranzas
+		lineageTag: 5d4f1875-017d-4cd0-af0f-46ec09f34ba6
+
+	/// Comisión ganada sobre la prima cobrada.
+	measure 'Comisión Devengada' = CALCULATE ( SUM ( FactCuotas[Comision] ), USERELATIONSHIP ( FactCuotas[FechaPago], DimFecha[Fecha] ) )
+		formatString: #,0
+		displayFolder: Comisiones
+		lineageTag: 9b1d30a2-173a-4629-9b58-8e6974648550
+
+	/// Comisión efectivamente pagada por la aseguradora.
+	measure 'Comisión Liquidada' = CALCULATE ( SUM ( FactCuotas[Comision] ), USERELATIONSHIP ( FactCuotas[FechaLiquidacion], DimFecha[Fecha] ) )
+		formatString: #,0
+		displayFolder: Comisiones
+		lineageTag: 4a422a10-a68b-41f6-8de1-57c55a495396
+
+	/// Comisión ya ganada (prima cobrada) que la aseguradora todavía no liquidó.
+	measure 'Comisión Pendiente' =
+			VAR _f = [Fecha Análisis]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            SUM ( FactCuotas[Comision] ),
+			            REMOVEFILTERS ( DimFecha ),
+			            NOT ISBLANK ( FactCuotas[FechaPago] ),
+			            FactCuotas[FechaPago] <= _f,
+			            ISBLANK ( FactCuotas[FechaLiquidacion] ) || FactCuotas[FechaLiquidacion] > _f
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Comisiones
+		lineageTag: c30193ad-1deb-480b-bee3-2995de3b7f35
+
+	measure 'Días Promedio Liquidación' =
+			CALCULATE (
+			    AVERAGEX (
+			        FILTER ( FactCuotas, NOT ISBLANK ( FactCuotas[FechaLiquidacion] ) ),
+			        DATEDIFF ( FactCuotas[FechaPago], FactCuotas[FechaLiquidacion], DAY )
+			    ),
+			    USERELATIONSHIP ( FactCuotas[FechaLiquidacion], DimFecha[Fecha] )
+			)
+		formatString: 0
+		displayFolder: Comisiones
+		lineageTag: 3e414af9-8837-487e-929b-e95356f73a2d
+
+	measure Siniestros = COUNTROWS ( FactSiniestros ) + 0
+		formatString: #,0
+		displayFolder: Siniestros
+		lineageTag: b2ef0f93-a431-45d4-a1fd-9e4b1d5c1a45
+
+	/// Siniestros pagados y en trámite (excluye rechazados), por fecha de ocurrencia.
+	measure 'Monto Siniestros' = CALCULATE ( SUM ( FactSiniestros[Monto] ), FactSiniestros[Estado] <> "Rechazado" )
+		formatString: #,0
+		displayFolder: Siniestros
+		lineageTag: 16f5ac46-0250-4f14-854f-a961e498f7c6
+
+	/// Monto de siniestros / prima cobrada del período.
+	measure Siniestralidad = DIVIDE ( [Monto Siniestros], [Cobrado] )
+		formatString: 0.0%
+		displayFolder: Siniestros
+		lineageTag: 2b59ca10-fb23-4f5c-889d-8f5f056f0f2c
+
+	measure 'Siniestros en Trámite' = CALCULATE ( COUNTROWS ( FactSiniestros ), FactSiniestros[Estado] = "En trámite" ) + 0
+		formatString: #,0
+		displayFolder: Siniestros
+		lineageTag: 21c5559d-144d-48a6-8751-8ed87c36a706
+
+	measure 'Tasa de Rechazo' = DIVIDE ( CALCULATE ( COUNTROWS ( FactSiniestros ), FactSiniestros[Estado] = "Rechazado" ), [Siniestros] )
+		formatString: 0.0%
+		displayFolder: Siniestros
+		lineageTag: 9d499a7f-48a7-492d-b312-4a8a951c37c8
+
+	measure 'Título Período' = IF ( NOT ISBLANK ( [Fecha Análisis] ), "Cartera al " & FORMAT ( [Fecha Análisis], "dd/mm/yyyy" ) & " · montos en pesos (ARS)" )
+		displayFolder: Formato
+		lineageTag: 0e9ca56e-4575-4dd3-bf67-1b1e00c738a9
+
+	measure 'Título Renovaciones' = "Vencimientos desde el " & FORMAT ( [Fecha de Corte], "dd/mm/yyyy" ) & " · montos en pesos (ARS)"
+		displayFolder: Formato
+		lineageTag: 6af62026-7232-4fd0-849d-bedf4c759dde
+
+	measure 'Título Ficha' = "Ficha del cliente · al " & FORMAT ( [Fecha Análisis], "dd/mm/yyyy" )
+		displayFolder: Formato
+		lineageTag: 028b28f2-b02d-44fd-8cdb-84f04a362b87
+
+	measure 'Color Var' = IF ( [Var Cartera %] < 0, "#E5484D", "#1F9D74" )
+		displayFolder: Formato
+		lineageTag: e2b647d2-a7cb-4175-93df-0106fa2c78c5
+
+	measure 'Color Var Pólizas' = IF ( [Var Pólizas %] < 0, "#E5484D", "#1F9D74" )
+		displayFolder: Formato
+		lineageTag: c9b64342-e8a1-4ccf-b518-bd85765a892b
+
+	measure 'Color Renovación' = IF ( [Tasa de Renovación 12M] < [Objetivo Renovación], "#E5484D", "#1F9D74" )
+		displayFolder: Formato
+		lineageTag: cf519eb0-f00a-49db-82d9-e863671cadc8
+
+	measure 'Color Renovación Tabla' =
+			VAR _r = [Tasa de Renovación 12M]
+			RETURN
+			    IF ( _r < 0.8, "#E5484D", IF ( _r < [Objetivo Renovación], "#E9A23B", "#1F9D74" ) )
+		displayFolder: Formato
+		lineageTag: 240ab2e6-70ad-4df8-ae54-f08636071477
+
+	measure 'Color Morosidad' = IF ( [Morosidad %] > 0.05, "#E5484D", IF ( [Morosidad %] > 0.03, "#E9A23B", "#1F9D74" ) )
+		displayFolder: Formato
+		lineageTag: bbd7c4e6-03a5-4f7b-8338-e72768fca08b
+
+	measure 'Color Riesgo' = IF ( [Pólizas en Riesgo] > 0, "#E5484D", "#1F9D74" )
+		displayFolder: Formato
+		lineageTag: 381a600f-bd4f-4796-afd6-50667c05e916
+
+	measure 'Color Siniestralidad' =
+			VAR _s = [Siniestralidad]
+			RETURN
+			    IF ( _s > 0.7, "#E5484D", IF ( _s > 0.6, "#E9A23B", "#14284B" ) )
+		displayFolder: Formato
+		lineageTag: 214f3f29-12e2-420c-a48d-64d874f17fef
+
+	measure 'Color Días Vencer' =
+			VAR _d = [Días para Vencer]
+			RETURN
+			    IF ( _d <= 15, "#E5484D", IF ( _d <= 30, "#E9A23B", "#14284B" ) )
+		displayFolder: Formato
+		lineageTag: 35ff385f-2d1b-4812-9f84-bd9bfcee482a
+
+	measure 'Color Atraso' =
+			VAR _d = [Días Máx Atraso]
+			RETURN
+			    IF ( _d > 60, "#E5484D", IF ( _d > 30, "#F08A3C", "#E9A23B" ) )
+		displayFolder: Formato
+		lineageTag: b5950c78-61fc-4c78-9001-958129412890
+
+	measure 'Color Tramo' =
+			SWITCH (
+			    SELECTEDVALUE ( DimTramoMora[TramoKey] ),
+			    1, "#E9A23B",
+			    2, "#F08A3C",
+			    3, "#F2685A",
+			    4, "#E5484D",
+			    "#5B6B82"
+			)
+		displayFolder: Formato
+		lineageTag: 7f6858f5-c481-4114-b7dc-6e4e816c1dfa
+
+	measure 'Color Ventana' =
+			SWITCH (
+			    SELECTEDVALUE ( DimVentana[VentanaKey] ),
+			    1, "#F2685A",
+			    2, "#24467F",
+			    3, "#7FA7D9",
+			    "#5B6B82"
+			)
+		displayFolder: Formato
+		lineageTag: 16ec1bbb-ee9b-4972-81e0-c425db79da89
+
+	measure 'Color Liquidación' = IF ( [Días Promedio Liquidación] > 60, "#E5484D", "#14284B" )
+		displayFolder: Formato
+		lineageTag: b6cd2574-d00a-4b25-9434-cdbf1211c9d4
+
+	column Placeholder
+		isHidden
+		lineageTag: 09b6e2ba-69d6-46e0-8e25-8c49bc991813
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

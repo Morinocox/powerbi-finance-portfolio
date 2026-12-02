@@ -1,0 +1,25 @@
+table DimAseguradora
+	lineageTag: f8a1f518-4bbc-431d-8e2a-2ed10f4ed7a8
+
+	column AseguradoraKey
+		dataType: int64
+		isHidden
+		lineageTag: dc78e80c-165d-4438-8788-2e34b53cfb80
+		summarizeBy: none
+		sourceColumn: AseguradoraKey
+
+	column Aseguradora
+		dataType: string
+		lineageTag: d61ee380-5834-4404-843a-0769a4504aa7
+		sourceColumn: Aseguradora
+
+	partition DimAseguradora = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAseguradora.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"AseguradoraKey", Int64.Type}, {"Aseguradora", type text}}, "en-US")
+				in
+				    #"Set data types"
+

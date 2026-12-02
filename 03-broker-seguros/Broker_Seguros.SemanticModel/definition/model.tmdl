@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FactPolizas","FactCuotas","FactSiniestros","DimCliente","DimRamo","DimAseguradora","DimProductor","DimTramoMora","DimVentana","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table FactPolizas
+ref table FactCuotas
+ref table FactSiniestros
+ref table DimCliente
+ref table DimRamo
+ref table DimAseguradora
+ref table DimProductor
+ref table DimFecha
+ref table DimTramoMora
+ref table DimVentana
+ref table _Medidas
+
