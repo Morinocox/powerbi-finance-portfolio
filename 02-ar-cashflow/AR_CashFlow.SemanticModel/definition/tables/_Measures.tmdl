@@ -1,0 +1,460 @@
+table _Measures
+	lineageTag: 849052b6-26c9-491e-8f46-429efde17093
+
+	/// Last date with data (end of the last closed month).
+	measure 'Data As Of' = CALCULATE ( MAX ( FactInvoices[InvoiceDate] ), REMOVEFILTERS () )
+		formatString: mmm d, yyyy
+		displayFolder: Base
+		lineageTag: 9c8280f7-8bf5-4fc0-b3a8-6accc6d9ad9b
+
+	/// Point-in-time date for balances: end of the selected period, capped at the last date with data.
+	measure 'As Of Date' =
+			VAR _end = [Data As Of]
+			VAR _first = MIN ( DimDate[Date] )
+			RETURN
+			    IF ( _first > _end, BLANK (), MIN ( MAX ( DimDate[Date] ), _end ) )
+		formatString: mmm d, yyyy
+		displayFolder: Base
+		lineageTag: 228638ae-c84f-4edf-a4fd-573d31904987
+
+	/// Invoiced amount by invoice date (ties to P&L net revenue).
+	measure Billing = SUM ( FactInvoices[Amount] )
+		formatString: #,0
+		displayFolder: Activity
+		lineageTag: a6236c42-f2bf-481c-b721-ed5843227cb2
+
+	/// Cash collected by payment date (inactive relationship activated with USERELATIONSHIP).
+	measure Collections =
+			CALCULATE (
+			    SUM ( FactInvoices[Amount] ),
+			    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+			)
+		formatString: #,0
+		displayFolder: Activity
+		lineageTag: b736112f-ee21-49d0-9d0a-081ae5d979c6
+
+	measure 'Collections vs Billing %' = DIVIDE ( [Collections], [Billing] )
+		formatString: 0.0%
+		displayFolder: Activity
+		lineageTag: 474e754f-c273-4730-995e-0c1ebdd6bf1a
+
+	/// Amount-weighted days from invoice to payment, for invoices paid in the period.
+	measure 'Avg Days to Pay' =
+			CALCULATE (
+			    DIVIDE (
+			        SUMX ( FactInvoices, FactInvoices[Amount] * DATEDIFF ( FactInvoices[InvoiceDate], FactInvoices[PaidDate], DAY ) ),
+			        SUM ( FactInvoices[Amount] )
+			    ),
+			    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+			)
+		formatString: 0.0
+		displayFolder: Activity
+		lineageTag: af9e482b-65d0-4634-8152-05ae9946f302
+
+	/// Amount-weighted days paid after due date (negative = paid early).
+	measure 'Avg Days Late' =
+			CALCULATE (
+			    DIVIDE (
+			        SUMX ( FactInvoices, FactInvoices[Amount] * DATEDIFF ( FactInvoices[DueDate], FactInvoices[PaidDate], DAY ) ),
+			        SUM ( FactInvoices[Amount] )
+			    ),
+			    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+			)
+		formatString: 0.0
+		displayFolder: Activity
+		lineageTag: 17d85d7e-c9fe-416b-9649-7663f27127f6
+
+	/// Open receivables at the as-of date (invoiced on or before, unpaid at that date).
+	measure 'AR Balance' =
+			VAR _asof = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _asof ),
+			        CALCULATE (
+			            SUM ( FactInvoices[Amount] ),
+			            REMOVEFILTERS ( DimDate ),
+			            FactInvoices[InvoiceDate] <= _asof,
+			            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+			        )
+			    )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: 7854ee71-d030-4d8f-86c4-a149f722320d
+
+	/// Open AR split by days past due; works with the disconnected DimAgingBucket table.
+	measure 'AR Aging' =
+			VAR _asof = [As Of Date]
+			VAR _min = MIN ( DimAgingBucket[MinDays] )
+			VAR _max = MAX ( DimAgingBucket[MaxDays] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _asof ),
+			        CALCULATE (
+			            SUMX (
+			                FILTER (
+			                    FactInvoices,
+			                    VAR _d = DATEDIFF ( FactInvoices[DueDate], _asof, DAY )
+			                    RETURN _d >= _min && _d <= _max
+			                ),
+			                FactInvoices[Amount]
+			            ),
+			            REMOVEFILTERS ( DimDate ),
+			            FactInvoices[InvoiceDate] <= _asof,
+			            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+			        )
+			    )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: f087f924-b9d9-4f8d-b744-72fd402f1254
+
+	measure 'Past Due' = CALCULATE ( [AR Aging], KEEPFILTERS ( DimAgingBucket[BucketKey] >= 2 ) )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: 81161933-4db8-4a72-a2f3-93d8be56b1e7
+
+	measure 'AR Over 90' = CALCULATE ( [AR Aging], KEEPFILTERS ( DimAgingBucket[BucketKey] = 5 ) )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: fa1a3d37-ff83-4e67-9cec-82e6a4e33b89
+
+	measure 'Past Due %' = DIVIDE ( [Past Due], [AR Balance] )
+		formatString: 0.0%
+		displayFolder: AR
+		lineageTag: 4059f5b9-eb16-46bb-abd5-6badaa65dd95
+
+	measure 'AR Over 90 %' = DIVIDE ( [AR Over 90], [AR Balance] )
+		formatString: 0.0%
+		displayFolder: AR
+		lineageTag: df3102b9-b94e-4789-9d1b-ff37b4cd487f
+
+	measure 'AR Prior Month' =
+			VAR _cur = [As Of Date]
+			VAR _asof = IF ( NOT ISBLANK ( _cur ), EOMONTH ( _cur, -1 ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _asof ),
+			        CALCULATE (
+			            SUM ( FactInvoices[Amount] ),
+			            REMOVEFILTERS ( DimDate ),
+			            FactInvoices[InvoiceDate] <= _asof,
+			            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+			        )
+			    )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: 14358975-9d39-43dd-8939-332dc7237268
+
+	measure 'AR vs PM %' = DIVIDE ( [AR Balance] - [AR Prior Month], [AR Prior Month] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: AR
+		lineageTag: 541b70e5-c999-46b5-8563-b464c486e025
+
+	measure 'Billing Last 90 Days' =
+			VAR _asof = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _asof ),
+			        CALCULATE (
+			            SUM ( FactInvoices[Amount] ),
+			            REMOVEFILTERS ( DimDate ),
+			            FactInvoices[InvoiceDate] > _asof - 90,
+			            FactInvoices[InvoiceDate] <= _asof
+			        )
+			    )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: 1596274c-a7f5-4831-9b3b-f1d1f6c2402a
+
+	/// Days sales outstanding, count-back on the last 90 days of billing.
+	measure DSO = DIVIDE ( [AR Balance], [Billing Last 90 Days] ) * 90
+		formatString: 0.0
+		displayFolder: AR
+		lineageTag: bdb1b846-3c55-47ed-b20a-a37371798f28
+
+	measure 'DSO Target' = 50
+		formatString: 0
+		displayFolder: AR
+		lineageTag: 4f58fc6b-5043-4e9a-bc97-b9ea235857b2
+
+	measure 'DSO vs Target' = IF ( NOT ISBLANK ( [DSO] ), [DSO] - [DSO Target] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: AR
+		lineageTag: 50fa6be2-d415-46d4-9794-94ade79ab398
+
+	measure 'Open Invoices' =
+			VAR _asof = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _asof ),
+			        CALCULATE ( COUNTROWS ( FactInvoices ), REMOVEFILTERS ( DimDate ), FactInvoices[InvoiceDate] <= _asof, ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof )
+			    )
+		formatString: #,0
+		displayFolder: AR
+		lineageTag: ab79a0c0-702e-4421-b46c-28b26e2a3c79
+
+	measure 'Max Days Past Due' =
+			VAR _asof = [As Of Date]
+			VAR _d =
+			    CALCULATE (
+			        MAXX ( FactInvoices, DATEDIFF ( FactInvoices[DueDate], _asof, DAY ) ),
+			        REMOVEFILTERS ( DimDate ),
+			            FactInvoices[InvoiceDate] <= _asof,
+			            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( _d ), MAX ( _d, 0 ) )
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 5f160922-bfbb-4cf5-81b8-9a359c331482
+
+	/// Per invoice: days past due at the as-of date (negative = not yet due).
+	measure 'Days Past Due' =
+			VAR _ar = [AR Balance]
+			VAR _one = CALCULATE ( HASONEVALUE ( FactInvoices[InvoiceID] ), REMOVEFILTERS ( DimDate ) )
+			VAR _due = CALCULATE ( MAX ( FactInvoices[DueDate] ), REMOVEFILTERS ( DimDate ) )
+			RETURN
+			    IF ( _one && NOT ISBLANK ( _ar ), DATEDIFF ( _due, [As Of Date], DAY ) )
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: f5b4c398-2ab3-491c-8ccb-7b92a9add09a
+
+	measure 'Customers Past Due' = COUNTROWS ( FILTER ( VALUES ( DimCustomer[CustomerKey] ), [Past Due] > 0 ) )
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 06f67aa7-d4bb-4297-9407-54d64d0e03fb
+
+	measure 'Credit Limit' = SUM ( DimCustomer[CreditLimit] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 803552e7-911a-4ce8-a577-4f8577ed4dd1
+
+	measure 'Credit Utilization %' = DIVIDE ( [AR Balance], [Credit Limit] )
+		formatString: 0%
+		displayFolder: Customers
+		lineageTag: 7ebd160b-b7a7-4148-b4c5-7248cd7c6407
+
+	measure 'Customers Over Limit' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimCustomer[CustomerKey] ),
+			        [AR Balance] > CALCULATE ( SUM ( DimCustomer[CreditLimit] ) )
+			    )
+			)
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 7cfa3de0-8f29-4131-849d-a3ce25cda076
+
+	/// Share of open AR held by the 10 largest balances.
+	measure 'Top 10 Share %' =
+			VAR _all = CALCULATE ( [AR Balance], ALLSELECTED ( DimCustomer ) )
+			VAR _top =
+			    SUMX ( TOPN ( 10, ALLSELECTED ( DimCustomer[CustomerName] ), [AR Balance] ), [AR Balance] )
+			RETURN
+			    DIVIDE ( _top, _all )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 220d705d-e38d-4973-b765-b38498d0058a
+
+	/// AR balance shown only for the 10 largest customers.
+	measure 'AR Top 10' =
+			VAR _ar = [AR Balance]
+			VAR _r = RANKX ( ALLSELECTED ( DimCustomer[CustomerName] ), [AR Balance],, DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( _ar ) && _r <= 10, _ar )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: d911cf3f-584d-48eb-aba2-e631b411be23
+
+	measure 'Payment Terms' = SELECTEDVALUE ( DimCustomer[PaymentTerms] )
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 19246234-571c-480f-854b-05081fe07e1f
+
+	/// Bank balance at the start of the 26-week window.
+	measure 'Opening Cash' = 3400000
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: da55ea1c-206f-4342-9aa6-395caeb0152b
+
+	/// Treasury policy floor.
+	measure 'Minimum Cash' = 2500000
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 5b1646d3-58d9-4c39-adac-0d7e38e3e269
+
+	measure 'Net Cash Flow' = SUM ( FactCash[Amount] )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 62e0f358-665d-49c6-bbe5-c13210f03f71
+
+	measure 'Cash Inflows' = CALCULATE ( [Net Cash Flow], DimCashCategory[Direction] = "Inflow" )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 2f192ced-9d8f-4b73-b309-42ed77262a79
+
+	measure 'Cash Outflows' = - CALCULATE ( [Net Cash Flow], DimCashCategory[Direction] = "Outflow" )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 0922c394-ec0b-444a-ba45-d212f56488ec
+
+	/// Running closing balance at the end of each week.
+	measure 'Cash Balance' =
+			VAR _wk = MAX ( DimWeek[WeekNum] )
+			RETURN
+			    [Opening Cash]
+			        + CALCULATE (
+			            SUM ( FactCash[Amount] ),
+			            REMOVEFILTERS ( DimCashCategory ),
+			            REMOVEFILTERS ( DimWeek ),
+			            DimWeek[WeekNum] <= _wk
+			        )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: f9e234eb-5cf9-4461-bf21-c410638aa65c
+
+	measure 'Balance Actual' = IF ( MAX ( DimWeek[Scenario] ) = "Actual", [Cash Balance] )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: eb223e09-0799-4450-b0f9-d7ddd16472bf
+
+	/// Forecast balance; includes the last actual week so both lines connect.
+	measure 'Balance Forecast' = IF ( MAX ( DimWeek[WeekNum] ) >= 0, [Cash Balance] )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 5c12eeea-aa9e-496f-af94-54f185ffbe79
+
+	measure 'Cash Today' = CALCULATE ( [Cash Balance], REMOVEFILTERS ( DimWeek ), DimWeek[WeekNum] = 0 )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: c34c3703-5b78-48a4-a81e-a15747b228ce
+
+	measure 'Lowest Projected Balance' = MINX ( FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ), [Cash Balance] )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 3409dfd7-7796-45eb-8324-15d60ef88287
+
+	measure 'Lowest Balance Week' =
+			VAR _t =
+			    ADDCOLUMNS ( FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ), "@bal", [Cash Balance] )
+			VAR _min = MINX ( _t, [@bal] )
+			RETURN
+			    "Week of " & MAXX ( FILTER ( _t, [@bal] = _min ), DimWeek[WeekLabel] )
+		displayFolder: Cash
+		lineageTag: f7fc0c27-a120-4376-958b-f5c6cce02bf9
+
+	measure 'Weeks Below Minimum' =
+			COUNTROWS (
+			    FILTER (
+			        FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ),
+			        [Cash Balance] < [Minimum Cash]
+			    )
+			)
+		formatString: 0
+		displayFolder: Cash
+		lineageTag: 277490ef-e0f9-4e27-893b-77714b2774be
+
+	/// Extra liquidity needed to stay above the minimum in the worst forecast week.
+	measure 'Funding Gap' = MAX ( 0, [Minimum Cash] - [Lowest Projected Balance] )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 7fb658e8-d771-4ad2-8b55-a63af20c8e54
+
+	measure 'Net Cash Flow Next 13W' = CALCULATE ( [Net Cash Flow], REMOVEFILTERS ( DimWeek ), DimWeek[Scenario] = "Forecast" )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 90b8d795-26d0-4f4f-a516-160c316c19e9
+
+	measure 'Net Cash Flow Last 13W' = CALCULATE ( [Net Cash Flow], REMOVEFILTERS ( DimWeek ), DimWeek[Scenario] = "Actual" )
+		formatString: #,0
+		displayFolder: Cash
+		lineageTag: 6d05481b-340a-4cc6-aff8-a71e0930def8
+
+	measure 'Title Period' = IF ( NOT ISBLANK ( [As Of Date] ), "Receivables as of " & FORMAT ( [As Of Date], "mmm d, yyyy" ) & " · USD" )
+		displayFolder: Formatting
+		lineageTag: 0b3de4a6-4036-461b-8fb8-e0ea8bf43d81
+
+	measure 'Cash Title' = "13 weeks actual + 13 weeks forecast · company level · USD"
+		displayFolder: Formatting
+		lineageTag: 9873eb70-9dc2-48ff-beb7-49444e35795a
+
+	measure 'Detail Title' = "Customer detail · as of " & FORMAT ( [As Of Date], "mmm d, yyyy" )
+		displayFolder: Formatting
+		lineageTag: 144ea8a0-26a2-4f36-8879-a62202f64c26
+
+	measure 'DSO Color' = IF ( [DSO] > [DSO Target], "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 4d4e4dd5-9439-4023-800b-7738aa372bc8
+
+	measure 'AR PM Color' = IF ( [AR vs PM %] > 0, "#FBBF24", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: d1bcc595-a6d6-4394-bc7e-fbe20b4c8e60
+
+	measure 'Past Due Color' = IF ( [Past Due %] > 0.25, "#F87171", IF ( [Past Due %] > 0.15, "#FBBF24", "#34D399" ) )
+		displayFolder: Formatting
+		lineageTag: fe8e6964-a013-43c3-9e85-b9083cf14485
+
+	measure 'Over 90 Color' = IF ( [AR Over 90 %] > 0.05, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 0b1f158e-d3d8-4d64-8aac-7e474bfd07f9
+
+	measure 'Bucket Color' =
+			SWITCH (
+			    SELECTEDVALUE ( DimAgingBucket[BucketKey] ),
+			    1, "#22D3EE",
+			    2, "#A78BFA",
+			    3, "#FBBF24",
+			    4, "#FB923C",
+			    5, "#F87171",
+			    "#94A3B8"
+			)
+		displayFolder: Formatting
+		lineageTag: debd7130-65ae-40b5-ac85-afb510cb2d9b
+
+	measure 'Days Color' =
+			VAR _d = [Max Days Past Due]
+			RETURN
+			    IF ( _d > 90, "#F87171", IF ( _d > 30, "#FB923C", IF ( _d > 0, "#FBBF24", "#F1F5F9" ) ) )
+		displayFolder: Formatting
+		lineageTag: 55661b92-9c13-40f2-9217-acf978408fe4
+
+	measure 'Invoice Days Color' =
+			VAR _d = [Days Past Due]
+			RETURN
+			    IF ( _d > 90, "#F87171", IF ( _d > 30, "#FB923C", IF ( _d > 0, "#FBBF24", "#F1F5F9" ) ) )
+		displayFolder: Formatting
+		lineageTag: 8663ac39-4e4c-48c2-aefb-97c2656c9340
+
+	measure 'Utilization Color' = IF ( [Credit Utilization %] > 1, "#F87171", IF ( [Credit Utilization %] > 0.8, "#FBBF24", "#F1F5F9" ) )
+		displayFolder: Formatting
+		lineageTag: 9cb1ecca-5607-4939-a3f2-06271dc88cb8
+
+	measure 'Lowest Balance Color' = IF ( [Lowest Projected Balance] < [Minimum Cash], "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: ffbf6ec3-e482-422f-a4ad-876842fd6d30
+
+	measure 'Weeks Below Color' = IF ( [Weeks Below Minimum] > 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: e6d48840-3fda-48f8-89c5-efdc83a2b125
+
+	measure 'Net Flow Last Color' = IF ( [Net Cash Flow Last 13W] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 97731b46-4ef1-41f5-b018-4e7ee27a24ad
+
+	measure 'Muted Color' = "#94A3B8"
+		displayFolder: Formatting
+		lineageTag: 725c5ac6-c3a4-45b9-9079-05bbdbf4dfea
+
+	measure 'Net Flow Color' = IF ( [Net Cash Flow Next 13W] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: f9ef8b68-24a5-41b0-9c56-03054957676b
+
+	column Placeholder
+		isHidden
+		lineageTag: 618f30c2-a21c-4bfd-bc62-72cb7a59c94d
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

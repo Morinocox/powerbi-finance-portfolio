@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AR_CashFlow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "db13ec87-2700-4cbb-a2f2-b22282285a05"
+  }
+}

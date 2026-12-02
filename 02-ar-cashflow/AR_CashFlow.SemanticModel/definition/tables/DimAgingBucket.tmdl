@@ -1,0 +1,47 @@
+table DimAgingBucket
+	lineageTag: 79eb85ab-1457-4c29-b7ce-a60c9220f614
+
+	column BucketKey
+		dataType: int64
+		isHidden
+		lineageTag: 5457e85c-bdf4-40e2-b5e1-8e1c83a7fe37
+		summarizeBy: none
+		sourceColumn: BucketKey
+
+	column Bucket
+		dataType: string
+		lineageTag: 6dc95800-bfe7-4ce9-be88-a51d2254ea10
+		sourceColumn: Bucket
+		sortByColumn: BucketSort
+
+	column MinDays
+		dataType: int64
+		isHidden
+		lineageTag: 6bc0ffb0-92c7-4b32-a3c9-97606419207c
+		summarizeBy: none
+		sourceColumn: MinDays
+
+	column MaxDays
+		dataType: int64
+		isHidden
+		lineageTag: 85c5ca10-3aa3-4b5e-b395-bdf9be259901
+		summarizeBy: none
+		sourceColumn: MaxDays
+
+	column BucketSort
+		dataType: int64
+		isHidden
+		lineageTag: 134c18ab-cd6a-44cc-ace1-c4c1163bb57b
+		summarizeBy: none
+		sourceColumn: BucketSort
+
+	partition DimAgingBucket = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAgingBucket.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"BucketKey", Int64.Type}, {"Bucket", type text}, {"MinDays", Int64.Type}, {"MaxDays", Int64.Type}, {"BucketSort", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

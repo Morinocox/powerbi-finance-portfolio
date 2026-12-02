@@ -1,0 +1,38 @@
+table DimCashCategory
+	lineageTag: c6f50c9f-335e-4ab1-99fe-eb347c3fe3f3
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		lineageTag: 2355e6aa-006f-4c8d-b645-35ab95871f16
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column Category
+		dataType: string
+		lineageTag: 5e2c771a-83fa-452b-b84e-1d211b485a67
+		sourceColumn: Category
+		sortByColumn: CategorySort
+
+	column Direction
+		dataType: string
+		lineageTag: 85c248a5-d2e3-4504-b576-382bc12f7770
+		sourceColumn: Direction
+
+	column CategorySort
+		dataType: int64
+		isHidden
+		lineageTag: 04579ca2-ee0d-4cc5-8062-3f507cb206c5
+		summarizeBy: none
+		sourceColumn: CategorySort
+
+	partition DimCashCategory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimCashCategory.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"CategoryKey", Int64.Type}, {"Category", type text}, {"Direction", type text}, {"CategorySort", Int64.Type}}, "en-US")
+				in
+				    #"Set data types"
+

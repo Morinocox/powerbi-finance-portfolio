@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1698.9831056694047,
+            "y": 287.30386627031316
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "849052b6-26c9-491e-8f46-429efde17093",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1982.9831056694047,
+            "y": 337.30386627031316
+          },
+          "nodeIndex": "DimAgingBucket",
+          "nodeLineageTag": "79eb85ab-1457-4c29-b7ce-a60c9220f614",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 612.60005565471079,
+            "y": 71.439891893890831
+          },
+          "nodeIndex": "DimBusinessUnit",
+          "nodeLineageTag": "14480ad7-1e43-42da-b62f-f6dd76daec67",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1464.9831056694045,
+            "y": 284.311310880513
+          },
+          "nodeIndex": "DimCashCategory",
+          "nodeLineageTag": "c6f50c9f-335e-4ab1-99fe-eb347c3fe3f3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 419.628794288726,
+            "y": 576.60773254062633
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "7ab98ec0-5230-4fe4-8781-1b62efe9cb2e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 253.41141451726241,
+            "y": -50
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "3c97da8b-43c7-4181-8c7d-2d68d77d3cea",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 530.96052735863589
+          },
+          "nodeIndex": "DimRegion",
+          "nodeLineageTag": "84db6710-b1a8-461b-88dc-4d7e6d59093c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 896.60005565471079,
+            "y": 314.29642166011331
+          },
+          "nodeIndex": "DimWeek",
+          "nodeLineageTag": "09077e4e-8a64-465f-a428-211bfe2bc1f4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1180.8016168478962,
+            "y": 329.15600884035939
+          },
+          "nodeIndex": "FactCash",
+          "nodeLineageTag": "897ab494-2dfe-49d4-8c61-7e4822e20942",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.01510663527597,
+            "y": 251.28351442982921
+          },
+          "nodeIndex": "FactInvoices",
+          "nodeLineageTag": "b1d37a3a-6e46-4f7e-86ac-d730f680cf95",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

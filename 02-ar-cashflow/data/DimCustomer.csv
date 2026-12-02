@@ -1,0 +1,121 @@
+CustomerKey,CustomerName,Country,Segment,PaymentTerms,CreditLimit,RiskRating
+1,Metalúrgica Norteña S.A.,Argentina,Mid-market,45,25000,B
+2,Petroquímica Serrana S.A.,Argentina,Mid-market,45,25000,A
+3,Metalúrgica Serrana S.A.,Argentina,Small,45,50000,A
+4,Construcciones Patagónica S.A.,Argentina,Mid-market,30,50000,A
+5,Papelera Austral S.A.,Argentina,Small,30,100000,B
+6,Minera Norteña S.A.,Argentina,Mid-market,30,250000,A
+7,Metalúrgica Cuyana S.A.,Argentina,Mid-market,30,175000,A
+8,Frigorífico del Plata S.A.,Argentina,Mid-market,45,50000,A
+9,Papelera Pampeana S.A.,Argentina,Mid-market,30,125000,A
+10,Agroindustrias Serrana S.A.,Argentina,Small,45,125000,A
+11,Petroquímica del Litoral S.A.,Argentina,Mid-market,30,50000,A
+12,Metalúrgica del Plata S.A.,Argentina,Enterprise,45,800000,A
+13,Construcciones Cuyana S.A.,Argentina,Mid-market,30,25000,A
+14,Energía Andina S.A.,Argentina,Mid-market,30,100000,A
+15,Petroquímica Andina S.A.,Argentina,Small,45,50000,A
+16,Frigorífico Austral S.A.,Argentina,Mid-market,60,50000,A
+17,Energía Austral S.A.,Argentina,Small,30,50000,B
+18,Construcciones Andina S.A.,Argentina,Enterprise,60,125000,A
+19,Frigorífico Cuyana S.A.,Argentina,Enterprise,30,150000,B
+20,Energía Pampeana S.A.,Argentina,Enterprise,60,125000,A
+21,Siderúrgica Cuyana S.A.,Argentina,Mid-market,30,75000,A
+22,Energía del Sur S.A.,Argentina,Enterprise,60,25000,A
+23,Construcciones Austral S.A.,Argentina,Mid-market,30,25000,A
+24,Agroindustrias Patagónica S.A.,Argentina,Enterprise,60,100000,A
+25,Siderúrgica del Plata S.A.,Argentina,Mid-market,30,75000,A
+26,Minera del Sur S.A.,Argentina,Mid-market,30,250000,A
+27,Química del Plata S.A.,Argentina,Small,30,25000,A
+28,Frigorífico del Litoral S.A.,Argentina,Mid-market,30,125000,A
+29,Energía del Litoral S.A.,Argentina,Mid-market,30,150000,B
+30,Siderúrgica Austral S.A.,Argentina,Enterprise,45,1125000,A
+31,Frigorífico Norteña S.A.,Argentina,Small,60,25000,A
+32,Química Cuyana S.A.,Argentina,Small,45,25000,C
+33,Construcciones Norteña S.A.,Argentina,Small,30,25000,B
+34,Siderúrgica del Litoral S.A.,Argentina,Mid-market,45,50000,A
+35,Constructora del Pacífico SpA,Chile,Small,45,200000,A
+36,Energía Biobío SpA,Chile,Mid-market,60,25000,A
+37,Sanitaria Atacama SpA,Chile,Mid-market,30,175000,A
+38,Fundición Magallanes SpA,Chile,Mid-market,45,175000,A
+39,Química Cordillera SpA,Chile,Small,45,25000,A
+40,Viña Industrial Atacama SpA,Chile,Mid-market,30,25000,A
+41,Pesquera Valle Central SpA,Chile,Mid-market,30,50000,B
+42,Química Biobío SpA,Chile,Mid-market,30,150000,A
+43,Sanitaria Austral SpA,Chile,Mid-market,30,150000,A
+44,Viña Industrial Valle Central SpA,Chile,Mid-market,45,50000,B
+45,Sanitaria Cordillera SpA,Chile,Mid-market,45,25000,A
+46,Puerto Los Andes SpA,Chile,Small,30,25000,A
+47,Constructora del Norte SpA,Chile,Mid-market,45,100000,A
+48,Constructora Magallanes SpA,Chile,Small,30,225000,A
+49,Constructora Biobío SpA,Chile,Enterprise,30,325000,A
+50,Pesquera Austral SpA,Chile,Small,45,25000,A
+51,Viña Industrial del Norte SpA,Chile,Small,30,25000,A
+52,Energía del Pacífico SpA,Chile,Mid-market,30,100000,A
+53,Puerto Maule SpA,Chile,Mid-market,30,125000,A
+54,Fundición Valle Central SpA,Chile,Small,60,225000,B
+55,Energía Maule SpA,Chile,Mid-market,45,50000,B
+56,Puerto del Norte SpA,Chile,Small,45,75000,A
+57,Puerto Biobío SpA,Chile,Small,45,25000,A
+58,Viña Industrial Magallanes SpA,Chile,Enterprise,30,75000,A
+59,Constructora Maule SpA,Chile,Mid-market,30,75000,B
+60,Sanitaria Maule SpA,Chile,Small,30,25000,A
+61,Construtora Atlântica Ltda.,Brazil,Mid-market,30,125000,D
+62,Siderúrgica Amazônia Ltda.,Brazil,Small,45,75000,C
+63,Saneamento Paranaense Ltda.,Brazil,Enterprise,30,50000,C
+64,Metalúrgica Paulista Ltda.,Brazil,Small,30,25000,D
+65,Siderúrgica do Sul Ltda.,Brazil,Mid-market,30,25000,C
+66,Celulose Paulista Ltda.,Brazil,Mid-market,45,75000,C
+67,Metalúrgica Gaúcha Ltda.,Brazil,Mid-market,30,25000,C
+68,Siderúrgica Atlântica Ltda.,Brazil,Small,30,250000,D
+69,Energia do Sul Ltda.,Brazil,Mid-market,30,25000,C
+70,Petroquímica Amazônia Ltda.,Brazil,Mid-market,30,50000,C
+71,Energia Cerrado Ltda.,Brazil,Enterprise,60,125000,C
+72,Saneamento Amazônia Ltda.,Brazil,Enterprise,45,500000,D
+73,Metalúrgica Cerrado Ltda.,Brazil,Small,60,25000,C
+74,Química Mineira Ltda.,Brazil,Small,30,50000,C
+75,Celulose Cerrado Ltda.,Brazil,Small,45,100000,D
+76,Celulose Bahiana Ltda.,Brazil,Enterprise,60,975000,C
+77,Mineração Gaúcha Ltda.,Brazil,Small,30,50000,D
+78,Energia Amazônia Ltda.,Brazil,Mid-market,30,50000,C
+79,Química do Sul Ltda.,Brazil,Enterprise,30,175000,C
+80,Celulose do Vale Ltda.,Brazil,Mid-market,30,25000,C
+81,Agroindústria Cerrado Ltda.,Brazil,Small,30,50000,C
+82,Química do Vale Ltda.,Brazil,Mid-market,30,175000,C
+83,Siderúrgica do Vale Ltda.,Brazil,Small,45,25000,C
+84,Petroquímica Paranaense Ltda.,Brazil,Mid-market,60,125000,C
+85,Saneamento Gaúcha Ltda.,Brazil,Mid-market,30,100000,C
+86,Energia Paulista Ltda.,Brazil,Mid-market,45,75000,D
+87,Energia Paranaense Ltda.,Brazil,Mid-market,30,100000,D
+88,Metalúrgica do Sul Ltda.,Brazil,Small,30,50000,D
+89,Metalúrgica Bahiana Ltda.,Brazil,Small,30,100000,C
+90,Metalúrgica Paranaense Ltda.,Brazil,Mid-market,45,75000,C
+91,Aceros del Bajío S.A. de C.V.,Mexico,Mid-market,30,100000,A
+92,Cementos Sonora S.A. de C.V.,Mexico,Small,30,100000,B
+93,Química del Golfo S.A. de C.V.,Mexico,Small,30,25000,A
+94,Automotriz Azteca S.A. de C.V.,Mexico,Mid-market,30,25000,A
+95,Petroquímica Azteca S.A. de C.V.,Mexico,Mid-market,30,50000,A
+96,Grupo Petrolero Huasteca S.A. de C.V.,Mexico,Enterprise,60,325000,C
+97,Embotelladora Norteña S.A. de C.V.,Mexico,Mid-market,45,200000,A
+98,Energía Norteña S.A. de C.V.,Mexico,Small,30,25000,A
+99,Agroindustrial Monterrey S.A. de C.V.,Mexico,Small,30,50000,B
+100,Embotelladora Azteca S.A. de C.V.,Mexico,Mid-market,45,25000,A
+101,Cementos del Bajío S.A. de C.V.,Mexico,Enterprise,30,50000,A
+102,Cementos Potosina S.A. de C.V.,Mexico,Mid-market,45,25000,B
+103,Aceros del Golfo S.A. de C.V.,Mexico,Mid-market,30,100000,A
+104,Constructora Norteña S.A. de C.V.,Mexico,Small,30,25000,A
+105,Cementos Monterrey S.A. de C.V.,Mexico,Mid-market,30,225000,C
+106,Petroquímica Potosina S.A. de C.V.,Mexico,Mid-market,30,75000,A
+107,Química Potosina S.A. de C.V.,Mexico,Mid-market,30,150000,A
+108,Aceros Sonora S.A. de C.V.,Mexico,Mid-market,30,25000,A
+109,Aceros Sierra Madre S.A. de C.V.,Mexico,Mid-market,30,25000,A
+110,Agroindustrial Occidente S.A. de C.V.,Mexico,Small,30,50000,B
+111,Química Azteca S.A. de C.V.,Mexico,Small,30,25000,B
+112,Agroindustrial Azteca S.A. de C.V.,Mexico,Mid-market,45,25000,A
+113,Aceros Occidente S.A. de C.V.,Mexico,Mid-market,30,300000,A
+114,Química Sierra Madre S.A. de C.V.,Mexico,Small,60,25000,B
+115,Agroindustrial del Bajío S.A. de C.V.,Mexico,Small,30,25000,A
+116,Constructora Potosina S.A. de C.V.,Mexico,Mid-market,30,25000,A
+117,Embotelladora Occidente S.A. de C.V.,Mexico,Small,30,25000,A
+118,Constructora Monterrey S.A. de C.V.,Mexico,Small,30,125000,B
+119,Petroquímica del Golfo S.A. de C.V.,Mexico,Mid-market,30,75000,B
+120,Energía Yucatán S.A. de C.V.,Mexico,Enterprise,45,125000,C

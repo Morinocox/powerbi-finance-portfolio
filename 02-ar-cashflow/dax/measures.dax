@@ -1,0 +1,308 @@
+// AR & Cash Flow — all DAX measures (table _Measures)
+
+Data As Of =
+CALCULATE ( MAX ( FactInvoices[InvoiceDate] ), REMOVEFILTERS () )
+
+As Of Date =
+VAR _end = [Data As Of]
+VAR _first = MIN ( DimDate[Date] )
+RETURN
+    IF ( _first > _end, BLANK (), MIN ( MAX ( DimDate[Date] ), _end ) )
+
+Billing =
+SUM ( FactInvoices[Amount] )
+
+Collections =
+CALCULATE (
+    SUM ( FactInvoices[Amount] ),
+    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+)
+
+Collections vs Billing % =
+DIVIDE ( [Collections], [Billing] )
+
+Avg Days to Pay =
+CALCULATE (
+    DIVIDE (
+        SUMX ( FactInvoices, FactInvoices[Amount] * DATEDIFF ( FactInvoices[InvoiceDate], FactInvoices[PaidDate], DAY ) ),
+        SUM ( FactInvoices[Amount] )
+    ),
+    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+)
+
+Avg Days Late =
+CALCULATE (
+    DIVIDE (
+        SUMX ( FactInvoices, FactInvoices[Amount] * DATEDIFF ( FactInvoices[DueDate], FactInvoices[PaidDate], DAY ) ),
+        SUM ( FactInvoices[Amount] )
+    ),
+    USERELATIONSHIP ( FactInvoices[PaidDate], DimDate[Date] )
+)
+
+AR Balance =
+VAR _asof = [As Of Date]
+RETURN
+    IF (
+        NOT ISBLANK ( _asof ),
+        CALCULATE (
+            SUM ( FactInvoices[Amount] ),
+            REMOVEFILTERS ( DimDate ),
+            FactInvoices[InvoiceDate] <= _asof,
+            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+        )
+    )
+
+AR Aging =
+VAR _asof = [As Of Date]
+VAR _min = MIN ( DimAgingBucket[MinDays] )
+VAR _max = MAX ( DimAgingBucket[MaxDays] )
+RETURN
+    IF (
+        NOT ISBLANK ( _asof ),
+        CALCULATE (
+            SUMX (
+                FILTER (
+                    FactInvoices,
+                    VAR _d = DATEDIFF ( FactInvoices[DueDate], _asof, DAY )
+                    RETURN _d >= _min && _d <= _max
+                ),
+                FactInvoices[Amount]
+            ),
+            REMOVEFILTERS ( DimDate ),
+            FactInvoices[InvoiceDate] <= _asof,
+            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+        )
+    )
+
+Past Due =
+CALCULATE ( [AR Aging], KEEPFILTERS ( DimAgingBucket[BucketKey] >= 2 ) )
+
+AR Over 90 =
+CALCULATE ( [AR Aging], KEEPFILTERS ( DimAgingBucket[BucketKey] = 5 ) )
+
+Past Due % =
+DIVIDE ( [Past Due], [AR Balance] )
+
+AR Over 90 % =
+DIVIDE ( [AR Over 90], [AR Balance] )
+
+AR Prior Month =
+VAR _cur = [As Of Date]
+VAR _asof = IF ( NOT ISBLANK ( _cur ), EOMONTH ( _cur, -1 ) )
+RETURN
+    IF (
+        NOT ISBLANK ( _asof ),
+        CALCULATE (
+            SUM ( FactInvoices[Amount] ),
+            REMOVEFILTERS ( DimDate ),
+            FactInvoices[InvoiceDate] <= _asof,
+            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+        )
+    )
+
+AR vs PM % =
+DIVIDE ( [AR Balance] - [AR Prior Month], [AR Prior Month] )
+
+Billing Last 90 Days =
+VAR _asof = [As Of Date]
+RETURN
+    IF (
+        NOT ISBLANK ( _asof ),
+        CALCULATE (
+            SUM ( FactInvoices[Amount] ),
+            REMOVEFILTERS ( DimDate ),
+            FactInvoices[InvoiceDate] > _asof - 90,
+            FactInvoices[InvoiceDate] <= _asof
+        )
+    )
+
+DSO =
+DIVIDE ( [AR Balance], [Billing Last 90 Days] ) * 90
+
+DSO Target =
+50
+
+DSO vs Target =
+IF ( NOT ISBLANK ( [DSO] ), [DSO] - [DSO Target] )
+
+Open Invoices =
+VAR _asof = [As Of Date]
+RETURN
+    IF (
+        NOT ISBLANK ( _asof ),
+        CALCULATE ( COUNTROWS ( FactInvoices ), REMOVEFILTERS ( DimDate ), FactInvoices[InvoiceDate] <= _asof, ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof )
+    )
+
+Max Days Past Due =
+VAR _asof = [As Of Date]
+VAR _d =
+    CALCULATE (
+        MAXX ( FactInvoices, DATEDIFF ( FactInvoices[DueDate], _asof, DAY ) ),
+        REMOVEFILTERS ( DimDate ),
+            FactInvoices[InvoiceDate] <= _asof,
+            ISBLANK ( FactInvoices[PaidDate] ) || FactInvoices[PaidDate] > _asof
+    )
+RETURN
+    IF ( NOT ISBLANK ( _d ), MAX ( _d, 0 ) )
+
+Days Past Due =
+VAR _ar = [AR Balance]
+VAR _one = CALCULATE ( HASONEVALUE ( FactInvoices[InvoiceID] ), REMOVEFILTERS ( DimDate ) )
+VAR _due = CALCULATE ( MAX ( FactInvoices[DueDate] ), REMOVEFILTERS ( DimDate ) )
+RETURN
+    IF ( _one && NOT ISBLANK ( _ar ), DATEDIFF ( _due, [As Of Date], DAY ) )
+
+Customers Past Due =
+COUNTROWS ( FILTER ( VALUES ( DimCustomer[CustomerKey] ), [Past Due] > 0 ) )
+
+Credit Limit =
+SUM ( DimCustomer[CreditLimit] )
+
+Credit Utilization % =
+DIVIDE ( [AR Balance], [Credit Limit] )
+
+Customers Over Limit =
+COUNTROWS (
+    FILTER (
+        VALUES ( DimCustomer[CustomerKey] ),
+        [AR Balance] > CALCULATE ( SUM ( DimCustomer[CreditLimit] ) )
+    )
+)
+
+Top 10 Share % =
+VAR _all = CALCULATE ( [AR Balance], ALLSELECTED ( DimCustomer ) )
+VAR _top =
+    SUMX ( TOPN ( 10, ALLSELECTED ( DimCustomer[CustomerName] ), [AR Balance] ), [AR Balance] )
+RETURN
+    DIVIDE ( _top, _all )
+
+AR Top 10 =
+VAR _ar = [AR Balance]
+VAR _r = RANKX ( ALLSELECTED ( DimCustomer[CustomerName] ), [AR Balance],, DESC )
+RETURN
+    IF ( NOT ISBLANK ( _ar ) && _r <= 10, _ar )
+
+Payment Terms =
+SELECTEDVALUE ( DimCustomer[PaymentTerms] )
+
+Opening Cash =
+3400000
+
+Minimum Cash =
+2500000
+
+Net Cash Flow =
+SUM ( FactCash[Amount] )
+
+Cash Inflows =
+CALCULATE ( [Net Cash Flow], DimCashCategory[Direction] = "Inflow" )
+
+Cash Outflows =
+- CALCULATE ( [Net Cash Flow], DimCashCategory[Direction] = "Outflow" )
+
+Cash Balance =
+VAR _wk = MAX ( DimWeek[WeekNum] )
+RETURN
+    [Opening Cash]
+        + CALCULATE (
+            SUM ( FactCash[Amount] ),
+            REMOVEFILTERS ( DimCashCategory ),
+            REMOVEFILTERS ( DimWeek ),
+            DimWeek[WeekNum] <= _wk
+        )
+
+Balance Actual =
+IF ( MAX ( DimWeek[Scenario] ) = "Actual", [Cash Balance] )
+
+Balance Forecast =
+IF ( MAX ( DimWeek[WeekNum] ) >= 0, [Cash Balance] )
+
+Cash Today =
+CALCULATE ( [Cash Balance], REMOVEFILTERS ( DimWeek ), DimWeek[WeekNum] = 0 )
+
+Lowest Projected Balance =
+MINX ( FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ), [Cash Balance] )
+
+Lowest Balance Week =
+VAR _t =
+    ADDCOLUMNS ( FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ), "@bal", [Cash Balance] )
+VAR _min = MINX ( _t, [@bal] )
+RETURN
+    "Week of " & MAXX ( FILTER ( _t, [@bal] = _min ), DimWeek[WeekLabel] )
+
+Weeks Below Minimum =
+COUNTROWS (
+    FILTER (
+        FILTER ( ALL ( DimWeek ), DimWeek[Scenario] = "Forecast" ),
+        [Cash Balance] < [Minimum Cash]
+    )
+)
+
+Funding Gap =
+MAX ( 0, [Minimum Cash] - [Lowest Projected Balance] )
+
+Net Cash Flow Next 13W =
+CALCULATE ( [Net Cash Flow], REMOVEFILTERS ( DimWeek ), DimWeek[Scenario] = "Forecast" )
+
+Net Cash Flow Last 13W =
+CALCULATE ( [Net Cash Flow], REMOVEFILTERS ( DimWeek ), DimWeek[Scenario] = "Actual" )
+
+Title Period =
+IF ( NOT ISBLANK ( [As Of Date] ), "Receivables as of " & FORMAT ( [As Of Date], "mmm d, yyyy" ) & " · USD" )
+
+Cash Title =
+"13 weeks actual + 13 weeks forecast · company level · USD"
+
+Detail Title =
+"Customer detail · as of " & FORMAT ( [As Of Date], "mmm d, yyyy" )
+
+DSO Color =
+IF ( [DSO] > [DSO Target], "#F87171", "#34D399" )
+
+AR PM Color =
+IF ( [AR vs PM %] > 0, "#FBBF24", "#34D399" )
+
+Past Due Color =
+IF ( [Past Due %] > 0.25, "#F87171", IF ( [Past Due %] > 0.15, "#FBBF24", "#34D399" ) )
+
+Over 90 Color =
+IF ( [AR Over 90 %] > 0.05, "#F87171", "#34D399" )
+
+Bucket Color =
+SWITCH (
+    SELECTEDVALUE ( DimAgingBucket[BucketKey] ),
+    1, "#22D3EE",
+    2, "#A78BFA",
+    3, "#FBBF24",
+    4, "#FB923C",
+    5, "#F87171",
+    "#94A3B8"
+)
+
+Days Color =
+VAR _d = [Max Days Past Due]
+RETURN
+    IF ( _d > 90, "#F87171", IF ( _d > 30, "#FB923C", IF ( _d > 0, "#FBBF24", "#F1F5F9" ) ) )
+
+Invoice Days Color =
+VAR _d = [Days Past Due]
+RETURN
+    IF ( _d > 90, "#F87171", IF ( _d > 30, "#FB923C", IF ( _d > 0, "#FBBF24", "#F1F5F9" ) ) )
+
+Utilization Color =
+IF ( [Credit Utilization %] > 1, "#F87171", IF ( [Credit Utilization %] > 0.8, "#FBBF24", "#F1F5F9" ) )
+
+Lowest Balance Color =
+IF ( [Lowest Projected Balance] < [Minimum Cash], "#F87171", "#34D399" )
+
+Weeks Below Color =
+IF ( [Weeks Below Minimum] > 0, "#F87171", "#34D399" )
+
+Net Flow Last Color =
+IF ( [Net Cash Flow Last 13W] < 0, "#F87171", "#34D399" )
+
+Muted Color =
+"#94A3B8"
+
+Net Flow Color =
+IF ( [Net Cash Flow Next 13W] < 0, "#F87171", "#34D399" )

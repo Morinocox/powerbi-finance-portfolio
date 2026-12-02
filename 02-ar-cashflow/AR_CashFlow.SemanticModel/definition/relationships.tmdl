@@ -1,0 +1,29 @@
+relationship FactInvoices_InvoiceDate_DimDate_Date
+	fromColumn: FactInvoices.InvoiceDate
+	toColumn: DimDate.Date
+
+relationship FactInvoices_PaidDate_DimDate_Date
+	isActive: false
+	fromColumn: FactInvoices.PaidDate
+	toColumn: DimDate.Date
+
+relationship FactInvoices_CustomerKey_DimCustomer_CustomerKey
+	fromColumn: FactInvoices.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship FactInvoices_RegionKey_DimRegion_RegionKey
+	fromColumn: FactInvoices.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship FactInvoices_BusinessUnitKey_DimBusinessUnit_BusinessUnitKey
+	fromColumn: FactInvoices.BusinessUnitKey
+	toColumn: DimBusinessUnit.BusinessUnitKey
+
+relationship FactCash_WeekNum_DimWeek_WeekNum
+	fromColumn: FactCash.WeekNum
+	toColumn: DimWeek.WeekNum
+
+relationship FactCash_CategoryKey_DimCashCategory_CategoryKey
+	fromColumn: FactCash.CategoryKey
+	toColumn: DimCashCategory.CategoryKey
+

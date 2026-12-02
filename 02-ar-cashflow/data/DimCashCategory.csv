@@ -1,0 +1,8 @@
+CategoryKey,Category,Direction,CategorySort
+1,Customer collections,Inflow,1
+2,Other inflows,Inflow,2
+3,Suppliers,Outflow,3
+4,Payroll & bonus,Outflow,4
+5,Taxes,Outflow,5
+6,Capex,Outflow,6
+7,Debt service,Outflow,7

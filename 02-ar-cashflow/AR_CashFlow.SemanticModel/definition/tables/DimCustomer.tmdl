@@ -1,0 +1,54 @@
+table DimCustomer
+	lineageTag: 7ab98ec0-5230-4fe4-8781-1b62efe9cb2e
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 50abd8f6-54ec-49c8-ad4e-b17fa17b5d24
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column CustomerName
+		dataType: string
+		lineageTag: 2b0525b9-62ca-4a88-af47-1ff07107d83e
+		sourceColumn: CustomerName
+
+	column Country
+		dataType: string
+		lineageTag: a3ed865d-68c4-4450-b748-131160cbd13b
+		sourceColumn: Country
+
+	column Segment
+		dataType: string
+		lineageTag: 203efd15-b745-4576-9297-e46b61cc4137
+		sourceColumn: Segment
+
+	column PaymentTerms
+		dataType: int64
+		formatString: 0
+		lineageTag: ca217f8f-a139-4b42-b5ff-0131b1d7b3fb
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+	column CreditLimit
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0597fe67-1194-4e06-ae28-3143c217082f
+		summarizeBy: sum
+		sourceColumn: CreditLimit
+
+	column RiskRating
+		dataType: string
+		lineageTag: bda9fd0f-4e11-4f9f-a07e-4bfc8e41bd75
+		sourceColumn: RiskRating
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimCustomer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"CustomerKey", Int64.Type}, {"CustomerName", type text}, {"Country", type text}, {"Segment", type text}, {"PaymentTerms", Int64.Type}, {"CreditLimit", Int64.Type}, {"RiskRating", type text}}, "en-US")
+				in
+				    #"Set data types"
+

@@ -1,0 +1,41 @@
+table DimWeek
+	lineageTag: 09077e4e-8a64-465f-a428-211bfe2bc1f4
+
+	column WeekNum
+		dataType: int64
+		lineageTag: 72753845-c344-4f91-861f-a88795c8e903
+		summarizeBy: none
+		sourceColumn: WeekNum
+
+	column WeekStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9dfc5f91-3646-4070-8256-44bb1e636272
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scenario
+		dataType: string
+		lineageTag: 6a20b1b0-bcd1-4b9c-9e89-cde91064dc37
+		sourceColumn: Scenario
+
+	column WeekLabel
+		dataType: string
+		lineageTag: 7b614131-df34-4aa3-a826-aea5a8713fbd
+		sourceColumn: WeekLabel
+		sortByColumn: WeekNum
+
+	partition DimWeek = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimWeek.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"WeekNum", Int64.Type}, {"WeekStart", type date}, {"Scenario", type text}, {"WeekLabel", type text}}, "en-US")
+				in
+				    #"Set data types"
+

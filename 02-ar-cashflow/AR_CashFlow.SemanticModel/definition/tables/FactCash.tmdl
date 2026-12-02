@@ -1,0 +1,35 @@
+table FactCash
+	lineageTag: 897ab494-2dfe-49d4-8c61-7e4822e20942
+
+	column WeekNum
+		dataType: int64
+		isHidden
+		lineageTag: 986de4ed-1e36-4558-96b1-76a95a18236d
+		summarizeBy: none
+		sourceColumn: WeekNum
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		lineageTag: 9904a783-bbc9-4902-926b-8f57273998c9
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column Amount
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: efd19e6c-eaa6-4495-9a3c-c143346c3d1c
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	partition FactCash = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactCash.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"WeekNum", Int64.Type}, {"CategoryKey", Int64.Type}, {"Amount", type number}}, "en-US")
+				in
+				    #"Set data types"
+

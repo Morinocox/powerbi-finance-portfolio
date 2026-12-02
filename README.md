@@ -24,7 +24,15 @@ root cause, and a full-year outlook.
 comparison · time intelligence · drillthrough · custom dark theme
 → [See the project](01-pnl-variance/)
 
-### 02 · Accounts Receivable & Cash Flow · *coming soon*
+### 02 · Accounts Receivable & 13-Week Cash Forecast
+[![Receivables Command Center](02-ar-cashflow/images/01-ar-overview.png)](02-ar-cashflow/)
+
+Aging, DSO and customer risk for the same distributor (120 customers, 4,374 invoices), plus a 13-week cash
+forecast against a minimum-cash policy. Billing ties to project 01's revenue, so both reports tell one story.
+
+**Key techniques:** point-in-time AR balances · role-playing date with `USERELATIONSHIP` · dynamic aging buckets ·
+DSO vs target · running cash balance with funding gap · credit-limit risk · drillthrough
+→ [See the project](02-ar-cashflow/)
 
 ### 03 · Sales Performance & Forecast · *coming soon*
 
@@ -39,6 +47,7 @@ Power BI Desktop (PBIP / TMDL / PBIR) · DAX · Power Query (M) · Python (panda
 ```
 powerbi-finance-portfolio/
 ├── 01-pnl-variance/     P&L performance & variance analysis
+├── 02-ar-cashflow/      accounts receivable & 13-week cash forecast
 ├── theme/               shared Power BI theme (Andes Dark Fintech)
 └── README.md
 ```

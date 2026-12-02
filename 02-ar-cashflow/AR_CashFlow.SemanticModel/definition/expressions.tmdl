@@ -1,0 +1,6 @@
+/// Folder containing the CSV files
+expression DataFolder = "C:\Users\Lenovo\Documents\03. Miguel\04. Claude Dashboard Portfolio\powerbi-finance-portfolio\02-ar-cashflow\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c9764199-8671-4802-a642-7095db8b770c
+
+	annotation PBI_ResultType = Text
+

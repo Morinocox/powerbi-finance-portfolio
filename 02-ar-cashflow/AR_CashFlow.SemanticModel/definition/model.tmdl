@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FactInvoices","FactCash","DimCustomer","DimRegion","DimBusinessUnit","DimAgingBucket","DimWeek","DimCashCategory","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table FactInvoices
+ref table FactCash
+ref table DimCustomer
+ref table DimRegion
+ref table DimBusinessUnit
+ref table DimDate
+ref table DimAgingBucket
+ref table DimWeek
+ref table DimCashCategory
+ref table _Measures
+

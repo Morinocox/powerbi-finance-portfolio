@@ -1,0 +1,62 @@
+table DimDate
+	lineageTag: 3c97da8b-43c7-4181-8c7d-2d68d77d3cea
+	dataCategory: Time
+
+	column Date
+		isUnique
+		formatString: yyyy-mm-dd
+		lineageTag: eeaa1f38-99d7-4d15-9050-c0ecdb80dc38
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		lineageTag: f14acc3c-45c0-442d-938e-b9d31711d75f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		lineageTag: 69c70fdd-fabb-4182-a558-066fce092808
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column MonthNum
+		isHidden
+		lineageTag: 1624cc36-9df8-4e67-a35e-7bf7ac9bcc86
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNum]
+
+	column Month
+		lineageTag: 86d3378d-c2dd-42b4-943e-d9e0db031a64
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNum
+
+	column YearMonth
+		lineageTag: 1d5bf11a-66f1-49e5-ab10-862698e4c773
+		isNameInferred
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthNum
+
+	column YearMonthNum
+		isHidden
+		lineageTag: 45cd5577-7ddc-4ce4-abb2-0712960e788d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthNum]
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "MonthNum", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+				    "YearMonthNum", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+

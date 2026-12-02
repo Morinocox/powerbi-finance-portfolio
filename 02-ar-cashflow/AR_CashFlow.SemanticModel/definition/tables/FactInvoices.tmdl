@@ -1,0 +1,80 @@
+table FactInvoices
+	lineageTag: b1d37a3a-6e46-4f7e-86ac-d730f680cf95
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 9394db7f-16c5-4288-83e6-eeb2453af27b
+		sourceColumn: InvoiceID
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 69f8d57e-918d-4f25-a32f-96474509aaa9
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 03a9d8fe-d632-4dcd-8bf2-f8e9ef91259a
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: ec94d298-52b1-4115-9a8c-d00c752adc1b
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: cea71251-afba-4d14-a901-f92f199367be
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f3ae18b8-470d-4020-9053-f43dd9af3e47
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c8bd870b-bb19-4125-b35e-4950d80ce7c6
+		summarizeBy: none
+		sourceColumn: PaidDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 533e1a1c-41dd-4a6f-ac66-55918c9a930b
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	partition FactInvoices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactInvoices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"InvoiceID", type text}, {"CustomerKey", Int64.Type}, {"RegionKey", Int64.Type}, {"BusinessUnitKey", Int64.Type}, {"InvoiceDate", type date}, {"DueDate", type date}, {"PaidDate", type date}, {"Amount", type number}}, "en-US")
+				in
+				    #"Set data types"
+
