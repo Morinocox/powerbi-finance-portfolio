@@ -1,0 +1,32 @@
+relationship FactSales_InvoiceDate_DimDate
+	fromColumn: FactSales.InvoiceDate
+	toColumn: DimDate.Date
+
+relationship FactSales_CustomerSK_DimCustomer
+	fromColumn: FactSales.CustomerSK
+	toColumn: DimCustomer.CustomerSK
+
+relationship FactSales_ProductKey_DimProduct
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship FactSales_RegionKey_DimRegion
+	fromColumn: FactSales.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship FactSales_BusinessUnitKey_DimBusinessUnit
+	fromColumn: FactSales.BusinessUnitKey
+	toColumn: DimBusinessUnit.BusinessUnitKey
+
+relationship FactSalesPlan_MonthStart_DimDate
+	fromColumn: FactSalesPlan.MonthStart
+	toColumn: DimDate.Date
+
+relationship FactSalesPlan_RegionKey_DimRegion
+	fromColumn: FactSalesPlan.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship FactSalesPlan_BusinessUnitKey_DimBusinessUnit
+	fromColumn: FactSalesPlan.BusinessUnitKey
+	toColumn: DimBusinessUnit.BusinessUnitKey
+

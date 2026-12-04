@@ -1,0 +1,60 @@
+table FactSalesPlan
+	lineageTag: 4685fecd-6b1c-4d47-bf6f-3645f5c37fbd
+
+	column Scenario
+		dataType: string
+		lineageTag: f3386faf-8b74-4186-b41f-e8d8f75407e6
+		sourceColumn: Scenario
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2d2a5c27-667a-4131-9de9-0151ea797242
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 4ceaff1c-f558-45ab-936d-71784d799594
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: a2e7f135-0645-42d0-ae7a-9c7b63935b55
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column Revenue
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: b74cdc63-2e56-4ad0-98f5-52f03b17ab90
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	column COGS
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: e516ac11-b552-457e-9cfc-27cfb2f3f591
+		summarizeBy: sum
+		sourceColumn: COGS
+
+	partition FactSalesPlan = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "FactSalesPlan"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"Scenario", type text}, {"MonthStart", type date}, {"RegionKey", Int64.Type}, {"BusinessUnitKey", Int64.Type}, {"Revenue", type number}, {"COGS", type number}})
+				in
+				    #"Set data types"
+

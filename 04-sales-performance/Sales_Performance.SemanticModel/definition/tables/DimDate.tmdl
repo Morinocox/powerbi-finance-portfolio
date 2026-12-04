@@ -1,0 +1,70 @@
+table DimDate
+	lineageTag: 215c553e-9b67-4160-ba41-2129a5462375
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-mm-dd
+		lineageTag: 9d8dc053-0b1d-42b9-9941-0c5ed04e9448
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 70847d8e-9a55-499a-9c8f-c16a6cae22fa
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 882f0d6e-4ba4-4759-9043-c3afc9783338
+		sourceColumn: Quarter
+
+	column MonthNum
+		dataType: int64
+		isHidden
+		lineageTag: b328fb0a-3132-4c5a-8b88-080c1f4bf60a
+		summarizeBy: none
+		sourceColumn: MonthNum
+
+	column MonthName
+		dataType: string
+		lineageTag: bb01bdb4-4acf-42c9-bb17-9b4b301f8618
+		sourceColumn: MonthName
+		sortByColumn: MonthNum
+
+	column YearMonth
+		dataType: string
+		lineageTag: fec333b1-bfc0-468b-9b41-a0e4d5a29903
+		sourceColumn: YearMonth
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ca647163-a062-4688-a909-065bc84005e3
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DimDate"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNum", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"MonthStart", type date}})
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Table
+

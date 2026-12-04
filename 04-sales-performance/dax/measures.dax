@@ -1,0 +1,628 @@
+// Sales Performance — all DAX measures (table _Measures)
+
+Last Sales Date =
+CALCULATE ( MAX ( FactSales[InvoiceDate] ), REMOVEFILTERS () )
+
+As Of Date =
+VAR _last = [Last Sales Date]
+RETURN
+    IF ( MIN ( DimDate[Date] ) > _last, BLANK (), MIN ( MAX ( DimDate[Date] ), _last ) )
+
+Revenue =
+SUM ( FactSales[NetAmount] )
+
+Gross Sales =
+SUM ( FactSales[GrossAmount] )
+
+Discount % =
+1 - DIVIDE ( [Revenue], [Gross Sales] )
+
+COGS =
+SUM ( FactSales[CostAmount] )
+
+Gross Margin =
+[Revenue] - [COGS]
+
+Gross Margin % =
+DIVIDE ( [Gross Margin], [Revenue] )
+
+Units =
+SUM ( FactSales[Quantity] )
+
+Orders =
+DISTINCTCOUNT ( FactSales[InvoiceID] )
+
+Customers =
+COUNTROWS ( SUMMARIZE ( FactSales, DimCustomer[CustomerCode] ) )
+
+Avg Order Value =
+DIVIDE ( [Revenue], [Orders] )
+
+Lines Loaded =
+CALCULATE ( COUNTROWS ( FactSales ), REMOVEFILTERS () )
+
+Revenue PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [Revenue],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+Gross Margin PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [Gross Margin],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+Units PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [Units],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+Customers PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [Customers],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+COGS PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [COGS],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+Orders PY =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE (
+        [Orders],
+        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+        REMOVEFILTERS ( DimDate )
+    )
+
+Gross Margin % PY =
+DIVIDE ( [Gross Margin PY], [Revenue PY] )
+
+Revenue vs PY % =
+DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+
+Units vs PY % =
+DIVIDE ( [Units] - [Units PY], [Units PY] )
+
+Customers vs PY % =
+DIVIDE ( [Customers] - [Customers PY], [Customers PY] )
+
+Gross Margin vs PY % =
+DIVIDE ( [Gross Margin] - [Gross Margin PY], [Gross Margin PY] )
+
+GM % vs PY pp =
+IF ( NOT ISBLANK ( [Revenue PY] ), ( [Gross Margin %] - [Gross Margin % PY] ) * 100 )
+
+Revenue Change =
+[Revenue] - [Revenue PY]
+
+Selected Metric =
+SWITCH (
+    SELECTEDVALUE ( DimMetric[Metric], "Revenue" ),
+    "Gross margin", [Gross Margin],
+    "Units", [Units],
+    [Revenue]
+)
+
+Selected Metric PY =
+SWITCH (
+    SELECTEDVALUE ( DimMetric[Metric], "Revenue" ),
+    "Gross margin", [Gross Margin PY],
+    "Units", [Units PY],
+    [Revenue PY]
+)
+
+Selected vs PY % =
+DIVIDE ( [Selected Metric] - [Selected Metric PY], [Selected Metric PY] )
+
+Trend Title =
+SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by month · this year vs last year"
+
+Country Title =
+SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by country"
+
+Category Title =
+SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by product category"
+
+Price Effect =
+VAR _t =
+    ADDCOLUMNS (
+        VALUES ( DimProduct[ProductKey] ),
+        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+    )
+VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+RETURN
+    SUMX ( _common, [@r] - [@q] * DIVIDE ( [@rp], [@qp] ) )
+
+Volume Effect =
+VAR _t =
+    ADDCOLUMNS (
+        VALUES ( DimProduct[ProductKey] ),
+        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+    )
+VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+VAR _q = SUMX ( _common, [@q] )
+VAR _qp = SUMX ( _common, [@qp] )
+RETURN
+    SUMX ( _common, [@rp] ) * ( DIVIDE ( _q, _qp ) - 1 )
+
+Mix Effect =
+VAR _t =
+    ADDCOLUMNS (
+        VALUES ( DimProduct[ProductKey] ),
+        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+    )
+VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+VAR _vm = SUMX ( _common, ( [@q] - [@qp] ) * DIVIDE ( [@rp], [@qp] ) )
+RETURN
+    _vm - [Volume Effect]
+
+New Products Effect =
+SUMX (
+    FILTER ( ADDCOLUMNS ( VALUES ( DimProduct[ProductKey] ), "@q", [Units], "@qp", [Units PY] ), [@q] > 0 && NOT ( [@qp] > 0 ) ),
+    [Revenue]
+)
+
+Discontinued Effect =
+- SUMX (
+    FILTER ( ADDCOLUMNS ( VALUES ( DimProduct[ProductKey] ), "@q", [Units], "@qp", [Units PY] ), [@qp] > 0 && NOT ( [@q] > 0 ) ),
+    [Revenue PY]
+)
+
+Bridge Value =
+SWITCH (
+    SELECTEDVALUE ( DimBridge[StepKey] ),
+    1, [Revenue PY],
+    2, [Price Effect],
+    3, [Volume Effect],
+    4, [Mix Effect],
+    5, [New Products Effect],
+    6, [Discontinued Effect]
+)
+
+Price Change % =
+DIVIDE ( [Price Effect], [Revenue] - [Price Effect] )
+
+Price Effect % PY =
+DIVIDE ( [Price Effect], [Revenue PY] )
+
+Volume Effect % PY =
+DIVIDE ( [Volume Effect], [Revenue PY] )
+
+Mix Effect % PY =
+DIVIDE ( [Mix Effect], [Revenue PY] )
+
+First Purchase =
+CALCULATE ( MIN ( FactSales[InvoiceDate] ), REMOVEFILTERS ( DimDate ) )
+
+New Customers =
+VAR _start = MIN ( DimDate[Date] )
+VAR _end = [As Of Date]
+RETURN
+    COUNTROWS (
+        FILTER (
+            SUMMARIZE ( FactSales, DimCustomer[CustomerCode] ),
+            VAR _fp = [First Purchase]
+            RETURN _fp >= _start && _fp <= _end
+        )
+    ) + 0
+
+Revenue L3M =
+VAR _f = [As Of Date]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            [Revenue],
+            REMOVEFILTERS ( DimDate ),
+            FactSales[InvoiceDate] > EDATE ( _f, -3 ),
+            FactSales[InvoiceDate] <= _f
+        )
+    )
+
+Revenue P3M =
+VAR _f = [As Of Date]
+RETURN
+    IF (
+        NOT ISBLANK ( _f ),
+        CALCULATE (
+            [Revenue],
+            REMOVEFILTERS ( DimDate ),
+            FactSales[InvoiceDate] > EDATE ( _f, -6 ),
+            FactSales[InvoiceDate] <= EDATE ( _f, -3 )
+        )
+    )
+
+L3M vs P3M % =
+DIVIDE ( [Revenue L3M] - [Revenue P3M], [Revenue P3M] )
+
+At Risk Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( DimCustomer[CustomerCode] ),
+        [Revenue P3M] >= 50000 && [Revenue L3M] < 0.4 * [Revenue P3M]
+    )
+) + 0
+
+Customer Status =
+VAR _l = [Revenue L3M]
+VAR _p = [Revenue P3M]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( _l ) && ISBLANK ( _p ), BLANK (),
+        _p >= 50000 && _l < 0.4 * _p, "At risk",
+        _l > 1.2 * _p, "Growing",
+        _l < 0.8 * _p, "Slowing",
+        "Stable"
+    )
+
+Top 10 Share % =
+VAR _all = CALCULATE ( [Revenue], ALLSELECTED ( DimCustomer ) )
+VAR _top = SUMX ( TOPN ( 10, ALLSELECTED ( DimCustomer[CustomerName] ), [Revenue] ), [Revenue] )
+RETURN
+    DIVIDE ( _top, _all )
+
+Account Managers =
+DISTINCTCOUNT ( DimCustomer[AccountManager] )
+
+Budget Revenue =
+CALCULATE ( SUM ( FactSalesPlan[Revenue] ), FactSalesPlan[Scenario] = "Budget" )
+
+Budget COGS =
+CALCULATE ( SUM ( FactSalesPlan[COGS] ), FactSalesPlan[Scenario] = "Budget" )
+
+Forecast Revenue Plan =
+CALCULATE ( SUM ( FactSalesPlan[Revenue] ), FactSalesPlan[Scenario] = "Forecast" )
+
+Forecast COGS Plan =
+CALCULATE ( SUM ( FactSalesPlan[COGS] ), FactSalesPlan[Scenario] = "Forecast" )
+
+Forecast Remaining =
+VAR _last = EOMONTH ( [Last Sales Date], 0 )
+RETURN
+    CALCULATE ( [Forecast Revenue Plan], KEEPFILTERS ( DimDate[Date] > _last ) )
+
+Budget YTD =
+VAR _last = [Last Sales Date]
+RETURN
+    CALCULATE ( [Budget Revenue], KEEPFILTERS ( DimDate[Date] <= _last ) )
+
+Actual vs Budget YTD % =
+DIVIDE ( [Revenue] - [Budget YTD], [Budget YTD] )
+
+Landing =
+[Revenue] + [Forecast Remaining]
+
+Landing vs Budget =
+[Landing] - [Budget Revenue]
+
+Landing vs Budget % =
+DIVIDE ( [Landing vs Budget], [Budget Revenue] )
+
+Landing GM % =
+VAR _last = EOMONTH ( [Last Sales Date], 0 )
+VAR _cogs = [COGS] + CALCULATE ( [Forecast COGS Plan], KEEPFILTERS ( DimDate[Date] > _last ) )
+RETURN
+    DIVIDE ( [Landing] - _cogs, [Landing] )
+
+Budget GM % =
+DIVIDE ( [Budget Revenue] - [Budget COGS], [Budget Revenue] )
+
+Landing GM vs Budget pp =
+IF ( NOT ISBLANK ( [Budget Revenue] ), ( [Landing GM %] - [Budget GM %] ) * 100 )
+
+Actual (chart) =
+IF ( MIN ( DimDate[Date] ) <= [Last Sales Date], [Revenue] )
+
+Forecast (chart) =
+[Forecast Remaining]
+
+Narrative =
+VAR _r = [Revenue]
+VAR _chg = [Revenue vs PY %]
+VAR _p = [Price Effect]
+VAR _v = [Volume Effect]
+VAR _x = [Mix Effect]
+VAR _gm = [Gross Margin %]
+VAR _gmpp = [GM % vs PY pp]
+VAR _cat =
+    CONCATENATEX (
+        TOPN (
+            1,
+            ADDCOLUMNS (
+                VALUES ( DimProduct[Category] ),
+                "@d", DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( DimProduct ) ) )
+                    - DIVIDE ( [Revenue PY], CALCULATE ( [Revenue PY], REMOVEFILTERS ( DimProduct ) ) )
+            ),
+            [@d], DESC
+        ),
+        DimProduct[Category],
+        " and "
+    )
+VAR _drag =
+    TOPN ( 1, ADDCOLUMNS ( VALUES ( DimRegion[Country] ), "@c", [Revenue] - [Revenue PY] ), [@c], ASC )
+VAR _dragC = CONCATENATEX ( _drag, DimRegion[Country], " and " )
+VAR _dragV = MAXX ( _drag, [@c] )
+RETURN
+    IF (
+        ISBLANK ( [Revenue PY] ),
+        "Revenue of " & IF ( _r < 0, "-", "" ) & FORMAT ( ABS ( _r ) / 1e6, "$#,0.00", "en-US" ) & "M" & ". No prior-year data to compare.",
+        "Revenue of " & IF ( _r < 0, "-", "" ) & FORMAT ( ABS ( _r ) / 1e6, "$#,0.00", "en-US" ) & "M" & " is " & IF ( _chg >= 0, "up ", "down " )
+            & FORMAT ( ABS ( _chg ), "0.0%", "en-US" ) & " vs the same period last year. "
+            & "Price added " & IF ( _p < 0, "-", "+" ) & FORMAT ( ABS ( _p ) / 1e6, "$#,0.00", "en-US" ) & "M" & ", volume " & IF ( _v < 0, "-", "+" ) & FORMAT ( ABS ( _v ) / 1e6, "$#,0.00", "en-US" ) & "M"
+            & " and mix " & IF ( _x < 0, "-", "+" ) & FORMAT ( ABS ( _x ) / 1e6, "$#,0.00", "en-US" ) & "M"
+            & IF ( _x < 0, " as sales shifted toward " & _cat, "" ) & ". "
+            & "Gross margin is " & FORMAT ( _gm, "0.0%", "en-US" ) & " ("
+            & FORMAT ( _gmpp, "+0.0;-0.0;0.0", "en-US" ) & " pp)"
+            & IF ( _dragV < 0, ", and " & _dragC & " is the biggest drag (" & IF ( _dragV < 0, "-", "+" ) & FORMAT ( ABS ( _dragV ) / 1e6, "$#,0.00", "en-US" ) & "M" & ").", "." )
+    )
+
+Home Narrative =
+VAR _land = [Landing vs Budget %]
+RETURN
+    "Year to date: " & IF ( [Revenue] < 0, "-", "" ) & FORMAT ( ABS ( [Revenue] ) / 1e6, "$#,0.00", "en-US" ) & "M" & " in sales ("
+        & FORMAT ( [Revenue vs PY %], "+0.0%;-0.0%", "en-US" ) & " vs last year) at "
+        & FORMAT ( [Gross Margin %], "0.0%", "en-US" ) & " gross margin. Year-end landing "
+        & IF ( [Landing] < 0, "-", "" ) & FORMAT ( ABS ( [Landing] ) / 1e6, "$#,0.00", "en-US" ) & "M" & ", " & FORMAT ( ABS ( _land ), "0.0%", "en-US" )
+        & IF ( _land < 0, " below", " above" ) & " budget."
+
+Filter Chips =
+VAR _y = IF ( HASONEVALUE ( DimDate[Year] ), "Year " & VALUES ( DimDate[Year] ), "All years" )
+VAR _bu = IF ( ISFILTERED ( DimBusinessUnit[BusinessUnit] ), CONCATENATEX ( VALUES ( DimBusinessUnit[BusinessUnit] ), DimBusinessUnit[BusinessUnit], ", " ), "All business units" )
+VAR _c = IF ( ISFILTERED ( DimRegion[Country] ), CONCATENATEX ( VALUES ( DimRegion[Country] ), DimRegion[Country], ", " ), "All countries" )
+RETURN
+    "◉ " & _y & "     ◉ " & _bu & "     ◉ " & _c & "     ◉ Metric: " & SELECTEDVALUE ( DimMetric[Metric], "Revenue" )
+
+Title Period =
+"Sales performance · data through " & FORMAT ( [Last Sales Date], "mmm d, yyyy", "en-US" ) & " · USD"
+
+DQ Summary =
+"SQL data quality: " & FORMAT ( SUM ( DataQuality[RowsRejected] ), "#,0" ) & " rows rejected by " & COUNTROWS ( DataQuality ) & " rules · " & FORMAT ( [Lines Loaded], "#,0" ) & " clean lines loaded"
+
+Spark Revenue =
+VAR _last = [Last Sales Date]
+VAR _t =
+    FILTER (
+        ADDCOLUMNS (
+            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+            "@v", [Revenue]
+        ),
+        NOT ISBLANK ( [@v] )
+    )
+VAR _n = COUNTROWS ( _t )
+VAR _first = MINX ( _t, DimDate[MonthStart] )
+VAR _mn = MINX ( _t, [@v] )
+VAR _mx = MAXX ( _t, [@v] )
+VAR _W = 200
+VAR _H = 40
+VAR _pts =
+    ADDCOLUMNS (
+        _t,
+        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+    )
+VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+RETURN
+    IF (
+        _n > 1,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+    )
+
+Spark Gross Margin % =
+VAR _last = [Last Sales Date]
+VAR _t =
+    FILTER (
+        ADDCOLUMNS (
+            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+            "@v", [Gross Margin %]
+        ),
+        NOT ISBLANK ( [@v] )
+    )
+VAR _n = COUNTROWS ( _t )
+VAR _first = MINX ( _t, DimDate[MonthStart] )
+VAR _mn = MINX ( _t, [@v] )
+VAR _mx = MAXX ( _t, [@v] )
+VAR _W = 200
+VAR _H = 40
+VAR _pts =
+    ADDCOLUMNS (
+        _t,
+        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+    )
+VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+RETURN
+    IF (
+        _n > 1,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%23A78BFA' fill-opacity='0.12'/>"
+            & "<polyline points='" & _line & "' fill='none' stroke='%23A78BFA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%23A78BFA'/></svg>"
+    )
+
+Spark Units =
+VAR _last = [Last Sales Date]
+VAR _t =
+    FILTER (
+        ADDCOLUMNS (
+            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+            "@v", [Units]
+        ),
+        NOT ISBLANK ( [@v] )
+    )
+VAR _n = COUNTROWS ( _t )
+VAR _first = MINX ( _t, DimDate[MonthStart] )
+VAR _mn = MINX ( _t, [@v] )
+VAR _mx = MAXX ( _t, [@v] )
+VAR _W = 200
+VAR _H = 40
+VAR _pts =
+    ADDCOLUMNS (
+        _t,
+        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+    )
+VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+RETURN
+    IF (
+        _n > 1,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+    )
+
+Spark Customers =
+VAR _last = [Last Sales Date]
+VAR _t =
+    FILTER (
+        ADDCOLUMNS (
+            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+            "@v", [Customers]
+        ),
+        NOT ISBLANK ( [@v] )
+    )
+VAR _n = COUNTROWS ( _t )
+VAR _first = MINX ( _t, DimDate[MonthStart] )
+VAR _mn = MINX ( _t, [@v] )
+VAR _mx = MAXX ( _t, [@v] )
+VAR _W = 200
+VAR _H = 40
+VAR _pts =
+    ADDCOLUMNS (
+        _t,
+        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+    )
+VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+RETURN
+    IF (
+        _n > 1,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%23A78BFA' fill-opacity='0.12'/>"
+            & "<polyline points='" & _line & "' fill='none' stroke='%23A78BFA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%23A78BFA'/></svg>"
+    )
+
+Spark Selected =
+VAR _last = [Last Sales Date]
+VAR _t =
+    FILTER (
+        ADDCOLUMNS (
+            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+            "@v", [Selected Metric]
+        ),
+        NOT ISBLANK ( [@v] )
+    )
+VAR _n = COUNTROWS ( _t )
+VAR _first = MINX ( _t, DimDate[MonthStart] )
+VAR _mn = MINX ( _t, [@v] )
+VAR _mx = MAXX ( _t, [@v] )
+VAR _W = 200
+VAR _H = 40
+VAR _pts =
+    ADDCOLUMNS (
+        _t,
+        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+    )
+VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+RETURN
+    IF (
+        _n > 1,
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+    )
+
+Color Revenue vs PY =
+IF ( [Revenue vs PY %] < 0, "#F87171", "#34D399" )
+
+Color GM pp =
+IF ( [GM % vs PY pp] < 0, "#F87171", "#34D399" )
+
+Color Units vs PY =
+IF ( [Units vs PY %] < 0, "#F87171", "#34D399" )
+
+Color Customers vs PY =
+IF ( [Customers vs PY %] < 0, "#F87171", "#34D399" )
+
+Color Selected vs PY =
+IF ( [Selected vs PY %] < 0, "#F87171", "#34D399" )
+
+Color Effect =
+VAR _v = SWITCH ( SELECTEDVALUE ( DimBridge[StepKey] ), 2, [Price Effect], 3, [Volume Effect], 4, [Mix Effect], 5, [New Products Effect], 6, [Discontinued Effect] )
+RETURN
+    IF ( _v < 0, "#F87171", "#34D399" )
+
+Color Price =
+IF ( [Price Effect] < 0, "#F87171", "#34D399" )
+
+Color Volume =
+IF ( [Volume Effect] < 0, "#F87171", "#34D399" )
+
+Color Mix =
+IF ( [Mix Effect] < 0, "#F87171", "#34D399" )
+
+Color Change =
+IF ( [Revenue Change] < 0, "#F87171", "#34D399" )
+
+Color Budget YTD =
+IF ( [Actual vs Budget YTD %] < 0, "#F87171", "#34D399" )
+
+Color Landing =
+IF ( [Landing vs Budget %] < 0, "#F87171", "#34D399" )
+
+Color Landing GM =
+IF ( [Landing GM vs Budget pp] < 0, "#F87171", "#34D399" )
+
+Color At Risk =
+IF ( [At Risk Customers] > 0, "#FBBF24", "#34D399" )
+
+Color Status =
+SWITCH ( [Customer Status], "At risk", "#F87171", "Slowing", "#FBBF24", "Growing", "#34D399", "#94A3B8" )
+
+Color L3M =
+VAR _x = [L3M vs P3M %]
+RETURN
+    IF ( _x < -0.5, "#F87171", IF ( _x < -0.2, "#FBBF24", IF ( _x > 0.2, "#34D399", "#F1F5F9" ) ) )

@@ -1,0 +1,24 @@
+table DataQuality
+	lineageTag: 6bb2cae1-2a6e-4449-9540-1ccbbf628eb8
+
+	column RuleName
+		dataType: string
+		lineageTag: 4b0488d8-925b-49d7-8b51-623d3c2ee839
+		sourceColumn: RuleName
+
+	column RowsRejected
+		dataType: int64
+		lineageTag: 3f76ccdf-afe9-4d0f-995e-e79d62d2bb90
+		summarizeBy: sum
+		sourceColumn: RowsRejected
+
+	partition DataQuality = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DataQuality"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"RuleName", type text}, {"RowsRejected", Int64.Type}})
+				in
+				    #"Set data types"
+

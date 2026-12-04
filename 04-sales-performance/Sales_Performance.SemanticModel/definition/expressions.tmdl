@@ -1,0 +1,12 @@
+/// SQL Server instance with the AndesSales database
+expression SqlServer = "localhost\SQLEXPRESS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 85eef78d-bbf4-47bf-a46c-b911094a664a
+
+	annotation PBI_ResultType = Text
+
+/// Database created by the scripts in /sql
+expression SqlDatabase = "AndesSales" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e0f5c6b9-b242-41e5-9001-83aea373fdd0
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,22 @@
+table DimMetric
+	lineageTag: 3f026353-aabf-411c-9e76-6543cbfc8814
+
+	column MetricKey
+		dataType: int64
+		isHidden
+		lineageTag: cb90984e-3528-43b2-a07c-2681f7e6dd1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MetricKey]
+
+	column Metric
+		dataType: string
+		lineageTag: 410e6713-6f9a-4d74-8dca-d0f895023a39
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: MetricKey
+
+	partition DimMetric = calculated
+		mode: import
+		source = DATATABLE ( "MetricKey", INTEGER, "Metric", STRING, { { 1, "Revenue" }, { 2, "Gross margin" }, { 3, "Units" } } )
+

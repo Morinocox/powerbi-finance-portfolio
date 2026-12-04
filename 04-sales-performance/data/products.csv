@@ -1,0 +1,41 @@
+ProductKey,ProductCode,ProductName,Category,BusinessUnitKey,UnitOfMeasure,ListPrice2024
+1,PV-101,"Centrifugal pump 2""",Centrifugal pumps,1,unit,2850
+2,PV-102,"Centrifugal pump 4""",Centrifugal pumps,1,unit,5400
+3,PV-103,"Multistage pump 6""",Centrifugal pumps,1,unit,12800
+4,PV-111,Submersible pump 1.5 HP,Submersible pumps,1,unit,1950
+5,PV-112,Submersible pump 5 HP,Submersible pumps,1,unit,4300
+6,PV-113,Slurry pump 10 HP,Submersible pumps,1,unit,9900
+7,PV-121,"Gate valve 2""",Industrial valves,1,unit,420
+8,PV-122,"Gate valve 6""",Industrial valves,1,unit,1380
+9,PV-123,"Ball valve 1""",Industrial valves,1,unit,95
+10,PV-124,"Ball valve 4""",Industrial valves,1,unit,640
+11,PV-125,"Butterfly valve 8""",Industrial valves,1,unit,1120
+12,PV-131,"Control valve 2"" pneumatic",Control valves,1,unit,3650
+13,PV-132,"Control valve 4"" electric",Control valves,1,unit,7200
+14,PV-141,Mechanical seal kit,Spare parts,1,kit,180
+15,PV-142,Impeller replacement,Spare parts,1,unit,760
+16,PV-143,Gasket set,Spare parts,1,set,38
+17,SE-201,Nitrile work gloves (box 12),PPE consumables,2,box,24
+18,SE-202,Safety glasses,PPE consumables,2,unit,9
+19,SE-203,Hard hat class E,PPE consumables,2,unit,32
+20,SE-204,Earplugs (box 200),PPE consumables,2,box,46
+21,SE-205,High-visibility vest,PPE consumables,2,unit,14
+22,SE-211,Half-face respirator,Respiratory,2,unit,58
+23,SE-212,Filter cartridges (pair),Respiratory,2,pair,22
+24,SE-213,SCBA breathing apparatus,Respiratory,2,unit,3900
+25,SE-221,Full-body harness,Fall protection,2,unit,210
+26,SE-222,Self-retracting lifeline,Fall protection,2,unit,690
+27,SE-223,Anchor point kit,Fall protection,2,kit,340
+28,SE-231,4-gas portable detector,Gas detection,2,unit,980
+29,SE-232,Fixed gas detection station,Gas detection,2,unit,6800
+30,SE-233,Calibration gas cylinder,Gas detection,2,unit,145
+31,SE-241,Lockout/tagout station,Lockout & signage,2,kit,420
+32,SE-242,Safety signage pack,Lockout & signage,2,pack,65
+33,FS-301,Pump installation,Installation,3,hour,95
+34,FS-302,Valve commissioning,Installation,3,hour,105
+35,FS-311,Preventive maintenance visit,Maintenance,3,visit,850
+36,FS-312,Annual maintenance contract,Maintenance,3,month,2400
+37,FS-321,Safety inspection & certification,Inspection,3,visit,1250
+38,FS-322,Gas detector calibration service,Inspection,3,unit,120
+39,FS-331,Emergency repair,Emergency repair,3,hour,145
+40,FS-341,Operator safety training,Training,3,day,1400

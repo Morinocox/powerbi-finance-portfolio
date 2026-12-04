@@ -1,0 +1,121 @@
+CustomerCode,CustomerName,Country
+C0001,Metalúrgica Norteña S.A.,Argentina
+C0002,Petroquímica Serrana S.A.,Argentina
+C0003,Metalúrgica Serrana S.A.,Argentina
+C0004,Construcciones Patagónica S.A.,Argentina
+C0005,Papelera Austral S.A.,Argentina
+C0006,Minera Norteña S.A.,Argentina
+C0007,Metalúrgica Cuyana S.A.,Argentina
+C0008,Frigorífico del Plata S.A.,Argentina
+C0009,Papelera Pampeana S.A.,Argentina
+C0010,Agroindustrias Serrana S.A.,Argentina
+C0011,Petroquímica del Litoral S.A.,Argentina
+C0012,Metalúrgica del Plata S.A.,Argentina
+C0013,Construcciones Cuyana S.A.,Argentina
+C0014,Energía Andina S.A.,Argentina
+C0015,Petroquímica Andina S.A.,Argentina
+C0016,Frigorífico Austral S.A.,Argentina
+C0017,Energía Austral S.A.,Argentina
+C0018,Construcciones Andina S.A.,Argentina
+C0019,Frigorífico Cuyana S.A.,Argentina
+C0020,Energía Pampeana S.A.,Argentina
+C0021,Siderúrgica Cuyana S.A.,Argentina
+C0022,Energía del Sur S.A.,Argentina
+C0023,Construcciones Austral S.A.,Argentina
+C0024,Agroindustrias Patagónica S.A.,Argentina
+C0025,Siderúrgica del Plata S.A.,Argentina
+C0026,Minera del Sur S.A.,Argentina
+C0027,Química del Plata S.A.,Argentina
+C0028,Frigorífico del Litoral S.A.,Argentina
+C0029,Energía del Litoral S.A.,Argentina
+C0030,Siderúrgica Austral S.A.,Argentina
+C0031,Frigorífico Norteña S.A.,Argentina
+C0032,Química Cuyana S.A.,Argentina
+C0033,Construcciones Norteña S.A.,Argentina
+C0034,Siderúrgica del Litoral S.A.,Argentina
+C0035,Constructora del Pacífico SpA,Chile
+C0036,Energía Biobío SpA,Chile
+C0037,Sanitaria Atacama SpA,Chile
+C0038,Fundición Magallanes SpA,Chile
+C0039,Química Cordillera SpA,Chile
+C0040,Viña Industrial Atacama SpA,Chile
+C0041,Pesquera Valle Central SpA,Chile
+C0042,Química Biobío SpA,Chile
+C0043,Sanitaria Austral SpA,Chile
+C0044,Viña Industrial Valle Central SpA,Chile
+C0045,Sanitaria Cordillera SpA,Chile
+C0046,Puerto Los Andes SpA,Chile
+C0047,Constructora del Norte SpA,Chile
+C0048,Constructora Magallanes SpA,Chile
+C0049,Constructora Biobío SpA,Chile
+C0050,Pesquera Austral SpA,Chile
+C0051,Viña Industrial del Norte SpA,Chile
+C0052,Energía del Pacífico SpA,Chile
+C0053,Puerto Maule SpA,Chile
+C0054,Fundición Valle Central SpA,Chile
+C0055,Energía Maule SpA,Chile
+C0056,Puerto del Norte SpA,Chile
+C0057,Puerto Biobío SpA,Chile
+C0058,Viña Industrial Magallanes SpA,Chile
+C0059,Constructora Maule SpA,Chile
+C0060,Sanitaria Maule SpA,Chile
+C0061,Construtora Atlântica Ltda.,Brazil
+C0062,Siderúrgica Amazônia Ltda.,Brazil
+C0063,Saneamento Paranaense Ltda.,Brazil
+C0064,Metalúrgica Paulista Ltda.,Brazil
+C0065,Siderúrgica do Sul Ltda.,Brazil
+C0066,Celulose Paulista Ltda.,Brazil
+C0067,Metalúrgica Gaúcha Ltda.,Brazil
+C0068,Siderúrgica Atlântica Ltda.,Brazil
+C0069,Energia do Sul Ltda.,Brazil
+C0070,Petroquímica Amazônia Ltda.,Brazil
+C0071,Energia Cerrado Ltda.,Brazil
+C0072,Saneamento Amazônia Ltda.,Brazil
+C0073,Metalúrgica Cerrado Ltda.,Brazil
+C0074,Química Mineira Ltda.,Brazil
+C0075,Celulose Cerrado Ltda.,Brazil
+C0076,Celulose Bahiana Ltda.,Brazil
+C0077,Mineração Gaúcha Ltda.,Brazil
+C0078,Energia Amazônia Ltda.,Brazil
+C0079,Química do Sul Ltda.,Brazil
+C0080,Celulose do Vale Ltda.,Brazil
+C0081,Agroindústria Cerrado Ltda.,Brazil
+C0082,Química do Vale Ltda.,Brazil
+C0083,Siderúrgica do Vale Ltda.,Brazil
+C0084,Petroquímica Paranaense Ltda.,Brazil
+C0085,Saneamento Gaúcha Ltda.,Brazil
+C0086,Energia Paulista Ltda.,Brazil
+C0087,Energia Paranaense Ltda.,Brazil
+C0088,Metalúrgica do Sul Ltda.,Brazil
+C0089,Metalúrgica Bahiana Ltda.,Brazil
+C0090,Metalúrgica Paranaense Ltda.,Brazil
+C0091,Aceros del Bajío S.A. de C.V.,Mexico
+C0092,Cementos Sonora S.A. de C.V.,Mexico
+C0093,Química del Golfo S.A. de C.V.,Mexico
+C0094,Automotriz Azteca S.A. de C.V.,Mexico
+C0095,Petroquímica Azteca S.A. de C.V.,Mexico
+C0096,Grupo Petrolero Huasteca S.A. de C.V.,Mexico
+C0097,Embotelladora Norteña S.A. de C.V.,Mexico
+C0098,Energía Norteña S.A. de C.V.,Mexico
+C0099,Agroindustrial Monterrey S.A. de C.V.,Mexico
+C0100,Embotelladora Azteca S.A. de C.V.,Mexico
+C0101,Cementos del Bajío S.A. de C.V.,Mexico
+C0102,Cementos Potosina S.A. de C.V.,Mexico
+C0103,Aceros del Golfo S.A. de C.V.,Mexico
+C0104,Constructora Norteña S.A. de C.V.,Mexico
+C0105,Cementos Monterrey S.A. de C.V.,Mexico
+C0106,Petroquímica Potosina S.A. de C.V.,Mexico
+C0107,Química Potosina S.A. de C.V.,Mexico
+C0108,Aceros Sonora S.A. de C.V.,Mexico
+C0109,Aceros Sierra Madre S.A. de C.V.,Mexico
+C0110,Agroindustrial Occidente S.A. de C.V.,Mexico
+C0111,Química Azteca S.A. de C.V.,Mexico
+C0112,Agroindustrial Azteca S.A. de C.V.,Mexico
+C0113,Aceros Occidente S.A. de C.V.,Mexico
+C0114,Química Sierra Madre S.A. de C.V.,Mexico
+C0115,Agroindustrial del Bajío S.A. de C.V.,Mexico
+C0116,Constructora Potosina S.A. de C.V.,Mexico
+C0117,Embotelladora Occidente S.A. de C.V.,Mexico
+C0118,Constructora Monterrey S.A. de C.V.,Mexico
+C0119,Petroquímica del Golfo S.A. de C.V.,Mexico
+C0120,Energía Yucatán S.A. de C.V.,Mexico

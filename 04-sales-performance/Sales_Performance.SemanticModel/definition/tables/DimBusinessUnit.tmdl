@@ -1,0 +1,25 @@
+table DimBusinessUnit
+	lineageTag: 80aedaf6-ffeb-4eb7-b0da-489f72667d7d
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: d623c0e9-9198-4b43-ba85-0ca2a3446e44
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column BusinessUnit
+		dataType: string
+		lineageTag: e6fbf3c8-759e-4b69-a264-c61cc5ae9bc6
+		sourceColumn: BusinessUnit
+
+	partition DimBusinessUnit = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DimBusinessUnit"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"BusinessUnitKey", Int64.Type}, {"BusinessUnit", type text}})
+				in
+				    #"Set data types"
+

@@ -1,0 +1,84 @@
+table DimCustomer
+	lineageTag: 186e30d7-6e63-409b-ac8a-2579a8c3f499
+
+	column CustomerSK
+		dataType: int64
+		isHidden
+		lineageTag: 4e22271b-1bf1-468f-88ed-bf84b32e9bed
+		summarizeBy: none
+		sourceColumn: CustomerSK
+
+	column CustomerCode
+		dataType: string
+		lineageTag: 02928c5b-54fc-4f71-a107-04c6135d82d2
+		sourceColumn: CustomerCode
+
+	column CustomerName
+		dataType: string
+		lineageTag: d40cae6f-c1e8-420f-8716-d1c013f69a78
+		sourceColumn: CustomerName
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: ec1a6b38-3fb5-48bc-81ac-91771726f8a4
+		sourceColumn: Country
+
+	column Segment
+		dataType: string
+		lineageTag: 5e107576-a83e-4e03-97cf-8d94276ffcda
+		sourceColumn: Segment
+
+	column AccountManager
+		dataType: string
+		lineageTag: d31165ab-f410-431b-b317-bf68e9d18215
+		sourceColumn: AccountManager
+
+	column PaymentTerms
+		dataType: int64
+		formatString: 0
+		lineageTag: b3d1531a-e070-49d5-b7a2-964cdfa8b7f2
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+	column ValidFrom
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 943de32c-a86d-4489-986b-7f24382fd148
+		summarizeBy: none
+		sourceColumn: ValidFrom
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValidTo
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 08b2a8e5-2429-42d7-bcfc-0d52108fe3eb
+		summarizeBy: none
+		sourceColumn: ValidTo
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCurrent
+		dataType: int64
+		isHidden
+		lineageTag: a5edd490-c875-41d8-8e89-b1548cfb68e7
+		summarizeBy: none
+		sourceColumn: IsCurrent
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DimCustomer"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"CustomerSK", Int64.Type}, {"CustomerCode", type text}, {"CustomerName", type text}, {"Country", type text}, {"Segment", type text}, {"AccountManager", type text}, {"PaymentTerms", Int64.Type}, {"ValidFrom", type date}, {"ValidTo", type date}, {"IsCurrent", Int64.Type}})
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Exception
+

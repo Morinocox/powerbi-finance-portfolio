@@ -1,0 +1,96 @@
+table FactSales
+	lineageTag: f01a4b3e-3d1e-4da2-b212-becd2394a8f5
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 484f3453-2eee-453a-b6f4-33a534b90b02
+		sourceColumn: InvoiceID
+
+	column LineNumber
+		dataType: int64
+		isHidden
+		lineageTag: 3e614b44-d646-4c34-8a8b-b33a1703d0c4
+		summarizeBy: none
+		sourceColumn: LineNumber
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d1e8cecc-12eb-4305-a87c-54ab65eb497b
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerSK
+		dataType: int64
+		isHidden
+		lineageTag: 87ebaf59-f860-4511-9ff7-d002079cb145
+		summarizeBy: none
+		sourceColumn: CustomerSK
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 384316e1-24dd-4266-a446-e05aebf0af39
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 0689274f-e5c8-4988-8ab6-ef9a151ad59e
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: 4e956244-aaaa-4294-b36a-f7259e2e42e2
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8bb6ca39-6545-45f7-8f5b-1a1f8ea074e5
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column GrossAmount
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 3af51e28-7efd-4d20-b071-106dd4df375c
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+	column NetAmount
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 8fa399eb-e4a2-4995-b384-6c12b53a5b72
+		summarizeBy: sum
+		sourceColumn: NetAmount
+
+	column CostAmount
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 668c9942-3971-4abf-96b6-58d7b67ad9d7
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "FactSales"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"InvoiceID", type text}, {"LineNumber", Int64.Type}, {"InvoiceDate", type date}, {"CustomerSK", Int64.Type}, {"ProductKey", Int64.Type}, {"RegionKey", Int64.Type}, {"BusinessUnitKey", Int64.Type}, {"Quantity", Int64.Type}, {"GrossAmount", type number}, {"NetAmount", type number}, {"CostAmount", type number}})
+				in
+				    #"Set data types"
+

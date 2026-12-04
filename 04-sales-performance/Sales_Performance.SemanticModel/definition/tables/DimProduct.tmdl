@@ -1,0 +1,47 @@
+table DimProduct
+	lineageTag: 2de5f355-0a40-45c1-8c77-21c4f1405b4a
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: da5dd337-e006-479d-b7ae-e89dc2a739fb
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ProductCode
+		dataType: string
+		lineageTag: 2fe5812f-e86d-40c2-ad20-2b424b4b5506
+		sourceColumn: ProductCode
+
+	column ProductName
+		dataType: string
+		lineageTag: cf284c03-5d6a-48e3-bd03-e2f66265ea00
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: 7de7c71f-cf8b-4b27-b292-570bbf6cab34
+		sourceColumn: Category
+
+	column BusinessUnitKey
+		dataType: int64
+		isHidden
+		lineageTag: a6ab2972-8c82-4a74-a93c-161e628d3eb9
+		summarizeBy: none
+		sourceColumn: BusinessUnitKey
+
+	column UnitOfMeasure
+		dataType: string
+		lineageTag: a7f6bb85-fe38-4e4a-89d8-bb41e011ef56
+		sourceColumn: UnitOfMeasure
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DimProduct"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"ProductKey", Int64.Type}, {"ProductCode", type text}, {"ProductName", type text}, {"Category", type text}, {"BusinessUnitKey", Int64.Type}, {"UnitOfMeasure", type text}})
+				in
+				    #"Set data types"
+

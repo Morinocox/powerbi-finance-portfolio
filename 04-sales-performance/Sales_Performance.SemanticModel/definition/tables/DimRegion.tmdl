@@ -1,0 +1,30 @@
+table DimRegion
+	lineageTag: a03a75cb-73d7-47fa-b178-2ff9849ed58f
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: b594416f-a17e-4603-bb1a-4dc1181fb262
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column Country
+		dataType: string
+		lineageTag: ba3ef570-b013-4a72-8100-c65e038e23d5
+		sourceColumn: Country
+
+	column Cluster
+		dataType: string
+		lineageTag: bcca11e5-bfb4-42c4-9b0c-5bdebdfb3424
+		sourceColumn: Cluster
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    View = Source{[Schema = "rpt", Item = "DimRegion"]}[Data],
+				    #"Set data types" = Table.TransformColumnTypes(View, {{"RegionKey", Int64.Type}, {"Country", type text}, {"Cluster", type text}})
+				in
+				    #"Set data types"
+

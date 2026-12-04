@@ -1,0 +1,22 @@
+table DimBridge
+	lineageTag: 62162754-4a8f-4c29-a757-08851b251e4c
+
+	column StepKey
+		dataType: int64
+		isHidden
+		lineageTag: 87b4a4a2-cc55-4aa5-a12c-823e8f832e82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StepKey]
+
+	column Step
+		dataType: string
+		lineageTag: eaaedd0d-e38a-4291-89b0-9dcb6e05a6c0
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: StepKey
+
+	partition DimBridge = calculated
+		mode: import
+		source = DATATABLE ( "StepKey", INTEGER, "Step", STRING, { { 1, "Prior year" }, { 2, "Price" }, { 3, "Volume" }, { 4, "Mix" }, { 5, "New products" }, { 6, "Discontinued" } } )
+

@@ -1,0 +1,857 @@
+table _Measures
+	lineageTag: d30c4347-122b-4ef2-b33b-659a6e2bf8c8
+
+	measure 'Last Sales Date' = CALCULATE ( MAX ( FactSales[InvoiceDate] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: Base
+		lineageTag: c16b794c-cfe6-4427-8fd0-cd79cad36140
+
+	measure 'As Of Date' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    IF ( MIN ( DimDate[Date] ) > _last, BLANK (), MIN ( MAX ( DimDate[Date] ), _last ) )
+		formatString: yyyy-mm-dd
+		displayFolder: Base
+		lineageTag: ee44903d-f8ab-4495-a00c-8521f29cfe16
+
+	/// Net sales (after discounts). Ties to project 01 net revenue.
+	measure Revenue = SUM ( FactSales[NetAmount] )
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: 1cf596ce-57b5-47a3-aff3-24975d4a1cd2
+
+	measure 'Gross Sales' = SUM ( FactSales[GrossAmount] )
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: 5c3bb98c-680c-484c-8e79-9dc1c8969126
+
+	measure 'Discount %' = 1 - DIVIDE ( [Revenue], [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: fdd1c417-4b64-4801-b8e9-5e7424b2ec23
+
+	measure COGS = SUM ( FactSales[CostAmount] )
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: bab5ea22-1c73-4951-b11e-97ad9d78ddb0
+
+	measure 'Gross Margin' = [Revenue] - [COGS]
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: d0ecd974-c479-4748-a45a-30597f23fd18
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 1b0b76a4-76e9-4937-83dd-e45feb2fe591
+
+	measure Units = SUM ( FactSales[Quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: fb63f48d-b0be-4ccd-8ea5-91ff074fcc00
+
+	measure Orders = DISTINCTCOUNT ( FactSales[InvoiceID] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 70750baa-11f4-43f1-bb11-87187f205e61
+
+	/// Distinct customers with sales (counts the business key, not SCD2 versions).
+	measure Customers = COUNTROWS ( SUMMARIZE ( FactSales, DimCustomer[CustomerCode] ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: f1971ed2-e4c3-4e2e-9b40-729f155a2893
+
+	measure 'Avg Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: $#,0
+		displayFolder: Sales
+		lineageTag: 05dd22ae-a404-45ee-ba86-f59ffed4be19
+
+	measure 'Lines Loaded' = CALCULATE ( COUNTROWS ( FactSales ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 1c9da99a-d157-4cee-a1ba-259e2b3382d1
+
+	/// Revenue for the same dates of the prior year (year-to-date aligned).
+	measure 'Revenue PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [Revenue],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: $#,0
+		displayFolder: Prior year
+		lineageTag: c986dcc9-ecc3-4d82-b0c9-f796189e049c
+
+	/// Gross Margin for the same dates of the prior year (year-to-date aligned).
+	measure 'Gross Margin PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [Gross Margin],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: $#,0
+		displayFolder: Prior year
+		lineageTag: ea797772-53a3-4a0e-bce0-5a0a2c255798
+
+	/// Units for the same dates of the prior year (year-to-date aligned).
+	measure 'Units PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [Units],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: #,0
+		displayFolder: Prior year
+		lineageTag: da575638-c95b-492f-b1df-821ba36766e7
+
+	/// Customers for the same dates of the prior year (year-to-date aligned).
+	measure 'Customers PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [Customers],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: #,0
+		displayFolder: Prior year
+		lineageTag: dd11420e-0d1a-4781-97f9-ee3ca4dab94f
+
+	/// COGS for the same dates of the prior year (year-to-date aligned).
+	measure 'COGS PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [COGS],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: $#,0
+		displayFolder: Prior year
+		lineageTag: be31152e-cfff-455e-81ae-58390260565c
+
+	/// Orders for the same dates of the prior year (year-to-date aligned).
+	measure 'Orders PY' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE (
+			        [Orders],
+			        DATEADD ( FILTER ( VALUES ( DimDate[Date] ), DimDate[Date] <= _last ), -1, YEAR ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+		formatString: #,0
+		displayFolder: Prior year
+		lineageTag: 71b1e886-a897-40df-b161-883509c846da
+
+	measure 'Gross Margin % PY' = DIVIDE ( [Gross Margin PY], [Revenue PY] )
+		formatString: 0.0%
+		displayFolder: Prior year
+		lineageTag: 0e6616c8-cac5-46ef-8dee-d65f077a38c8
+
+	measure 'Revenue vs PY %' = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prior year
+		lineageTag: 046d76dc-525a-47ca-8a2d-1f8ba7aaf9a4
+
+	measure 'Units vs PY %' = DIVIDE ( [Units] - [Units PY], [Units PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prior year
+		lineageTag: 237a41f2-5e58-491b-8f86-2fa47e6eb380
+
+	measure 'Customers vs PY %' = DIVIDE ( [Customers] - [Customers PY], [Customers PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prior year
+		lineageTag: e14140cf-37e1-44d5-92dc-ff26c756f59b
+
+	measure 'Gross Margin vs PY %' = DIVIDE ( [Gross Margin] - [Gross Margin PY], [Gross Margin PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prior year
+		lineageTag: ad036db1-fd66-4e88-aeb6-9ae06f17c3fc
+
+	measure 'GM % vs PY pp' = IF ( NOT ISBLANK ( [Revenue PY] ), ( [Gross Margin %] - [Gross Margin % PY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Prior year
+		lineageTag: 9509a0a5-665b-4e33-b50d-87e1c17034f9
+
+	measure 'Revenue Change' = [Revenue] - [Revenue PY]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Prior year
+		lineageTag: a1507bdc-5b0e-4eb6-a394-25c4b1f752ac
+
+	/// Value of the metric chosen in the metric switch.
+	measure 'Selected Metric' =
+			SWITCH (
+			    SELECTEDVALUE ( DimMetric[Metric], "Revenue" ),
+			    "Gross margin", [Gross Margin],
+			    "Units", [Units],
+			    [Revenue]
+			)
+		displayFolder: Metric switch
+		lineageTag: 5ce5ee8a-d321-4475-a71e-c7a83b8ab485
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) = "Units", "#,0", "$#,0" )
+
+	measure 'Selected Metric PY' =
+			SWITCH (
+			    SELECTEDVALUE ( DimMetric[Metric], "Revenue" ),
+			    "Gross margin", [Gross Margin PY],
+			    "Units", [Units PY],
+			    [Revenue PY]
+			)
+		displayFolder: Metric switch
+		lineageTag: d7bc10c3-ca17-438a-b608-0dce318ff24f
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) = "Units", "#,0", "$#,0" )
+
+	measure 'Selected vs PY %' = DIVIDE ( [Selected Metric] - [Selected Metric PY], [Selected Metric PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Metric switch
+		lineageTag: 186f2d58-1c91-43a8-97fb-b29c0add6c45
+
+	measure 'Trend Title' = SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by month · this year vs last year"
+		displayFolder: Metric switch
+		lineageTag: b5cf869b-41fd-443e-8d61-ef0725eac9f1
+
+	measure 'Country Title' = SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by country"
+		displayFolder: Metric switch
+		lineageTag: 40f32c66-182c-4227-8878-b367d47a531d
+
+	measure 'Category Title' = SELECTEDVALUE ( DimMetric[Metric], "Revenue" ) & " by product category"
+		displayFolder: Metric switch
+		lineageTag: 3c192a1a-dbfe-4a3d-91f1-14c6b50c9e06
+
+	/// Units sold this year x (this year's net price - last year's net price), product by product.
+	measure 'Price Effect' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        VALUES ( DimProduct[ProductKey] ),
+			        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+			    )
+			VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+			RETURN
+			    SUMX ( _common, [@r] - [@q] * DIVIDE ( [@rp], [@qp] ) )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Price volume mix
+		lineageTag: 7ad2bf0f-4680-4cd8-a00f-b9bc1ec0cccf
+
+	/// Change in total units, valued at last year's revenue (same mix, same prices).
+	measure 'Volume Effect' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        VALUES ( DimProduct[ProductKey] ),
+			        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+			    )
+			VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+			VAR _q = SUMX ( _common, [@q] )
+			VAR _qp = SUMX ( _common, [@qp] )
+			RETURN
+			    SUMX ( _common, [@rp] ) * ( DIVIDE ( _q, _qp ) - 1 )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Price volume mix
+		lineageTag: c8551868-c28d-4434-809e-5ed68d7d5dab
+
+	/// Effect of selling a different mix of products (cheaper or more expensive) than last year.
+	measure 'Mix Effect' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        VALUES ( DimProduct[ProductKey] ),
+			        "@q", [Units], "@qp", [Units PY], "@r", [Revenue], "@rp", [Revenue PY]
+			    )
+			VAR _common = FILTER ( _t, [@q] > 0 && [@qp] > 0 )
+			VAR _vm = SUMX ( _common, ( [@q] - [@qp] ) * DIVIDE ( [@rp], [@qp] ) )
+			RETURN
+			    _vm - [Volume Effect]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Price volume mix
+		lineageTag: e78cbaf7-b385-4cdc-8d35-fe5598bf4f87
+
+	measure 'New Products Effect' =
+			SUMX (
+			    FILTER ( ADDCOLUMNS ( VALUES ( DimProduct[ProductKey] ), "@q", [Units], "@qp", [Units PY] ), [@q] > 0 && NOT ( [@qp] > 0 ) ),
+			    [Revenue]
+			)
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Price volume mix
+		lineageTag: 135aee76-4fe9-41e7-bb37-2ffcc0e3af2b
+
+	measure 'Discontinued Effect' =
+			- SUMX (
+			    FILTER ( ADDCOLUMNS ( VALUES ( DimProduct[ProductKey] ), "@q", [Units], "@qp", [Units PY] ), [@qp] > 0 && NOT ( [@q] > 0 ) ),
+			    [Revenue PY]
+			)
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Price volume mix
+		lineageTag: 744709f5-b3c6-44fd-a39c-1d8d0fb91f7e
+
+	/// Waterfall: prior-year revenue + each effect = this year's revenue.
+	measure 'Bridge Value' =
+			SWITCH (
+			    SELECTEDVALUE ( DimBridge[StepKey] ),
+			    1, [Revenue PY],
+			    2, [Price Effect],
+			    3, [Volume Effect],
+			    4, [Mix Effect],
+			    5, [New Products Effect],
+			    6, [Discontinued Effect]
+			)
+		formatString: $#,0
+		displayFolder: Price volume mix
+		lineageTag: bfd3bf66-4d62-44d3-9742-55396154bd31
+
+	/// Average net price change vs last year, weighted by this year's units.
+	measure 'Price Change %' = DIVIDE ( [Price Effect], [Revenue] - [Price Effect] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price volume mix
+		lineageTag: 7631617c-9be8-4f89-ab04-5cbe3afe622a
+
+	measure 'Price Effect % PY' = DIVIDE ( [Price Effect], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price volume mix
+		lineageTag: a63214b9-dc10-492b-8d6c-6c8c104b7169
+
+	measure 'Volume Effect % PY' = DIVIDE ( [Volume Effect], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price volume mix
+		lineageTag: e0e09ce6-9a27-41f3-81f0-839244f84033
+
+	measure 'Mix Effect % PY' = DIVIDE ( [Mix Effect], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Price volume mix
+		lineageTag: 317c6d1a-9700-4c4e-a296-db74a93dbfee
+
+	measure 'First Purchase' = CALCULATE ( MIN ( FactSales[InvoiceDate] ), REMOVEFILTERS ( DimDate ) )
+		formatString: yyyy-mm-dd
+		displayFolder: Customers
+		lineageTag: 54d11fc9-529a-4fb2-936a-1f2fd8ab14ab
+
+	/// Customers whose first purchase falls in the selected period.
+	measure 'New Customers' =
+			VAR _start = MIN ( DimDate[Date] )
+			VAR _end = [As Of Date]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            SUMMARIZE ( FactSales, DimCustomer[CustomerCode] ),
+			            VAR _fp = [First Purchase]
+			            RETURN _fp >= _start && _fp <= _end
+			        )
+			    ) + 0
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 2dad0913-847e-4239-8b1a-3961695b7e95
+
+	/// Revenue in the last 3 months
+	measure 'Revenue L3M' =
+			VAR _f = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            [Revenue],
+			            REMOVEFILTERS ( DimDate ),
+			            FactSales[InvoiceDate] > EDATE ( _f, -3 ),
+			            FactSales[InvoiceDate] <= _f
+			        )
+			    )
+		formatString: $#,0
+		displayFolder: Customers
+		lineageTag: aa837107-5002-45c7-9b1e-5336a5438b16
+
+	/// Revenue in the 3 months before that
+	measure 'Revenue P3M' =
+			VAR _f = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _f ),
+			        CALCULATE (
+			            [Revenue],
+			            REMOVEFILTERS ( DimDate ),
+			            FactSales[InvoiceDate] > EDATE ( _f, -6 ),
+			            FactSales[InvoiceDate] <= EDATE ( _f, -3 )
+			        )
+			    )
+		formatString: $#,0
+		displayFolder: Customers
+		lineageTag: c718faee-eadc-44ac-bc9d-793cff53f99e
+
+	measure 'L3M vs P3M %' = DIVIDE ( [Revenue L3M] - [Revenue P3M], [Revenue P3M] )
+		formatString: +0%;-0%;0%
+		displayFolder: Customers
+		lineageTag: f0f1f476-9e36-45ef-941a-72843df1cefe
+
+	/// Customers that bought at least $50K in the prior 3 months and less than 40% of that in the last 3 months.
+	measure 'At Risk Customers' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( DimCustomer[CustomerCode] ),
+			        [Revenue P3M] >= 50000 && [Revenue L3M] < 0.4 * [Revenue P3M]
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 461763d9-38e0-4c00-8e25-29c172370533
+
+	measure 'Customer Status' =
+			VAR _l = [Revenue L3M]
+			VAR _p = [Revenue P3M]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _l ) && ISBLANK ( _p ), BLANK (),
+			        _p >= 50000 && _l < 0.4 * _p, "At risk",
+			        _l > 1.2 * _p, "Growing",
+			        _l < 0.8 * _p, "Slowing",
+			        "Stable"
+			    )
+		displayFolder: Customers
+		lineageTag: fe03aa98-1e39-4e43-82c6-8403d05ba65c
+
+	measure 'Top 10 Share %' =
+			VAR _all = CALCULATE ( [Revenue], ALLSELECTED ( DimCustomer ) )
+			VAR _top = SUMX ( TOPN ( 10, ALLSELECTED ( DimCustomer[CustomerName] ), [Revenue] ), [Revenue] )
+			RETURN
+			    DIVIDE ( _top, _all )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: e89f5261-609e-4d53-b81f-4a526ed536ec
+
+	measure 'Account Managers' = DISTINCTCOUNT ( DimCustomer[AccountManager] )
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 6362c5a5-4db6-478c-b88f-aeb1bc8323a3
+
+	measure 'Budget Revenue' = CALCULATE ( SUM ( FactSalesPlan[Revenue] ), FactSalesPlan[Scenario] = "Budget" )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: 36778cd0-b93f-4aeb-9fe6-360aa65dcb55
+
+	measure 'Budget COGS' = CALCULATE ( SUM ( FactSalesPlan[COGS] ), FactSalesPlan[Scenario] = "Budget" )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: e4145865-d456-4517-93f3-53eca13e4e71
+
+	measure 'Forecast Revenue Plan' = CALCULATE ( SUM ( FactSalesPlan[Revenue] ), FactSalesPlan[Scenario] = "Forecast" )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: 15463468-101e-4700-8776-35121f0b4846
+
+	measure 'Forecast COGS Plan' = CALCULATE ( SUM ( FactSalesPlan[COGS] ), FactSalesPlan[Scenario] = "Forecast" )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: dcf51a7f-7e1d-4f97-a542-7495291b44c3
+
+	/// Forecast for the months not closed yet.
+	measure 'Forecast Remaining' =
+			VAR _last = EOMONTH ( [Last Sales Date], 0 )
+			RETURN
+			    CALCULATE ( [Forecast Revenue Plan], KEEPFILTERS ( DimDate[Date] > _last ) )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: 8f40ae9c-2215-44b0-be1a-89846f808136
+
+	measure 'Budget YTD' =
+			VAR _last = [Last Sales Date]
+			RETURN
+			    CALCULATE ( [Budget Revenue], KEEPFILTERS ( DimDate[Date] <= _last ) )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: 8262d79f-3c67-4513-93bf-d25d930c4936
+
+	measure 'Actual vs Budget YTD %' = DIVIDE ( [Revenue] - [Budget YTD], [Budget YTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: e3feda63-0961-452c-bcfb-8ef6414bf246
+
+	/// Year-end landing: actual to date + forecast for the open months.
+	measure Landing = [Revenue] + [Forecast Remaining]
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: 8332b734-a34a-4694-b29b-2815c71e9124
+
+	measure 'Landing vs Budget' = [Landing] - [Budget Revenue]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Forecast
+		lineageTag: 0d786d41-f6ae-4b56-8976-de2ce374d138
+
+	measure 'Landing vs Budget %' = DIVIDE ( [Landing vs Budget], [Budget Revenue] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Forecast
+		lineageTag: d7e89700-d140-4687-9d0c-04842099377d
+
+	measure 'Landing GM %' =
+			VAR _last = EOMONTH ( [Last Sales Date], 0 )
+			VAR _cogs = [COGS] + CALCULATE ( [Forecast COGS Plan], KEEPFILTERS ( DimDate[Date] > _last ) )
+			RETURN
+			    DIVIDE ( [Landing] - _cogs, [Landing] )
+		formatString: 0.0%
+		displayFolder: Forecast
+		lineageTag: 9dd4216c-1264-4df7-9df0-5c0b576b14cb
+
+	measure 'Budget GM %' = DIVIDE ( [Budget Revenue] - [Budget COGS], [Budget Revenue] )
+		formatString: 0.0%
+		displayFolder: Forecast
+		lineageTag: 050047f9-f66b-422d-b2d0-59144a7026ed
+
+	measure 'Landing GM vs Budget pp' = IF ( NOT ISBLANK ( [Budget Revenue] ), ( [Landing GM %] - [Budget GM %] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Forecast
+		lineageTag: bee1d888-57a7-4061-899d-1bd329afe1a1
+
+	measure 'Actual (chart)' = IF ( MIN ( DimDate[Date] ) <= [Last Sales Date], [Revenue] )
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: e263b1c1-6e14-4c3f-b65a-76fbd2b02fcf
+
+	measure 'Forecast (chart)' = [Forecast Remaining]
+		formatString: $#,0
+		displayFolder: Forecast
+		lineageTag: ae7f02a5-63cc-411e-aea7-3860175a242b
+
+	/// Headline that rewrites itself with every filter, built in DAX.
+	measure Narrative =
+			VAR _r = [Revenue]
+			VAR _chg = [Revenue vs PY %]
+			VAR _p = [Price Effect]
+			VAR _v = [Volume Effect]
+			VAR _x = [Mix Effect]
+			VAR _gm = [Gross Margin %]
+			VAR _gmpp = [GM % vs PY pp]
+			VAR _cat =
+			    CONCATENATEX (
+			        TOPN (
+			            1,
+			            ADDCOLUMNS (
+			                VALUES ( DimProduct[Category] ),
+			                "@d", DIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( DimProduct ) ) )
+			                    - DIVIDE ( [Revenue PY], CALCULATE ( [Revenue PY], REMOVEFILTERS ( DimProduct ) ) )
+			            ),
+			            [@d], DESC
+			        ),
+			        DimProduct[Category],
+			        " and "
+			    )
+			VAR _drag =
+			    TOPN ( 1, ADDCOLUMNS ( VALUES ( DimRegion[Country] ), "@c", [Revenue] - [Revenue PY] ), [@c], ASC )
+			VAR _dragC = CONCATENATEX ( _drag, DimRegion[Country], " and " )
+			VAR _dragV = MAXX ( _drag, [@c] )
+			RETURN
+			    IF (
+			        ISBLANK ( [Revenue PY] ),
+			        "Revenue of " & IF ( _r < 0, "-", "" ) & FORMAT ( ABS ( _r ) / 1e6, "$#,0.00", "en-US" ) & "M" & ". No prior-year data to compare.",
+			        "Revenue of " & IF ( _r < 0, "-", "" ) & FORMAT ( ABS ( _r ) / 1e6, "$#,0.00", "en-US" ) & "M" & " is " & IF ( _chg >= 0, "up ", "down " )
+			            & FORMAT ( ABS ( _chg ), "0.0%", "en-US" ) & " vs the same period last year. "
+			            & "Price added " & IF ( _p < 0, "-", "+" ) & FORMAT ( ABS ( _p ) / 1e6, "$#,0.00", "en-US" ) & "M" & ", volume " & IF ( _v < 0, "-", "+" ) & FORMAT ( ABS ( _v ) / 1e6, "$#,0.00", "en-US" ) & "M"
+			            & " and mix " & IF ( _x < 0, "-", "+" ) & FORMAT ( ABS ( _x ) / 1e6, "$#,0.00", "en-US" ) & "M"
+			            & IF ( _x < 0, " as sales shifted toward " & _cat, "" ) & ". "
+			            & "Gross margin is " & FORMAT ( _gm, "0.0%", "en-US" ) & " ("
+			            & FORMAT ( _gmpp, "+0.0;-0.0;0.0", "en-US" ) & " pp)"
+			            & IF ( _dragV < 0, ", and " & _dragC & " is the biggest drag (" & IF ( _dragV < 0, "-", "+" ) & FORMAT ( ABS ( _dragV ) / 1e6, "$#,0.00", "en-US" ) & "M" & ").", "." )
+			    )
+		displayFolder: Narrative
+		lineageTag: a3e9ef1c-8406-4d62-8f9e-e3857f4f4451
+
+	measure 'Home Narrative' =
+			VAR _land = [Landing vs Budget %]
+			RETURN
+			    "Year to date: " & IF ( [Revenue] < 0, "-", "" ) & FORMAT ( ABS ( [Revenue] ) / 1e6, "$#,0.00", "en-US" ) & "M" & " in sales ("
+			        & FORMAT ( [Revenue vs PY %], "+0.0%;-0.0%", "en-US" ) & " vs last year) at "
+			        & FORMAT ( [Gross Margin %], "0.0%", "en-US" ) & " gross margin. Year-end landing "
+			        & IF ( [Landing] < 0, "-", "" ) & FORMAT ( ABS ( [Landing] ) / 1e6, "$#,0.00", "en-US" ) & "M" & ", " & FORMAT ( ABS ( _land ), "0.0%", "en-US" )
+			        & IF ( _land < 0, " below", " above" ) & " budget."
+		displayFolder: Narrative
+		lineageTag: 9d94226e-69ee-4a7b-aa19-aa1552a722c6
+
+	measure 'Filter Chips' =
+			VAR _y = IF ( HASONEVALUE ( DimDate[Year] ), "Year " & VALUES ( DimDate[Year] ), "All years" )
+			VAR _bu = IF ( ISFILTERED ( DimBusinessUnit[BusinessUnit] ), CONCATENATEX ( VALUES ( DimBusinessUnit[BusinessUnit] ), DimBusinessUnit[BusinessUnit], ", " ), "All business units" )
+			VAR _c = IF ( ISFILTERED ( DimRegion[Country] ), CONCATENATEX ( VALUES ( DimRegion[Country] ), DimRegion[Country], ", " ), "All countries" )
+			RETURN
+			    "◉ " & _y & "     ◉ " & _bu & "     ◉ " & _c & "     ◉ Metric: " & SELECTEDVALUE ( DimMetric[Metric], "Revenue" )
+		displayFolder: Narrative
+		lineageTag: ce222db3-82fa-47b0-8de0-981b2c40ea6d
+
+	measure 'Title Period' = "Sales performance · data through " & FORMAT ( [Last Sales Date], "mmm d, yyyy", "en-US" ) & " · USD"
+		displayFolder: Formatting
+		lineageTag: a64debc3-36c0-4c3b-b78f-53a65616565b
+
+	measure 'DQ Summary' = "SQL data quality: " & FORMAT ( SUM ( DataQuality[RowsRejected] ), "#,0" ) & " rows rejected by " & COUNTROWS ( DataQuality ) & " rules · " & FORMAT ( [Lines Loaded], "#,0" ) & " clean lines loaded"
+		displayFolder: Formatting
+		lineageTag: d97a3b0b-b8b0-453a-b1ad-a0543ce0bdbd
+
+	/// SVG sparkline of monthly revenue, drawn in DAX.
+	measure 'Spark Revenue' =
+			VAR _last = [Last Sales Date]
+			VAR _t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+			            "@v", [Revenue]
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _first = MINX ( _t, DimDate[MonthStart] )
+			VAR _mn = MINX ( _t, [@v] )
+			VAR _mx = MAXX ( _t, [@v] )
+			VAR _W = 200
+			VAR _H = 40
+			VAR _pts =
+			    ADDCOLUMNS (
+			        _t,
+			        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+			        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+			    )
+			VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+			VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+			VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+			VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+			RETURN
+			    IF (
+			        _n > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+			            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+			            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+			    )
+		displayFolder: Sparklines
+		lineageTag: 474cd71f-6b5f-4ad8-a5e7-6dd1acfc933b
+		dataCategory: ImageUrl
+
+	measure 'Spark Gross Margin %' =
+			VAR _last = [Last Sales Date]
+			VAR _t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+			            "@v", [Gross Margin %]
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _first = MINX ( _t, DimDate[MonthStart] )
+			VAR _mn = MINX ( _t, [@v] )
+			VAR _mx = MAXX ( _t, [@v] )
+			VAR _W = 200
+			VAR _H = 40
+			VAR _pts =
+			    ADDCOLUMNS (
+			        _t,
+			        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+			        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+			    )
+			VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+			VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+			VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+			VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+			RETURN
+			    IF (
+			        _n > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+			            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%23A78BFA' fill-opacity='0.12'/>"
+			            & "<polyline points='" & _line & "' fill='none' stroke='%23A78BFA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%23A78BFA'/></svg>"
+			    )
+		displayFolder: Sparklines
+		lineageTag: 83c425af-d3c9-4232-89a5-397bda58a7f2
+		dataCategory: ImageUrl
+
+	measure 'Spark Units' =
+			VAR _last = [Last Sales Date]
+			VAR _t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+			            "@v", [Units]
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _first = MINX ( _t, DimDate[MonthStart] )
+			VAR _mn = MINX ( _t, [@v] )
+			VAR _mx = MAXX ( _t, [@v] )
+			VAR _W = 200
+			VAR _H = 40
+			VAR _pts =
+			    ADDCOLUMNS (
+			        _t,
+			        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+			        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+			    )
+			VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+			VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+			VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+			VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+			RETURN
+			    IF (
+			        _n > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+			            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+			            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+			    )
+		displayFolder: Sparklines
+		lineageTag: ca0e4882-cfd8-4ef8-9fba-2a8ace96a5ea
+		dataCategory: ImageUrl
+
+	measure 'Spark Customers' =
+			VAR _last = [Last Sales Date]
+			VAR _t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+			            "@v", [Customers]
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _first = MINX ( _t, DimDate[MonthStart] )
+			VAR _mn = MINX ( _t, [@v] )
+			VAR _mx = MAXX ( _t, [@v] )
+			VAR _W = 200
+			VAR _H = 40
+			VAR _pts =
+			    ADDCOLUMNS (
+			        _t,
+			        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+			        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+			    )
+			VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+			VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+			VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+			VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+			RETURN
+			    IF (
+			        _n > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+			            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%23A78BFA' fill-opacity='0.12'/>"
+			            & "<polyline points='" & _line & "' fill='none' stroke='%23A78BFA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%23A78BFA'/></svg>"
+			    )
+		displayFolder: Sparklines
+		lineageTag: 3550910e-2b3c-421f-a49c-db502e6d1cf2
+		dataCategory: ImageUrl
+
+	measure 'Spark Selected' =
+			VAR _last = [Last Sales Date]
+			VAR _t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( DimDate[MonthStart] ), DimDate[MonthStart] <= _last ),
+			            "@v", [Selected Metric]
+			        ),
+			        NOT ISBLANK ( [@v] )
+			    )
+			VAR _n = COUNTROWS ( _t )
+			VAR _first = MINX ( _t, DimDate[MonthStart] )
+			VAR _mn = MINX ( _t, [@v] )
+			VAR _mx = MAXX ( _t, [@v] )
+			VAR _W = 200
+			VAR _H = 40
+			VAR _pts =
+			    ADDCOLUMNS (
+			        _t,
+			        "@x", DATEDIFF ( _first, DimDate[MonthStart], MONTH ) * ( _W - 8 ) / MAX ( _n - 1, 1 ) + 4,
+			        "@y", _H - 6 - DIVIDE ( [@v] - _mn, _mx - _mn, 0.5 ) * ( _H - 12 )
+			    )
+			VAR _line = CONCATENATEX ( _pts, FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ), " ", DimDate[MonthStart], ASC )
+			VAR _lastPt = TOPN ( 1, _pts, DimDate[MonthStart], DESC )
+			VAR _lx = FORMAT ( MAXX ( _lastPt, [@x] ), "0.0", "en-US" )
+			VAR _ly = FORMAT ( MAXX ( _lastPt, [@y] ), "0.0", "en-US" )
+			RETURN
+			    IF (
+			        _n > 1,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='" & _W & "' height='" & _H & "' viewBox='0 0 " & _W & " " & _H & "'>"
+			            & "<polygon points='4," & _H & " " & _line & " " & _lx & "," & _H & "' fill='%2322D3EE' fill-opacity='0.12'/>"
+			            & "<polyline points='" & _line & "' fill='none' stroke='%2322D3EE' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & _lx & "' cy='" & _ly & "' r='3.5' fill='%2322D3EE'/></svg>"
+			    )
+		displayFolder: Sparklines
+		lineageTag: f4341e25-7abe-46a4-b440-1d2a2b6159f7
+		dataCategory: ImageUrl
+
+	measure 'Color Revenue vs PY' = IF ( [Revenue vs PY %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: dfd703f0-16dc-482f-9119-7f10416279b5
+
+	measure 'Color GM pp' = IF ( [GM % vs PY pp] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: b8f11322-9c74-42ba-ad0f-fbd5112effed
+
+	measure 'Color Units vs PY' = IF ( [Units vs PY %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: a8b146f3-822c-4ca9-9305-aa33a034c708
+
+	measure 'Color Customers vs PY' = IF ( [Customers vs PY %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: a3dc6df1-97da-40ad-b6ae-9212fe8f429a
+
+	measure 'Color Selected vs PY' = IF ( [Selected vs PY %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: e701d83b-229d-4546-bb1e-6ad287a58d44
+
+	measure 'Color Effect' =
+			VAR _v = SWITCH ( SELECTEDVALUE ( DimBridge[StepKey] ), 2, [Price Effect], 3, [Volume Effect], 4, [Mix Effect], 5, [New Products Effect], 6, [Discontinued Effect] )
+			RETURN
+			    IF ( _v < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: c8aa80d9-0381-413d-a37e-cb71aa377fa7
+
+	measure 'Color Price' = IF ( [Price Effect] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: cbb2b1a9-a797-4fd5-bb06-8f4f00335052
+
+	measure 'Color Volume' = IF ( [Volume Effect] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: cc793710-ae11-42fa-9393-48dcfd931235
+
+	measure 'Color Mix' = IF ( [Mix Effect] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 917c5dfc-0446-4d2e-9a6b-5dd5fa2a60fc
+
+	measure 'Color Change' = IF ( [Revenue Change] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: d73bb6b8-515b-4d78-89cd-fe8982afe881
+
+	measure 'Color Budget YTD' = IF ( [Actual vs Budget YTD %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: b58079b8-389e-4b08-88e1-9bc1e937c41a
+
+	measure 'Color Landing' = IF ( [Landing vs Budget %] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: b43a7e9a-59bf-4029-8378-a0e9fffb5b46
+
+	measure 'Color Landing GM' = IF ( [Landing GM vs Budget pp] < 0, "#F87171", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 4a2eca6a-03b1-4e61-8445-9ccc0d9d0621
+
+	measure 'Color At Risk' = IF ( [At Risk Customers] > 0, "#FBBF24", "#34D399" )
+		displayFolder: Formatting
+		lineageTag: 19de2672-c3f3-410f-a723-785eeb802a79
+
+	measure 'Color Status' = SWITCH ( [Customer Status], "At risk", "#F87171", "Slowing", "#FBBF24", "Growing", "#34D399", "#94A3B8" )
+		displayFolder: Formatting
+		lineageTag: ddc6f0bc-07ac-4e74-bf78-ecf3ba8e2d92
+
+	measure 'Color L3M' =
+			VAR _x = [L3M vs P3M %]
+			RETURN
+			    IF ( _x < -0.5, "#F87171", IF ( _x < -0.2, "#FBBF24", IF ( _x > 0.2, "#34D399", "#F1F5F9" ) ) )
+		displayFolder: Formatting
+		lineageTag: 284542ee-7e22-48ed-998a-92e57afece5f
+
+	column Placeholder
+		isHidden
+		lineageTag: 096e31c8-ea42-44a6-b2b2-ff0ceed23591
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+
